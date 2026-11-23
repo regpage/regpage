@@ -4,8 +4,11 @@
    */
   class FTT_Select_fields
   {
-    static function rendering ($list, $seleted_option = 'missing', $extra_first_option = '', $same_value = false)
+    static function rendering($list, $seleted_option = 'missing', $extra_first_option = '', $same_value = false)
     {
+      if (!is_array($list)) {
+        return;
+      }
       if ($extra_first_option === '_none_') {
         echo "<option value='_none_'></option>";
       } elseif ($extra_first_option) {

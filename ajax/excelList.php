@@ -1397,10 +1397,10 @@ function handleMember($member, $adminId){
             $gender = $value == 'сестра' || $value == 'Сестра' ? 0 : 1;
         }
         else if($key == 'Дата крещения'){
-            $baptize_date = trim($value) ? strftime("%Y-%m-%d",strtotime ($value)) : null;
+            $baptize_date = trim($value) ? date("Y-m-d", strtotime($value)) : null;
         }
         else if($key == 'Дата рождения'){
-            $birth_date = trim($value) ? strftime("%Y-%m-%d",strtotime ($value)): null;
+            $birth_date = trim($value) ? date("Y-m-d", strtotime($value)) : null;
         }
         else if($key == 'Состояние'){
             if($value == 'В церковной жизни'){

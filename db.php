@@ -6,7 +6,7 @@ define ('USER_TYPE',"user");
 define ('COLLEGE_TYPE',"college");
 define ('MEMBER_TYPE',"member");
 
-require_once 'config.php';
+require_once '../../private/configs_old/config.php';
 include_once 'utils.php';
 include_once 'db2.php';
 

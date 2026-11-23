@@ -194,7 +194,7 @@ class EmailingSMTP
 
     } catch (Exception $e) {
         echo "Ошибка. Письмо не отправлено. PHPMailer Error: {$mail->ErrorInfo}";
-        error_log('Ошибка отправки email: ' . $mail->ErrorInfo);        
+        error_log('Ошибка отправки email: ' . $mail->ErrorInfo);
     }
   }
 }
