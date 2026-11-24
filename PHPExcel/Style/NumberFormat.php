@@ -477,7 +477,7 @@ class PHPExcel_Style_NumberFormat extends PHPExcel_Style_Supervisor implements P
 		$sign = ($value < 0) ? '-' : '';
 
 		$integerPart = floor(abs($value));
-		$decimalPart = trim(fmod(abs($value),1),'0.');
+		$decimalPart = trim(fmod(abs($value),1) ?? '','0.');
 		$decimalLength = strlen($decimalPart);
 		$decimalDivisor = pow(10,$decimalLength);
 

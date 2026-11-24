@@ -6,7 +6,8 @@ define ('USER_TYPE',"user");
 define ('COLLEGE_TYPE',"college");
 define ('MEMBER_TYPE',"member");
 
-require_once '../../private/configs_old/config.php';
+//require_once '../../private/configs_old/config.php';
+require_once 'config.php';
 include_once 'utils.php';
 include_once 'db2.php';
 
@@ -618,7 +619,7 @@ function db_unregisterMembers ($adminId, $eventId, $memberIds) {
 
     $ids='';
     foreach ($memberIds as $memberId) $ids.="'".db_real_escape_string($memberId)."',";
-    $ids = rtrim($ids,',');
+    $ids = rtrim($ids ?? '',',');
 
     db_query ("DELETE message FROM message INNER JOIN reg ON reg.event_key=message.event_key AND reg.member_key=message.receiver
               WHERE (reg.regstate_key IS NULL OR reg.regstate_key='' OR reg.regstate_key='01' OR reg.regstate_key='05') AND reg.event_key='$eventId' AND reg.member_key IN ({$ids}) ");
@@ -952,7 +953,7 @@ function db_getDashboardMembers ($adminId, $eventId, $sortField='name', $sortTyp
 function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortField='name', $sortType='asc', $searchText, $coord, $service, $locality, $letter='Все') {
     $eventId = (int)$eventId;
     $searchText = db_real_escape_string($searchText);
-    $letter = db_real_escape_string(trim($letter));
+    $letter = db_real_escape_string(trim($letter ?? ''));
     $sortField = str_replace(' ', '', $sortField);
     $sortType = str_replace(' ', '', $sortType);
     $sortAdd = $sortField!='name' ? ', name' : '';
@@ -1558,7 +1559,7 @@ function db_setEventMembers($adminId, $eventId, $memberIds, $arr_date, $arr_time
 
     $ids='';
     foreach ($memberIds as $memberId) $ids.="'".db_real_escape_string($memberId)."',";
-    $ids = rtrim($ids,',');
+    $ids = rtrim($ids ?? '',',');
 
     $eventId = db_real_escape_string($eventId);
     $adminId = db_real_escape_string($adminId);
@@ -1581,7 +1582,7 @@ function db_setEventMembersService($adminId, $eventId, $memberIds, $paid, $place
 
     $ids='';
     foreach ($memberIds as $memberId) $ids.="'".db_real_escape_string($memberId)."',";
-    $ids = rtrim($ids,',');
+    $ids = rtrim($ids ?? '',',');
 
     $eventId = db_real_escape_string($eventId);
     $paid = db_real_escape_string($paid);
@@ -2024,7 +2025,7 @@ function db_unregisterMembersService($adminId, $eventId, $memberIds, $reason) {
 
     $ids='';
     foreach ($memberIds as $memberId) $ids.="'".db_real_escape_string($memberId)."',";
-    $ids = rtrim($ids,',');
+    $ids = rtrim($ids ?? '',',');
 
     db_query ("DELETE FROM member WHERE `key` IN ({$ids}) AND `key` LIKE '99%' AND (SELECT COUNT(*) FROM reg WHERE member_key=member.key)<2");
 

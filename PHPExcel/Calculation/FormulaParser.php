@@ -103,7 +103,7 @@ class PHPExcel_Calculation_FormulaParser {
     	}
 
     	// Initialise values
-    	$this->_formula = trim($pFormula);
+    	$this->_formula = trim($pFormula ?? '');
     	// Parse!
     	$this->_parseToTokens();
     }

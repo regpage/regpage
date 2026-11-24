@@ -3,7 +3,6 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 use PHPMailer\PHPMailer\Exception;
 
-
 global $CRON_ROOT_PATH;
 if (!empty($CRON_ROOT_PATH)) {
   require_once "{$CRON_ROOT_PATH}/extensions/PHPMailer/src/Exception.php";

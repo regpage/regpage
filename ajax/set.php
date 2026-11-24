@@ -391,7 +391,12 @@ else if (isset ($_GET ['event']) && isset ($_POST ['send_to_members']) && isset 
             }
 
             $userEmail = db_getMemberNameEmail($memberId);
-            db_enqueueLetter ($memberId, $eventId, $subject, $body, trim($userEmail[1]), $from_email, $from_name);
+            if ($userEmail[1] === null) {
+              $valueUserEmailOne = '';
+            } else {
+              $valueUserEmailOne = $userEmail[1];
+            }
+            db_enqueueLetter ($memberId, $eventId, $subject, $body, trim($valueUserEmailOne), $from_email, $from_name);
         }
     }
 }

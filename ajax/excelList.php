@@ -1,4 +1,5 @@
 <?php
+$ajaxPath = '../';
 include_once '../db.php';
 include_once '../PHPExcel.php';
 include_once '../PHPExcel/IOFactory.php';
@@ -1348,8 +1349,7 @@ function handle_excel_file($path_to_file, $adminId){
                 for ($col = 0; $col < $highestColumnIndex; ++ $col) {
                     $cell = $worksheet->getCellByColumnAndRow($col, $row);
                     $val = $cell->getValue();
-
-                    if($row == 1 and in_array(trim($val), $desiredFields)){
+                    if($row == 1 and in_array(trim($val ?? ''), $desiredFields)){
                         $desiredFieldIndexes[$col] = $val;
                     }
                     else if(array_key_exists ($col, $desiredFieldIndexes)){
@@ -1397,10 +1397,10 @@ function handleMember($member, $adminId){
             $gender = $value == 'сестра' || $value == 'Сестра' ? 0 : 1;
         }
         else if($key == 'Дата крещения'){
-            $baptize_date = trim($value) ? date("Y-m-d", strtotime($value)) : null;
+            $baptize_date = trim($value ?? '') ? date("Y-m-d", strtotime($value)) : null;
         }
         else if($key == 'Дата рождения'){
-            $birth_date = trim($value) ? date("Y-m-d", strtotime($value)) : null;
+            $birth_date = trim($value ?? '') ? date("Y-m-d", strtotime($value)) : null;
         }
         else if($key == 'Состояние'){
             if($value == 'В церковной жизни'){
