@@ -109,7 +109,7 @@ function get_reading_data($member_key, $date)
     break;
   }
   // если старт не указан возвращаем 0
-  if (count($start_data) === 0) {
+  if (count((array)$start_data) === 0) {
     return 0;
   }
   // если указанная дата больше старта
@@ -184,7 +184,7 @@ function get_reading_data($member_key, $date)
     }
   }
 
-  if (count($result2) === 0 && count($result) === 0) {
+  if (count((array)$result2) === 0 && count((array)$result) === 0) {
     $result = $start_data;
   }
   // НЗ получаем последнюю строку с заполненными даннными при условии что дата строки больше даты старта
@@ -226,15 +226,15 @@ function get_reading_data($member_key, $date)
     }
   }
 
-  if (count($result2) > 0 && !isset($result['chapter_ot'])) {
+  if (count((array)$result2) > 0 && !isset($result['chapter_ot'])) {
     $result = $result2;
-    if (count($result3) > 0) {
+    if (count((array)$result3) > 0) {
       $result['book_nt'] = $result3['book_nt'];
       $result['chapter_nt'] = $result3['chapter_nt'];
     }
   }
 
-  if (count($result) === 0) {
+  if (count((array)$result) === 0) {
     $result = 0;
   } else {
     $result += ['start_today' => $start_today];
@@ -355,7 +355,7 @@ function set_read_book($member_key, $part, $book, $chapter, $checked)
 
 function set_read_book_by_book($member_key, $part, $books, $notes, $set)
 {
-  
+
   $bible_obj = new Bible;
   $member_key = db_real_escape_string($member_key);
   $part = db_real_escape_string($part);
@@ -376,7 +376,7 @@ function set_read_book_by_book($member_key, $part, $books, $notes, $set)
   }
 
   if ($set == 1) {
-    for ($i=0; $i < count($books); $i++) {
+    for ($i=0; $i < count((array)$books); $i++) {
       $id_check = '';
       $bible_book = $bible_books[$books[$i]];
       // check
@@ -391,7 +391,7 @@ function set_read_book_by_book($member_key, $part, $books, $notes, $set)
       }
     }
   } else {
-    for ($i=0; $i < count($books); $i++) {
+    for ($i=0; $i < count((array)$books); $i++) {
       $bible_book = $bible_books[$books[$i]];
       // dlt
       $res = db_query("DELETE FROM `ftt_bible` WHERE `member_key` = '{$member_key}' AND `date` = '0000-00-00' AND `{$book_field}` = '{$bible_book[0]}'

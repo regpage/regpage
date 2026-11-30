@@ -32,7 +32,7 @@ $newId = db_getNewContactIdPackage();
   $arrJob = $arr[0];
   $sqlArrCreate;
   $counterArr = 0;
-  $counter1 = count($arr);
+  $counter1 = count((array)$arr);
   for ($i=0; $i < $counter1; $i++) {
     $counter = 0;
     if ($i!=0) {

@@ -44,7 +44,7 @@ function getMemberData($adminId) {
   WHERE fr.member_key = '$adminId' AND fr.notice <> 2");
   while ($row = $res->fetch_assoc()) $result[]=$row;
   // для коректного запроса все ключевые поля для выборки из присоединяемых таблиц должны быть заполнены
-  // $result_count = count($result);
+  // $result_count = count((array)$result);
   // write_to_log::debug('000005716', "получено {$result_count} строк из списка заявлений для раздела ПВОМ"); //$adminId
 
   return $result[0];

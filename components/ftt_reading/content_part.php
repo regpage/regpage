@@ -187,7 +187,7 @@ require_once 'components/ftt_reading/content_part_cntrl.php';
             foreach ($bible_books_no_space as $key => $value) {
               $green = '';
               $border = '';
-              for ($i=0; $i < count($read_bible_books); $i++) {
+              for ($i=0; $i < count((array)$read_bible_books); $i++) {
                 if ($bible_books[$key][0] === $read_bible_books[$i][0]) {
                   $green = 'bg_green';
                 }

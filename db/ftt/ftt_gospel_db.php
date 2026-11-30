@@ -58,8 +58,8 @@ function getGospel($condition, $traineeId, $sorting, $from = "", $to = "", $team
   } elseif ($sorting === 'sort__team-asc') {
     $order_by = 'place_name ASC, fg.gospel_group';
   } elseif (!empty($sorting)) {
-    $sorting = explode('__', $sorting);
-    if (count($sorting)>1) {
+    $sorting = explode('__', $sorting ?? '');
+    if (count($sorting ?? []) > 1) {
       $sorting = explode('-', $sorting[1]);
       $order_by = "fg.{$sorting[0]} {$sorting[1]}";
     } else {
@@ -152,7 +152,7 @@ function set_ftt_gospel_goals($team, $group, $flyers, $people, $prayers, $baptis
   $res=db_query("SELECT * FROM `ftt_gospel_goals` WHERE `gospel_team`='$team' AND `gospel_group`='$group'");
   while ($row = $res->fetch_assoc()) $result[] = $row;
 
-  if (count($result) > 0) {
+  if (count($result ?? []) > 0) {
     $res2=db_query("UPDATE `ftt_gospel_goals` SET `flyers`='$flyers', `people`='$people', `prayers`='$prayers', `baptism`='$baptism', `fruit`='$fruit' WHERE `gospel_team`='$team' AND `gospel_group`='$group'");
   } else {
     $members = '';
@@ -278,7 +278,7 @@ function updateDataBlank($data){
   if (!empty($group_members) && count((array)$group_members_data)) {
     $group_members_arr = explode(',', $group_members);
     $condition_dlt = '';
-    for ($i=0; $i < count($group_members_arr); $i++) {
+    for ($i=0; $i < count((array)$group_members_arr); $i++) {
       if (!empty($condition_dlt)) {
         $condition_dlt .= " AND `member_key` <> '".$group_members_arr[$i]."' ";
       } else {

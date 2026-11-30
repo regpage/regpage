@@ -85,7 +85,7 @@
 
           /*$data_session = '';
           $data_session_arr = [];
-          for ($ii=0; $ii < count($value['strings']); $ii++) {
+          for ($ii=0; $ii < count((array)$value['strings']); $ii++) {
             foreach ($value['strings'][$ii] as $key_session => $value_session) {
               $data_session = $data_session . " data-{$key_session}='{$value_session}'";
               //echo "{$key_session}=====> {$data_session}";

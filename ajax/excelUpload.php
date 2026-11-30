@@ -18,7 +18,7 @@ function fileUploaderAdd($arr, $arrReg){
   $arrJob = $arr[0];
   $sqlArrCreate;
   $counterArr = 0;
-  $counter1 = count($arr);
+  $counter1 = count((array)$arr);
   for ($i=0; $i < $counter1; $i++) {
     $arrTemp = $arr[$i];
     $counter = 0;
@@ -81,12 +81,12 @@ function fileUploaderAdd($arr, $arrReg){
 // INSERT TO REG TABLE
 $sqlForRegTemp = [];
 $sqlForReg = [];
-$counter2 = count($arr);
+$counter2 = count((array)$arr);
 for ($i=0; $i < $counter2; $i++) {
   $arrRegItem = $arrReg[$i];
   if ($i!=0) {
     $counterReg = 0;
-    $lengthReg = count($arrRegItem);
+    $lengthReg = count((array)$arrRegItem);
     foreach($arrRegItem as $row) {
       $rows = "'$row'";
       if ($counterReg === 0) {

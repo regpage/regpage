@@ -26,7 +26,7 @@
     $points_head =[];
     $notForRecommendHeader = [];
     global $is_recommendator;
-    for ($i=0; $i <count($points); $i++) {
+    for ($i=0; $i < count((array)$points); $i++) {
       if ($points[$i]['display_type'] === 'header' && $points[$i]['group_position'] !== '0') {
         if ($points[$i]['not_for_recommend'] == 1 && $is_recommendator == 1 && $serviceone_role != 3) {
           // Нумерация групп для рекоммендатора, иначе нумерация не соответствует.
@@ -57,7 +57,7 @@
   } else {
     $pagination = '';
     $points_head =[];
-    for ($i=0; $i <count($points); $i++) {
+    for ($i=0; $i <count((array)$points); $i++) {
       if ($points[$i]['display_type'] === 'header' && $points[$i]['group_position'] !== '0') {
         $points_head[$points[$i]['group_position']] = $points[$i]['group'];
       }

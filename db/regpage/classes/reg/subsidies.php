@@ -27,7 +27,7 @@ class Subsidies
       //return;
     } else {
       $this->membersList = $this->membersList();
-      $this->currentCount = count($this->membersList);
+      $this->currentCount = count((array)$this->membersList);
     }
   }
 
@@ -100,7 +100,7 @@ class Subsidies
 
     // обновляем данные
     $this->membersList = $this->membersList();
-    $this->currentCount = count($this->membersList);
+    $this->currentCount = count((array)$this->membersList);
   }
 
   // получить всех участников мероприятия
@@ -124,7 +124,7 @@ class Subsidies
     if (empty($memberKey)) {
       return 'error_001';
     }
-    
+
     $memberKey = db_real_escape_string($memberKey);
     $membersKeys = $this->sanitizeAndPrepareStrWithComma($membersKeys);
 
@@ -159,7 +159,7 @@ class Subsidies
 
     // обновляем данные
     $this->membersList = $this->membersList();
-    $this->currentCount = count($this->membersList);
+    $this->currentCount = count((array)$this->membersList);
 
     return $result;
   }

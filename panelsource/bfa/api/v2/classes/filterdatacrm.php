@@ -9,7 +9,7 @@ class Filterdatacrm {
     # BEGIN
     // Получаем данные ответа от СРМ в виде массива.
     $filter = GetTN::getdata();
-    if (count($filter) > 0) {
+    if (count((array)$filter) > 0) {
       $msg_error_tracknumber = '';
       // Подсчитываем количество строк
       // ПЕРЕМЕННАЯ ВЫШЕ НЕ ОПРЕДЕЛЕНА!

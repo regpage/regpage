@@ -207,7 +207,7 @@
 
             $membersBlankStatistic = GospelStatistic::membersBlanksStatistic();
 
-            for ($i=0; $i < count($gospelBlanksList); $i++) {
+            for ($i=0; $i < count((array)$gospelBlanksList); $i++) {
               $gospelBlanksList[$i]['first_contacts_sum'] = $membersBlankStatistic[$gospelBlanksList[$i]['id']]['first_contacts'];
               $gospelBlanksList[$i]['further_contacts_sum'] = $membersBlankStatistic[$gospelBlanksList[$i]['id']]['further_contacts'];
               $gospelBlanksList[$i]['number_sum'] = $membersBlankStatistic[$gospelBlanksList[$i]['id']]['number'];
@@ -261,7 +261,7 @@
           $group_members_text = '';
           if ($str_group_members) {
             $str_pieces = explode(',', $str_group_members);
-            for ($i=0; $i < count($str_pieces); $i++) {
+            for ($i=0; $i < count((array)$str_pieces); $i++) {
               if (isset($trainee_list[$str_pieces[$i]])) {
                 $group_members_text .= short_name::short($trainee_list[trim($str_pieces[$i])]);
               }

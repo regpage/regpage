@@ -14,13 +14,13 @@ $date_start_day = date('d.m', time() - $today_day_NEW); //NEW
 $ftt_schedule_start_mls = strtotime($ftt_schedule_start);
 $ftt_schedule_end_mls = strtotime($ftt_schedule_end);
 // даты корректировок приводим к нужному типу
-for ($i=0; $i < count($correction_2); $i++) {
+for ($i=0; $i < count((array)$correction_2); $i++) {
   $correction_data_tmp = strtotime($correction_2[$i]['date']);
   $correction_2[$i]['date'] = $correction_data_tmp;
 }
 
 // дни
-for ($i=0; $i < count($days); $i++) {
+for ($i=0; $i < count((array)$days); $i++) {
   $open_day = '';
   $btn_bold = '';
   $date_week_day = $date_start_day;
@@ -40,7 +40,7 @@ for ($i=0; $i < count($days); $i++) {
 $correction_info = '';
 $correction_data = [];
 $correction_check_2 = [];
-for ($ii=0; $ii < count($correction_2); $ii++) {
+for ($ii=0; $ii < count((array)$correction_2); $ii++) {
   // СДЕЛАТЬ РАЗДЕЛЕНИЕ ЗАПЯТЫМИ И ЗАМЕНУ НЕСКОЛЬКИХ МЕРОПРИЯТИЙ
   if ($correction_2[$ii]['date'] === $date_day_stamp && ($correction_2[$ii]['semester_range'] === '2' || $correction[$ii]['semester_range'] === '0')
   && ($correction[$ii]['time_zone'] === $time_zone_list)) {
@@ -49,8 +49,8 @@ for ($ii=0; $ii < count($correction_2); $ii++) {
     // проверяем количество изменяемых строк
     $correction_strings = explode(',' ,$correction_2[$ii]['cancel_id']);
 
-    if (count($correction_strings) > 0) {
-      for ($i2=0; $i2 < count($correction_strings); $i2++) {
+    if (count((array)$correction_strings) > 0) {
+      for ($i2=0; $i2 < count((array)$correction_strings); $i2++) {
         if ($i2 === 0) {
           $one_corretion = $correction_2[$ii];
           if (isset($correction_check_2[$correction_strings[$i2]]) && $correction_check_2[$correction_2[$ii]['cancel_id']] === '0') {
@@ -88,7 +88,7 @@ for ($ii=0; $ii < count($correction_2); $ii++) {
 }
 
 //ВНЕСЕНИЕ ИЗМЕНЕНИЙ И СОРТИРОВКА МАССИВА
-if (count($correction_data) > 0 ) {
+if (count((array)$correction_data) > 0 ) {
   // Определяем день
   $number_day = $i + 1;
   $day = 'day'.$number_day;
@@ -116,7 +116,7 @@ if (count($correction_data) > 0 ) {
 
   foreach ($loop_schedule as $key => $value) {
     if ($value[$day]) {
-    for ($iii=0; $iii < count($correction_data); $iii++) {
+    for ($iii=0; $iii < count((array)$correction_data); $iii++) {
       if (!$correction_data[$iii]['cancel_id']) {
         $loop_schedule_extra[] = [
           'session_name' => $correction_data[$iii]['session_name'],
@@ -148,8 +148,8 @@ if (count($correction_data) > 0 ) {
     }
   }
   }
-  if (count($loop_schedule_extra) > 0) {
-    for ($i3=0; $i3 < count($loop_schedule_extra); $i3++) {
+  if (count((array)$loop_schedule_extra) > 0) {
+    for ($i3=0; $i3 < count((array)$loop_schedule_extra); $i3++) {
       $loop_schedule[] = $loop_schedule_extra[$i3];
     }
   }
@@ -303,8 +303,8 @@ array_multisort($sort_field_7, SORT_ASC, $schedule_day7_2);
       if ($value[$day]) {
         //корректировки
         // Перезаписать данные на корректирующие С УЧЁТОМ ВХОДЯЩЕГО МАССИВА КОРЕКТИРОВОК НА ДЕНЬ!!! ДЮРИНГ В КОРРЕКТИРОВКАХ
-        /*if (count($correction_data) > 0 ) {
-          for ($iii=0; $iii < count($correction_data); $iii++) {
+        /*if (count((array)$correction_data) > 0 ) {
+          for ($iii=0; $iii < count((array)$correction_data); $iii++) {
             if ($value['id'] == $correction_data[$iii]['cancel_id']) {
               if ($correction_data[$iii]['session_name']) {
                 $value['session_name'] = $correction_data[$iii]['session_name'];

@@ -108,7 +108,7 @@ if ($ftt_access['group'] === 'trainee') {
       $fellowship_text_name .= ', ' . $name_f;
     }
   }
-  if (count($fellowship_today) > 0) {
+  if (count((array)$fellowship_today) > 0) {
     $fellowship_text = "<strong class='fellowship_today' style='color: red; padding: 7px 10px 0px 16px; display: inline-block;'>Сегодня общение:  {$fellowship_text_name} </strong>";
   }
 
@@ -124,7 +124,7 @@ if ($ftt_access['group'] === 'trainee') {
       $fellowship_cancel_text_name .= ', ' . $name_c;
     }
   }
-  if (count($fellowship_cancel_today) > 0) {
+  if (count((array)$fellowship_cancel_today) > 0) {
     $fellowship_cancel_text = "<strong class='fellowship_today' style='color: red; padding: 7px 10px 10px 16px; display: inline-block;'>Отменено общение:  {$fellowship_cancel_text_name} </strong>";
   }
 }

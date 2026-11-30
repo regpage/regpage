@@ -8,7 +8,7 @@ class SimplePlot {
    $this->width = $width;
    $this->headers = array_keys($data);
    $this->data = array_values($data);
-   $this->count = count($this->data);
+   $this->count = count((array)$this->data);
    $this->sum = array_sum($data);
    for ($i=0; $i<$this->count; $i++) {
     if ($this->sum) $this->percent[$i] = $this->data[$i];

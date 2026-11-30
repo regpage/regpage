@@ -162,7 +162,7 @@ function db_getContactsStringsPrev($memberId, $contRole){
     $resCheck=db_query ("SELECT `member_key` FROM contacts_resp WHERE `role` = '1'");
     while ($rowCheck = $resCheck->fetch_assoc()) $resultCheck[]=$rowCheck['member_key'];
 
-    for ($i=0; $i < count($resultCheck); $i++) {
+    for ($i=0; $i < count($resultCheck ?? []); $i++) {
       $previousAdmin = '('.$previousAdmin.' OR c.responsible_previous = '.$resultCheck[$i].')';
     }
   }*/
@@ -173,10 +173,10 @@ function db_getContactsStringsPrev($memberId, $contRole){
     $responsibleCondition = '';
     $resCheck=db_query ("SELECT `group_of_admin` FROM contacts_resp WHERE `member_key` = '$memberId'");
     while ($rowCheck = $resCheck->fetch_assoc()) $resultCheck=$rowCheck['group_of_admin'];
-    $resultCheck = explode(',', $resultCheck);
-    if (count($resultCheck) > 0) {
-      for ($i=0; $i < count($resultCheck); $i++) {
-        $responsible = trim($resultCheck[$i]);
+    $resultCheck = explode(',', $resultCheck ?? '');
+    if (count($resultCheck ?? []) > 0) {
+      for ($i=0; $i < count($resultCheck ?? []); $i++) {
+        $responsible = trim($resultCheck[$i] ?? '');
         if ($responsible !== $memberId) {
           if ($responsibleCondition) {
             $responsibleCondition .= " OR c.responsible = '$responsible' ";
@@ -291,7 +291,7 @@ function db_getAdminByLocalityCnt($locality_key){
     while ($row = $res->fetch_assoc()){
         $admins [] = $row;
     }
-    return count ($admins) ? $admins : null;
+    return count($admins ?? []) ? $admins : null;
 }
 
 // get region of the work
@@ -437,7 +437,7 @@ function db_getRespCombobox ($memberId)
   if ($resp !== '1') {
     $resp_arr = explode(',', $resp);
 
-    for ($x = 0; $x < count($resp_arr); $x++) {
+    for ($x = 0; $x < count($resp_arr ?? []); $x++) {
 
       $xx = $resp_arr[$x];
 
@@ -559,7 +559,7 @@ if ($role === 'none' && $check !== '0') {
 
 // STOP responsibles group
 
-function db_checkRemoveAccount($adminId) {
+function db_checkRemoveAccount($adminId ?? []) {
 
   $adminId = db_real_escape_string($adminId);
   $counter = 0;
@@ -704,7 +704,7 @@ function getShortStatResp($adminId) {
   $res=db_query ("SELECT `group_of_admin` FROM contacts_resp WHERE `member_key` = '$adminId'");
   while ($row = $res->fetch_assoc()) $resp=$row['group_of_admin'];
 
-  $resp_arr = explode(',', $resp);
+  $resp_arr = explode(',', $resp ?? '');
   if ($adminId == '000005944') {
     array_push($resp_arr, '000001679');
   }/* else if (!in_array('000005944', $resp_arr)) {
@@ -712,7 +712,7 @@ function getShortStatResp($adminId) {
   }*/
 
   $resp3 = [];
-  for ($x = 0; $x < count($resp_arr); $x++) {
+  for ($x = 0; $x < count($resp_arr ?? []); $x++) {
     $key = $resp_arr[$x];
     $res3 = db_query ("SELECT COUNT(*) count FROM contacts WHERE `responsible`='{$key}' AND `notice` <> 2 AND `notice` <> 3");
     while ($row3 = $res3->fetch_assoc()) $resp3[$key]=$row3['count'];

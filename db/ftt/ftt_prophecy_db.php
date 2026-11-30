@@ -42,7 +42,7 @@ class ProphecyDB extends DBQuery
 
     if (!empty($traineeKey) && $traineeKey !== '_all_') { // если задан фильтр обучающийся
       $condition = "fp.member_key = '{$traineeKey}'";
-    } elseif (count($listTraneesByStaff) > 0) { // если задан фильтр служащий
+    } elseif (count((array)$listTraneesByStaff) > 0) { // если задан фильтр служащий
        foreach ($listTraneesByStaff as $key => $value) {
          if ($condition === 1) {
            $condition = " (fp.member_key = '{$key}' ";
@@ -51,7 +51,7 @@ class ProphecyDB extends DBQuery
          }
        }
        $condition .= ') ';
-    } elseif (count($listTraneesByStaff) === 0 && $servingoneKey !== '_all_') { // если задан фильтр служащий для служащего без подчинённых обучающихся
+    } elseif (count((array)$listTraneesByStaff) === 0) { // если задан фильтр служащий для служащего без подчинённых обучающихся  && $servingoneKey !== '_all_'
       $condition = " fp.member_key = '' ";
     }
 

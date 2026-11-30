@@ -5,7 +5,7 @@
 
 /*
 function db_getService($memberId){
-    
+
 
     $memberId = db_real_escape_string($memberId);
     $res = db_query("SELECT `key` FROM event_access WHERE `member_key` = '$memberId' ORDER BY `key`");
@@ -123,7 +123,6 @@ function db_isSingleCityArchiveEvent(){
     $list = array ();
     while ($row = $res->fetch_assoc()) $list[]=$row;
 
-    return count($list) < 2;
+    return count((array)$list) < 2;
 }
 */
-?>

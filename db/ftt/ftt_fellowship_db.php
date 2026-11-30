@@ -107,13 +107,13 @@ function get_communication_records_staff($serving_one, $trainee, $active, $sort=
     $servingList = ftt_lists::get_fellowship_list();
   } elseif ($serving_one === '_allkbk_') {
     $servingList = ftt_lists::kbk_brothers();
-    if (count($servingList) === 0) {
+    if (count($servingList ?? []) === 0) {
       $servingList = [0];
     }
   } else {
     $condition .= " AND ff.serving_one = '{$serving_one}'";
   }
-  if (count($servingList) > 0) {
+  if (count($servingList ?? []) > 0) {
     $tempList = '';
     foreach ($servingList as $key => $value) {
       if (empty($tempList)) {
@@ -227,7 +227,7 @@ function set_communication_record($trainee, $id, $checked=0, $date='', $time_fro
     // проверка времени SELECT * FROM `ftt_fellowship` WHERE `time` BETWEEN '11:00' AND '12:00'
     $res_extra = db_query("SELECT `serving_one` FROM `ftt_fellowship` WHERE (`trainee` = '$trainee' AND `date` = '$date') AND (`time` BETWEEN '$time_from' AND '$time_to')");
     while ($row = $res_extra->fetch_assoc()) $result[] = $row['serving_one'];
-    if (count($result) > 0) {
+    if (count($result ?? []) > 0) {
       return 'error_intersection_' . $result[0];
     }
     // запрос

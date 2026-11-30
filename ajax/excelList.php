@@ -120,7 +120,7 @@ else if (isset($_POST ['members']) && isset ($_POST ['memberslength']) && isset(
     $memberslength = db_real_escape_string($_POST ['memberslength']);
     $membersAll = json_decode($_POST ['members'], TRUE);
     $fields = isset($_POST['fields']) ? explode(',', db_real_escape_string($_POST['fields']) ?? '') : [];
-    $fieldsCount = count($fields);
+    $fieldsCount = count((array)$fields);
     $suplemValues = isset($_POST['general_values']) ? json_decode($_POST['general_values'], TRUE) : NULL;
 
     $title = 'Финансовая помощь';
@@ -257,7 +257,7 @@ else if (isset($_POST ['members']) && isset ($_POST ['memberslength']) && isset(
     $memberslength = db_real_escape_string($_POST ['memberslength']);
     $membersAll = json_decode($_POST ['members'], TRUE);
     $fields = isset($_POST['document']) ? explode(',', db_real_escape_string($_POST['document']) ?? '') : [];
-    $fieldsCount = count($fields);
+    $fieldsCount = count((array)$fields);
 
     $title = 'Список';
     $num=1;
@@ -517,7 +517,7 @@ else if (isset ($_POST ['members']) && isset ($_POST ['memberslength']) && isset
     $membersAll = json_decode($_POST ['members'], TRUE);
     $fields = isset($_POST['document']) && !empty($_POST['document']) ? json_decode($_POST['document'], TRUE) : [];
 
-    $fieldsCount = $fields['name']['arr_date'] ? count($fields)+1 : count($fields);
+    $fieldsCount = $fields['name']['arr_date'] ? count((array)$fields)+1 : count((array)$fields);
     $eventType = $_POST["event_type"];
 
     $title = (isset($_POST ['coord']))? ('Список координаторов') : (isset($_POST ['service'])? 'Список служащих' : 'Полный список');
@@ -608,7 +608,7 @@ else if (isset ($_POST ['members']) && isset ($_POST ['memberslength']) && isset
 
     function replaceSomeWords($str) {
       $arr = explode(" ", $str ?? '');
-      for($i = 0; $i < count($arr);$i ++) {
+      for($i = 0; $i < count((array)$arr);$i ++) {
           $arr[$i];
 
           if ($arr[$i] == 'obl.' || $arr[$i] == 'oblast.' || $arr[$i] == 'oblasty.' || $arr[$i] == 'obl' || $arr[$i] == 'oblast' || $arr[$i] == 'oblasty' || $arr[$i] == 'obl.,' || $arr[$i] == 'oblast.,' || $arr[$i] == 'oblasty.,' || $arr[$i] == 'obl,' || $arr[$i] == 'oblast,' || $arr[$i] == 'oblasty,')
@@ -1360,7 +1360,7 @@ function handle_excel_file($path_to_file, $adminId){
                     }
                 }
 
-                if(count($member) > 0){
+                if(count((array)$member) > 0){
                     $member['ФИО'] = join($fullMemberName, ' ');
                     handleMember($member, $adminId);
                 }

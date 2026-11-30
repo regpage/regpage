@@ -21,7 +21,7 @@ class FttRenderpoints {
       $notForRecommendHeaderClass = 'recommend_not_visible';
     }
     echo "<div class='container'><div class='row text-white bg-secondary rounded mb-4 mt-3 {$notForRecommendHeaderClass}'><h4 class='pl-3 mb-1 mt-1'>{$section}</h4></div>";
-    for ($i=0; $i < count($points); $i++) {
+    for ($i=0; $i < count((array)$points); $i++) {
       if ($points[$i]['group'] === $section) {
         if ($points[$i]['not_for_recommend'] == 1 && $is_recommendator == 1 && $serviceone_role != 3) {
             continue;
@@ -42,7 +42,7 @@ class FttRenderpoints {
         $fields_values = [];
         $db_field = explode(',', $points[$i]['db_field']);
         // если полей больше чем одно
-        if (count($db_field) > 1) {
+        if (count((array)$db_field) > 1) {
           $db_field_temp = [];
           foreach ($db_field as $key => $loop_value) {
             $db_field_temp[] = explode('.', $loop_value);
@@ -87,7 +87,7 @@ class FttRenderpoints {
           echo "<div class='row {$is_display}'><div class='col-5'><span class='title_point'>{$point_title}</span><br><span class='grey_text'>{$point_help}</span></div>";
         }
 
-        if (count($fields_values) > 0) {
+        if (count((array)$fields_values) > 0) {
           $data_value = $fields_values;
         } else {
           $data_value = '';
@@ -185,7 +185,7 @@ class FttRenderpoints {
       }
     } elseif ($type === 'download') { // DOWNLOAD
       $multiple = '';
-      if (count($db_field) > 2) {
+      if (count((array)$db_field) > 2) {
         $multiple = 'multiple';
         $db_tbl_str = $db_field[0][0];
         $db_field_str = $db_field[0][1];
@@ -197,16 +197,16 @@ class FttRenderpoints {
       }
 
       $width_class = '';
-      if (count($db_field) < 3 && $value_str) {
+      if (count((array)$db_field) < 3 && $value_str) {
         $width_class = 'width-95-px';
-      } elseif (count($db_field) > 2 && $value_str) {
+      } elseif (count((array)$db_field) > 2 && $value_str) {
         $width_class = 'b-width-100-px';
       }
 
       echo "<input type='file' id='{$id}' class='input-request {$required_class} {$width_class}  mr-3' data-table='{$db_tbl_str}' data-field='{$db_field_str}' data-value='{$value_str}' data-display_condition='{$other['display_condition']}' {$required} {$multiple} accept='.jpg, .jpeg, .png, .pdf'>";
       // ВЫВОД ЗАГРУЖЕННЫХ ИЗОБРАЖЕНИЙ НА ЭКРАН
-      if (count($db_field) > 2) {
-        for ($i=0; $i < count($value); $i++) {
+      if (count((array)$db_field) > 2) {
+        for ($i=0; $i < count((array)$value); $i++) {
           if (mb_substr(trim($value[$i]), -1) === 'f' || mb_substr(trim($value[$i]), -1) === 'F') {
             echo "<span><a href='{$value[$i]}' target='_blank'><img class='mr-3' src='img/pdf.jpeg' alt='' width='50' data-pic='$i'></a><i class='fa fa-trash pic-delete' data-pic='$i' aria-hidden='true'></i></span>";
           } else { // src='data:image/jpeg;base64,".base64_encode($value[$i])."'

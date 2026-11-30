@@ -21,7 +21,7 @@ class statistics {
     $trainee = false;
     $condition = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           if (!empty($condition)) {
@@ -74,7 +74,7 @@ class statistics {
     $result = [];
     $condition = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           $res = db_query("SELECT COUNT(`id`) AS total FROM `ftt_extra_help` WHERE `member_key`='$key' AND `archive`=0");
@@ -96,7 +96,7 @@ class statistics {
     $condition = '';
     $trainee = false;
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           if (!empty($condition)) {
@@ -127,11 +127,11 @@ class statistics {
 
   static function permissions_data ($memberId)
   {
-    
+
     $condition = '';
     $trainee = false;
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           if (!empty($condition)) {
@@ -201,7 +201,7 @@ class statistics {
 
     $result = [];
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           //`date` >= CURDATE() - INTERVAL 4 DAY `date` != CURDATE() AND DATE_ADD(CURDATE(), INTERVAL -4 DAY)
@@ -250,7 +250,7 @@ class statistics {
     $and = '';
     $conditionBlanks = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         $count = 0;
         foreach ($memberId as $key => $value) {
           if ($count == 0) {
@@ -288,7 +288,7 @@ class statistics {
     $trainee = false;
     $condition = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
           if (!empty($condition)) {
@@ -326,7 +326,7 @@ class statistics {
     $trainee = false;
     $condition = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         $memberKeys = '';
         foreach ($memberId as $key => $value) {
           $key = db_real_escape_string($key);
@@ -378,7 +378,7 @@ class statistics {
     $res = db_query("SELECT `id` FROM `ftt_request` WHERE `notice`= 2");
     while ($row = $res->fetch_assoc()) $result[] = $row['id'];
 
-    return count($result);
+    return count($result ?? []);
 
   }
 }

@@ -158,7 +158,7 @@ else if (isset ($_SESSION["logged-in"])){
               $fellowship_text_name .= ', ' . $name_f;
             }
           }
-          if (count($fellowship_today) > 0) {
+          if (count((array)$fellowship_today) > 0) {
             $fellowship_text = "<strong class='fellowship_today' style='color: red; padding-left: 16px;  padding-right: 5px; padding-top: 16px; display: inline-block;'>Сегодня общение:  {$fellowship_text_name} </strong>";
           }
 
@@ -174,7 +174,7 @@ else if (isset ($_SESSION["logged-in"])){
               $fellowship_cancel_text_name .= ', ' . $name_c;
             }
           }
-          if (count($fellowship_cancel_today) > 0) {
+          if (count((array)$fellowship_cancel_today) > 0) {
             $fellowship_cancel_text = "<strong class='fellowship_today' style='color: red; padding-left: 16px; padding-right: 5px;  padding-top: 10px; display: inline-block;'>Отменено общение:  {$fellowship_cancel_text_name} </strong>";
           }
           $indexStaffFellowship = Fellowship::get_all_fellowship_today_future_trainee($memberId);
@@ -389,18 +389,18 @@ else if (isset ($_SESSION["logged-in"])){
           echo '<span>Запрос заявления на ПВОМ будет доступен после подтверждения аккаунта служащими обучения. Если аккаунт не подтверждён в течение суток, напишите по адресу fttmoscow@gmail.com.</span>';
           echo '</div>';
         }
-        if ((count($application_data) > 0 || count($application_data_interview) > 0) && substr($memberId, 0, 2) !== '99' || $isApplicant): //$ftt_access['group'] !== 'trainee' false ?>
+        if ((count((array)$application_data) > 0 || count((array)$application_data_interview) > 0) && substr($memberId, 0, 2) !== '99' || $isApplicant): //$ftt_access['group'] !== 'trainee' false ?>
           <!-- СПИСОК ЗАЯВЛЕНИЙ РЕКОМЕНДАТОРЫ И СОБЕСЕДУЮЩИЕ || $memberId == '000005716' || $memberId == '000002634'  || ($memberId == '000001679') || ($memberId == '000001679' ) -->
 
           <!-- ИНТЕРВЬЮ И СОБЕСЕДОВАНИЕ -->
           <div class="tab-content" style="margin-top:10px; <?php echo $not_for_show_application; ?>">
-          <?php if (count($application_data) > 0 || count($application_data_interview) > 0): ?>
+          <?php if (count((array)$application_data) > 0 || count((array)$application_data_interview) > 0): ?>
             <?php
             $status_arr = [
               'черновик','рассмотрение заявления служащими','этап рекомендации','рассмотрение рекомендации служащими','на собеседовании','принятие решения', 'решение принято'];
             $status_color = [
               'label-secondary','label-warning','label-warning','label-warning','label-warning','label-warning', 'label-success'];
-            if (count($application_data) > 0): ?>
+            if (count((array)$application_data) > 0): ?>
             <div class="desctopVisible">
               <h4 style="margin-left: 10px;">Заявления для рекомендаций</h4>
             <?php
@@ -413,7 +413,7 @@ else if (isset ($_SESSION["logged-in"])){
             } ?>
             </div>
             <?php endif; ?>
-            <?php if (count($application_data_interview) > 0): ?>
+            <?php if (count((array)$application_data_interview) > 0): ?>
             <div class="desctopVisible">
               <h4 style="margin-left: 10px;">Полновременное обучение</h4>
               <?php // echo getValueFttParamByName("ftt_text"); ?>
@@ -509,13 +509,13 @@ else if (isset ($_SESSION["logged-in"])){
         <!-- Mobile Заявление на ПВОМ -->
         <div class="show-phone">
           <!-- ИНТЕРВЬЮ И СОБЕСЕДОВАНИЕ -->
-          <?php if (count($application_data) > 0 || count($application_data_interview) > 0): ?>
+          <?php if (count((array)$application_data) > 0 || count((array)$application_data_interview) > 0): ?>
             <?php
             $status_arr = [
               'черновик','рассмотрение заявления служащими','этап рекомендации','рассмотрение рекомендации служащими','на собеседовании','принятие решения', 'решение принято'];
             $status_color = [
               'label-secondary','label-warning','label-warning','label-warning','label-warning','label-warning', 'label-success'];
-            if (count($application_data) > 0): ?>
+            if (count((array)$application_data) > 0): ?>
             <div class="">
               <h4 style="">Заявления для рекомендаций</h4>
             <?php
@@ -528,7 +528,7 @@ else if (isset ($_SESSION["logged-in"])){
             } ?>
             </div>
             <?php endif; ?>
-            <?php if (count($application_data_interview) > 0): ?>
+            <?php if (count((array)$application_data_interview) > 0): ?>
             <div class="">
               <h4 style="margin-left: 10px;">Заявления для собеседований</h4>
               <?php // echo getValueFttParamByName("ftt_text"); ?>

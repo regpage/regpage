@@ -19,7 +19,7 @@ function db_copySessions($adminId, $sessionId)
 */
 function db_delete_old_sessions()
 {
-	
+
   $datatime = date("Y-m-d H:i:s");
   db_query ("DELETE FROM admin_session WHERE ($datatime - `time_last_visit`)>356");
 }
@@ -92,9 +92,9 @@ function db_getResponsibleContactsZero() {
 
     $responsiblesZero = [];
     $responsiblesTemp = [];
-    for ($i=0; $i < count($responsibles); $i++) {
+    for ($i=0; $i < count((array)$responsibles); $i++) {
       $temp = explode(',', $responsibles[$i]['group_of_admin']);
-      for ($ii=0; $ii < count($temp); $ii++) {
+      for ($ii=0; $ii < count((array)$temp); $ii++) {
         $tempKey = $temp[$ii];
         $res2=db_query ("SELECT `key`, `name` FROM member WHERE `key` = '$tempKey'");
         while ($row2 = $res2->fetch_assoc()) $responsiblesTemp[$row2['key']]=$row2['name'];
@@ -114,7 +114,7 @@ function db_checkLostContacts($adminsFirstAndSecondRoles='') {
   $b = '(';
   $c = ' ';
 
-  for ($i=0; $i < count($responsiblesOneAndTwo); $i++) {
+  for ($i=0; $i < count((array)$responsiblesOneAndTwo); $i++) {
     $value = $responsiblesOneAndTwo[$i]['member_key'];
     if ($a === '(') {
       $a.="`responsible` <> '".$value."'";
@@ -169,8 +169,8 @@ function db_deleteSameStrLogs() {
     $res1=db_query ("SELECT * FROM activity_log WHERE `admin_key` = '$a'");
     while ($row1 = $res1->fetch_assoc()) $memberStrings[]=$row1;
 
-      for ($i=0; $i < count($memberStrings); $i++) {
-        if (count($memberStrings) - 1 !== $i) {
+      for ($i=0; $i < count((array)$memberStrings); $i++) {
+        if (count((array)$memberStrings) - 1 !== $i) {
           $x = false;
           $x = $memberStrings[$i+1]['page'] === $memberStrings[$i]['page'];
           if ($x) {

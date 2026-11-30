@@ -798,7 +798,7 @@ function db_pickLetters() {
         $letters[] = $row;
     }
 
-    if (count($letters) > 0) {
+    if (count((array)$letters) > 0) {
         return $letters;
     }
     return null;
@@ -1011,7 +1011,7 @@ function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortFie
     $_coord = $coord ? " AND reg.coord='1' " : '';
     $_service = $service ? " AND reg.service_key IS NOT NULL AND reg.service_key <> '' " : '';
     $localityTmp = explode(',', $locality ?? '');
-    if (count($localityTmp) > 1) {
+    if (count((array)$localityTmp) > 1) {
       $_locality = ' AND ' . '(';
       foreach ($localityTmp as $key => $value) {
         $value = db_real_escape_string($value);
@@ -1022,7 +1022,7 @@ function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortFie
       }
       $_locality .= ')';
     }
-    if (count($localityTmp) < 2) {
+    if (count((array)$localityTmp) < 2) {
       $_locality = $locality ? $locality == 'without' ? " AND (m.locality_key IS NULL OR m.locality_key ='') " : " AND m.locality_key ='".db_real_escape_string($locality)."' " : '';
     }
 
@@ -2243,11 +2243,11 @@ function db_confirmRegistrationBulkMembersEvent($admin, $event, $members) {
             }
         }
 
-        if(count($membersWithNotFilledRequiredField) > 0){
+        if(count((array)$membersWithNotFilledRequiredField) > 0){
             throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithNotFilledRequiredField)) ."). Проверьте правильность заполнения обязательных полей!");
         }
 
-        if(count($membersWithWrongRegstate) > 0){
+        if(count((array)$membersWithWrongRegstate) > 0){
             throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithWrongRegstate)) ."). Состояние учасников должно ожидать подтверждения!");
         }
     }
@@ -2799,12 +2799,12 @@ function addZonesForEvent($event_id, $zones, $table) {
     $zonesInfo = $zones ? explode(',', $zones ?? '') : [];
 
     $zonesArr = [];
-    if(count($zonesInfo)>0){
+    if(count((array)$zonesInfo)>0){
         foreach ($zonesInfo as $zone){
             $z = explode(':', $zone ?? '');
             $zonesArr[] = $z[1];
 
-            if(count($existZones) == 0 || !in_array($z[1], $existZones)){
+            if(count((array)$existZones) == 0 || !in_array($z[1], $existZones)){
                 $stmt = $db->prepare("INSERT INTO $_table (event_key, country_key, region_key, locality_key) VALUES (?, ?, ?, ?)");
 
                 $field1 = $z[0] == 'c' ? $z[1] : null;
@@ -2817,8 +2817,8 @@ function addZonesForEvent($event_id, $zones, $table) {
         }
     }
 
-    if(count($existZones)>0){
-        if(count($zonesArr) > 0){
+    if(count((array)$existZones)>0){
+        if(count((array)$zonesArr) > 0){
             foreach ($existZones as $value) {
                 if(!in_array($value, $zonesArr)){
                     db_query("DELETE FROM $_table WHERE event_key='$event_id' AND (locality_key='$value' OR region_key='$value' OR country_key='$value')");
@@ -2932,7 +2932,7 @@ function db_sendMessageToOrganizer($event, $user, $localityKey = ''){
     $organizers = array ();
     $res=db_query ("SELECT `member_key` FROM event_access WHERE `key`='$event' AND `addressee`=1");
     while ($row = $res->fetch_object()) $organizers[]=$row->member_key;
-    if (count($organizers) > 0) {
+    if (count((array)$organizers) > 0) {
       if (!is_array($user)) {
         $username = 'Нет имени.';
         $res3 = db_query("SELECT `name` FROM member WHERE `key`='$user'");
@@ -3022,13 +3022,13 @@ function handleAdminsInEventAccessTable($event_id, $admins, $table) {
     while($row = $res->fetch_assoc()) $adminsFromDB[]=$row['member_key'];
     if($admins[0] != ''){
         foreach ($admins as $a){
-            if(count($adminsFromDB)==0 || !in_array($a, $adminsFromDB)){
+            if(count((array)$adminsFromDB)==0 || !in_array($a, $adminsFromDB)){
                 db_query("INSERT INTO $_table (`key`, `member_key`) VALUES ('$event_id', '$a')");
             }
         }
     }
 
-    if(count($adminsFromDB)>0){
+    if(count((array)$adminsFromDB)>0){
         foreach ($adminsFromDB as $a){
             if($admins[0] == '' || !in_array($a, $admins)){
                 db_query("DELETE FROM $_table WHERE member_key='$a'");
@@ -3401,7 +3401,7 @@ function db_getMemberByEmail($email) {
         while($row = $res->fetch_assoc()) {
             $emails[] = $row['id'];
         }
-        return count($emails) > 0 ? $emails[0] : null;
+        return count((array)$emails) > 0 ? $emails[0] : null;
     }
     return null;
 }
@@ -3417,7 +3417,7 @@ function db_getUserEventEmails($memberId, $eventId) {
         while($row = $res->fetch_assoc()) {
             $emails[$row['id']] = $row;
         }
-        return count($emails) > 0 ? $emails : null;
+        return count((array)$emails) > 0 ? $emails : null;
     }
     return null;
 }
@@ -3672,7 +3672,7 @@ function db_getReferences($sortField, $sortType) {
         $references [] = $row;
     }
 
-    if(count($references) > 0){
+    if(count((array)$references) > 0){
         return $references;
     }
     return null;

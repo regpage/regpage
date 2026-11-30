@@ -121,7 +121,7 @@ if (!IS_GUEST) {
 }
 
 // переадресация на главную если пользователь админ, но не админ мероприятия и него нет зон, а запрашиваемая страница не существует или её нет в списке в данном условии
-if (MEMBER_ID && count(Access::getAdminEventsRespForReg(MEMBER_ID)) == 0 && !IS_ZONE_ADMIN && preg_match("/(index.php)|(signup.php)|(passrec.php)|(login.php)|(ftt_application.php)|(ftt_list.php)|(ftt_schedule.php)|(ftt_absence.php)|(ftt_announcement.php)|(ftt_extrahelp.php)|(ftt_attendance.php)|(ftt_gospel.php)|(ftt_service.php)|(application.php)|(contacts.php)|(profile.php)|(settings.php)|(meetings.php)|(opros.php)|(attend.php)|(ftt_fellowship.php)|(ftt_reading.php)|(ftt_settings.php)|(vtraining.php)|(ch_statistic.php)|(calls.php)/", $_SERVER["SCRIPT_NAME"])==0){ //|(links.php)|(practices.php)
+if (MEMBER_ID && count((array)Access::getAdminEventsRespForReg(MEMBER_ID)) == 0 && !IS_ZONE_ADMIN && preg_match("/(index.php)|(signup.php)|(passrec.php)|(login.php)|(ftt_application.php)|(ftt_list.php)|(ftt_schedule.php)|(ftt_absence.php)|(ftt_announcement.php)|(ftt_extrahelp.php)|(ftt_attendance.php)|(ftt_gospel.php)|(ftt_service.php)|(application.php)|(contacts.php)|(profile.php)|(settings.php)|(meetings.php)|(opros.php)|(attend.php)|(ftt_fellowship.php)|(ftt_reading.php)|(ftt_settings.php)|(vtraining.php)|(ch_statistic.php)|(calls.php)/", $_SERVER["SCRIPT_NAME"])==0){ //|(links.php)|(practices.php)
     header("Location: ".APP_ROOT_PATH);
   	exit;
 }

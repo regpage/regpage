@@ -37,7 +37,7 @@ function db_setEventArchive($eventId, $adminId, $isAdmin, $isSysAdmin){
         if($archive !== NULL){
             db_query("INSERT INTO event_archive
                 (event_type, name, created, locality_key, start_date, end_date, author, members, coordinators, service_key, service_ones, members_count, contrib, currency, event_id)
-                VALUES ('".$archive['event_type']."', '".(explode('(', $archive['name'])[0])."', NOW(), '".$archive['locality_key']."', '".$archive['start_date']."', '".$archive['end_date']."', '".$archive['author']."','".$archive['members']."', '".$archive['coordinators']."', '".$archive['service_key']."', '".$archive['responsibles']."', '".(count(explode(',',$archive['members'])))."', '".$archive['contrib']."', '".$archive['currency']."', '".$archive['key']."')");
+                VALUES ('".$archive['event_type']."', '".(explode('(', $archive['name'] ?? '')[0])."', NOW(), '".$archive['locality_key']."', '".$archive['start_date']."', '".$archive['end_date']."', '".$archive['author']."','".$archive['members']."', '".$archive['coordinators']."', '".$archive['service_key']."', '".$archive['responsibles']."', '".(count(explode(',',$archive['members'] ?? '') ?? []))."', '".$archive['contrib']."', '".$archive['currency']."', '".$archive['key']."')");
 
             db_query("UPDATE event SET archived=1 WHERE `key`='$eventId'");
             db_query("DELETE FROM message WHERE `event_key`='$eventId'");
@@ -140,7 +140,7 @@ function db_addEventArchive($adminId, $data){
             }
         }
         db_query("LOCK TABLES event_archive WRITE");
-        db_query("INSERT INTO event_archive (name, event_type, created, locality_key, author, members, start_date, end_date, members_count, service_ones, contrib, currency) VALUES ('$name', '$eventType', now(), '$eventLocality', '$adminId', '". implode(',', $participantsArr) ."', '$eventStartDate', '$eventEndDate', '".count($participantsArr)."', '". implode(',', $eventAdmins) ."', '$eventContrib', '$eventCurrency')");
+        db_query("INSERT INTO event_archive (name, event_type, created, locality_key, author, members, start_date, end_date, members_count, service_ones, contrib, currency) VALUES ('$name', '$eventType', now(), '$eventLocality', '$adminId', '". implode(',', $participantsArr ?? []) ."', '$eventStartDate', '$eventEndDate', '".count($participantsArr ?? [])."', '". implode(',', $eventAdmins ?? []) ."', '$eventContrib', '$eventCurrency')");
 
         $eventArchiveId = $db->insert_id;
         db_query("UNLOCK TABLES;");

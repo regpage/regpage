@@ -218,7 +218,7 @@ function latesToExtraHelp($member_key)
   $threeLatesCheck = db_query("SELECT * FROM `ftt_late` WHERE member_key ='{$member_key}' AND `done` = 0 ORDER BY `id`");
   while ($row = $threeLatesCheck->fetch_assoc()) $threeLatesCheckList[] = $row;
 
-  if (count($threeLatesCheckList) > 2) {
+  if (count($threeLatesCheckList ?? []) > 2) {
     $text = '';
     $ids = [];
     for ($i = 0; $i <= 2; $i++) {
@@ -227,7 +227,7 @@ function latesToExtraHelp($member_key)
     }
 
     $newExtraHelp = setAddExtraHelp(['date' => date('Y-m-d'), 'member_key' => $member_key, 'reason' => $text, 'author' => '', 'serving_one' => '', 'comment' => '', 'archive_date' => '0000-00-00', 'archive' => 0]);
-    if (count($newExtraHelp) > 0) {
+    if (count($newExtraHelp ?? []) > 0) {
       foreach ($ids as $id) {
         setLateDone($id, 1);
       }

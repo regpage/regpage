@@ -8,7 +8,7 @@ class RenderList {
 /*
   static function list ($data)  {
 
-    for ($i=0; $i < count($data); $i++) {
+    for ($i=0; $i < count((array)$data); $i++) {
       $string = '<div class="row list_string"';
       $string_data = '';
       foreach ($data as $key => $value) {
@@ -19,7 +19,7 @@ class RenderList {
   }*/
 
   static function dataAttr ($data, $fields_for_rendering) {
-    for ($i=0; $i < count($data); $i++) {
+    for ($i=0; $i < count((array)$data); $i++) {
       $string_data = '';
       foreach ($data as $key => $value) {
         if (in_array($key, $fields_for_rendering) || $fields_for_rendering === '_all_') {

@@ -31,8 +31,8 @@ function gospelStatFun($team, $teamsList, $html=true)
     // добавляем недостающие группы группу
     $tempCheck = addMissingGroups($groupsList_temp, $gospelTeamReportData[$key_date]);
 
-    if (count($tempCheck) > 0) {
-      for ($ii=0; $ii < count($tempCheck); $ii++) {
+    if (count((array)$tempCheck) > 0) {
+      for ($ii=0; $ii < count((array)$tempCheck); $ii++) {
         $tempCheckIi = 0;
         if (isset($tempCheck[$ii])) {
           $tempCheckIi = $tempCheck[$ii];
@@ -56,8 +56,8 @@ function gospelStatFun($team, $teamsList, $html=true)
     // добавляем недостающие группы группу
     $tempCheck = addMissingGroups($groupsList_temp, $gospelTeamReportData[$key_date]);
 
-    if (count($tempCheck) > 0) {
-      for ($ii=0; $ii < count($tempCheck); $ii++) {
+    if (count((array)$tempCheck) > 0) {
+      for ($ii=0; $ii < count((array)$tempCheck); $ii++) {
         $tempCheckIi = 0;
         if (isset($tempCheck[$ii])) {
           $tempCheckIi = $tempCheck[$ii];
@@ -85,8 +85,8 @@ function gospelStatFun($team, $teamsList, $html=true)
     $gospelTeamReportData[$key_date] = GospelStatistic::teamReport($team, date_format($date_current_report,"Y-m-d"));
     // добавляем недостающие группы группу
     $tempCheck = addMissingGroups($groupsList_temp, $gospelTeamReportData[$key_date]);
-    if (count($tempCheck) > 0) {
-      for ($ii=0; $ii < count($tempCheck); $ii++) {
+    if (count((array)$tempCheck) > 0) {
+      for ($ii=0; $ii < count((array)$tempCheck); $ii++) {
         $tempCheckIi = 0;
         if (isset($tempCheck[$ii])) {
           $tempCheckIi = $tempCheck[$ii];
@@ -178,7 +178,7 @@ function gospelStatGroupsHtml($membersBlanksStatistic, $teamsList, $gospelTeamRe
           $teamsListGospelTeamZero = $teamsList[$value[0]['gospel_team']];
         }
         echo "<div>"; //<h5>{$teamsListGospelTeamZero}</h5>
-        $count = count($gospelTeamReportData);
+        $count = count((array)$gospelTeamReportData);
       }
       if (empty($value) && $countForGTRDLoop == 0) {
         $keyTemp = periodDateConvert($key);
@@ -228,7 +228,7 @@ function gospelStatGroupsHtml($membersBlanksStatistic, $teamsList, $gospelTeamRe
       $count--;
       $countForGTRDLoop++;
     }
-    if (count($gospelTeamReportData) > 0) {
+    if (count((array)$gospelTeamReportData) > 0) {
       echo "<hr></div>";
     }
 }
@@ -354,7 +354,7 @@ function getDatePeriodText($remainder=7)
 
 function addTraineeAndSort(&$arr, $keyArr, $check)
 {
-  if (count($check) > 0) {
+  if (count((array)$check) > 0) {
     // добавляем
     foreach ($check as $key => $value) {
       $arr[$keyArr][] = array(
@@ -463,7 +463,7 @@ function gospelStatFunPersonal($team,$teamName)
     date_sub($date_current_report,date_interval_create_from_date_string("7 days"));
   }
 
-  if (count($gospelTextData) > 0 || count($trainee_list_team) > 0) {
+  if (count((array)$gospelTextData) > 0 || count((array)$trainee_list_team) > 0) {
 
     $statisticPersonal = [];
     // обучающиеся data

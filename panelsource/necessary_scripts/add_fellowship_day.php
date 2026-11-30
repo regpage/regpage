@@ -43,7 +43,7 @@ function cron_set_fellowship_str() {
   $res = db_query ("SELECT * FROM `ftt_fellowship_tmpl` WHERE `day` = '$dayOfWeek'");
   while ($row = $res->fetch_assoc()) $result[] = $row;
 
-  if (count($result) > 0) {
+  if (count((array)$result) > 0) {
     foreach ($result as $key => $value) {
       $res = db_query ("INSERT INTO `ftt_fellowship` (`serving_one`, `date`, `time`, `duration`) VALUES ('{$value['serving_one']}', (CURDATE() + INTERVAL 14 DAY) , '{$value['time']}', '{$value['duration']}')");
     }

@@ -3,12 +3,12 @@
 // сброс значений полей взнос и комментарий участникам перечисленным в массиве
 function resetFeeAndComment($members)
 {
-  $members = json_decode($members);
+  $members = json_decode($members ?? '');
 
-  if (count($members) === 0) {
+  if (count((array)$members) === 0) {
     return 0;
   }
-  
+
   $condition = "(";
 
   foreach ($members as $key => $value) {

@@ -30,7 +30,7 @@ class Bible
 
   function getBooks($book='')
   {
-    
+
     $book = db_real_escape_string($book);
     $condition = '';
     if (!empty($book)) {
@@ -54,7 +54,7 @@ class Bible
 
   function nextChapter($book, $chapter)
   {
-    for ($i=0; $i < count($this->books); $i++) {
+    for ($i=0; $i < count($this->books ?? []); $i++) {
       if ($book === $this->books[$i][0]) {
         if ($chapter < $this->books[$i][1]) {
           return [$book, $chapter+1];
@@ -74,9 +74,9 @@ class Bible
   function noSpace()
   {
     $booksNoSpace = [];
-    for ($i=0; $i < count($this->books); $i++) {
+    for ($i=0; $i < count($this->books ?? []); $i++) {
       $temp = explode(' ', $this->books[$i][0]);
-      if (count($temp) > 1) {
+      if (count($temp ?? []) > 1) {
         $elementArr = $this->books[$i];
         $elementArr[0] = implode('&nbsp', $temp);
         $booksNoSpace[] = $elementArr;

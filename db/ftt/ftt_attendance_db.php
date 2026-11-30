@@ -111,7 +111,7 @@ function getFttAttendanceSheetAndStrings($list_access, $condition, $admin_id = '
   while ($row = $res->fetch_assoc()) $header[] = $row;
 
 /* // получени строк отключено из соображения производительности
-  for ($i=0; $i < count($header); $i++) {
+  for ($i=0; $i < count($header ?? []); $i++) {
     $sheet_id = $header[$i]['id'];
 
     $res2 = db_query("SELECT `id`, `sheet_id`, `session_name`, `session_time`, `attend_time`, `reason`, `late`
@@ -236,8 +236,8 @@ function set_late_automatic($member_key, $date, $delay, $session_name, $end_time
       ORDER BY fl.date DESC");
     while ($row = $res2->fetch_assoc()) $result[] = $row;
 
-    if (count($result) >= 3) {
-      $count_lates_tmp = count($result);
+    if (count($result ?? []) >= 3) {
+      $count_lates_tmp = count($result ?? []);
       $count_lates = round($count_lates_tmp / 3) * 3;
 
       for ($i=0; $i < $count_lates; $i=$i+3) {
@@ -267,7 +267,7 @@ function set_late_automatic($member_key, $date, $delay, $session_name, $end_time
         $res4 = db_query("INSERT INTO `ftt_extra_help` (`date`, `member_key`, `reason`, `attendance_and_late`, `changed`) VALUES (CURDATE(), '$member_key', '$reason_text', '$attendance_and_late', 1)");
       }
     }
-  return count($result).' '.$count_lates;
+  return count($result ?? []).' '.$count_lates;
 }
 
 function set_extrahelp_automatic($member_key, $date, $reason, $attendance_id, $end_time=0) {
@@ -308,7 +308,7 @@ function add_sessions_staff($session) {
 function add_sessions_staff_all($sessions) {
   $res="";
   $sessions = json_decode($sessions);
-  for ($i=0; $i < count($sessions); $i++) {
+  for ($i=0; $i < count($sessions ?? []); $i++) {
     $res .= add_sessions_staff($sessions[$i]);
   }
   return $res;
@@ -371,7 +371,7 @@ function undo_extrahelp_lates($id)
 
   foreach ($result as $key => $value) {
     $step_1=explode($value, ',');
-    for ($i=0; $i < count($step_1); $i++) {
+    for ($i=0; $i < count($step_1 ?? []); $i++) {
       $step_2=explode($step_1[$i], ':');
       if ($step_2[0] !== $id) {
         $condition = $step_2[1];

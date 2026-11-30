@@ -58,7 +58,7 @@ function db_setVisit($data){
     //$fulltimersCount = (int)($data['fulltimersCount']);
     //$attendMembers = db_real_escape_string( $data['attendMembers']);
     //$listCount = $responsible + $performed;
-    //$listCount = $members ? count(explode(',', $data['members'])) : db_getCountMembersByLocality($locality);
+    //$listCount = $members ? count(explode(',', $data['members'] ?? '') ?? []) : db_getCountMembersByLocality($locality);
 
     if($visitId){
 

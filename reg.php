@@ -6,7 +6,7 @@
 
     global $appRootPath;
 
-    $hasMemberRightToSeePage = count(db_getAdminLocalities($memberId))>0 || db_hasAdminFullAccess($memberId);
+    $hasMemberRightToSeePage = count((array)db_getAdminLocalities($memberId))>0 || db_hasAdminFullAccess($memberId);
     if(!$hasMemberRightToSeePage){
       die();
     }

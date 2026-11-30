@@ -160,7 +160,7 @@ function db_setMeetingMembersList($list, $meetingId, $childrenCount){
     $meetingId = db_real_escape_string($meetingId);
     $childrenCount = (int)$childrenCount;
 
-    $saintsCount = count(explode(',', $list));
+    $saintsCount = count(explode(',', $list ?? '') ?? []);
     $fulltimersCount = getCountFullTimers($list);
     $traineesCount = getCountTrainees($list);
 
@@ -417,7 +417,7 @@ function db_deleteTemplateParticipant($memberId, $mode, $templateId){
       return false;
     }
 
-    if (count($items) > 0){
+    if (count((array)$items) > 0){
         db_query("UPDATE meeting_template SET $field ='". implode(',', $items) ."' WHERE id = '$_templateId' ");
     } else {
         // db_query("DELETE FROM meeting_template WHERE id = '$_templateId' ");
@@ -459,7 +459,7 @@ function db_deleteMeetingTemplate($adminId, $templateId){
             unset($admins[$key]);
         }
 
-        if(count($admins) == 0){
+        if(count((array)$admins) == 0){
             db_query("DELETE FROM meeting_template WHERE id='$_templateId' ");
         }
         else{
@@ -496,13 +496,13 @@ function db_addTemplateMeeting($templateId){
         foreach ($participants as $key => $value) {
             $member = explode(':', $value);
 
-            if(count($member) > 0){
-                if(count($member) == 2){
+            if(count((array)$member) > 0){
+                if(count((array)$member) == 2){
                     $age = $member[0];
                     $category = $member[1];
                 }
                 else{
-                    if(is_string ( $member[0] )){
+                    if(is_string($member[0])){
                         $category = $member[0];
                         $age = 0;
                     }
@@ -528,7 +528,7 @@ function db_addTemplateMeeting($templateId){
         }
 
         $locality = $row['locality_key'];
-        $listCount = count($participants);
+        $listCount = count((array)$participants);
 
         setMeetingByTemplate(['saints_count' => 0, 'trainees_count' => 0,
             'fulltimers_count' => 0,

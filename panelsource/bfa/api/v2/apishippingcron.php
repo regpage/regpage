@@ -14,7 +14,7 @@ $crm_data = new GetTN;
 echo "<h1>Выполнение запроса для BFA</h1>";
 echo "<h2>СТАРТ</h2>";
 echo "<p>Получаем данные из CRM...</p>";
-$counter = count($crm_data->getdata());
+$counter = count((array)$crm_data->getdata());
 echo "<p>Получено $counter записей из CRM.</p>";
 echo "<hr>";
 echo "<h2>Подготавливаем данные для запроса</h2>";

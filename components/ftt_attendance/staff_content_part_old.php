@@ -118,7 +118,7 @@
 
 
           $counter_days = [];
-          for ($i=0; $i < count($data_for_list); $i++) {
+          for ($i=0; $i < count((array)$data_for_list); $i++) {
             if (isset($counter_days[$data_for_list[$i]['member_key']])) {
               $counter_days[$data_for_list[$i]['member_key']]++;
             } else {
@@ -135,7 +135,7 @@
 
           /*$data_session = '';
           $data_session_arr = [];
-          for ($ii=0; $ii < count($value['strings']); $ii++) {
+          for ($ii=0; $ii < count((array)$value['strings']); $ii++) {
             foreach ($value['strings'][$ii] as $key_session => $value_session) {
               $data_session = $data_session . " data-{$key_session}='{$value_session}'";
               //echo "{$key_session}=====> {$data_session}";
@@ -235,7 +235,7 @@
             $comm_ico_str = $value['pause_comment'];
           }
           // блок подготовки комментария для списка
-          if ($value['member_key'] !== $prev_member_key && !$start || count($counter_days ?? []) === 1) {
+          if ($value['member_key'] !== $prev_member_key && !$start || count((array)$counter_days ?? []) === 1) {
             // REGULAR
             $date_start_str = $value['pause_start'];
             $date_stop_str = $value['pause_stop'];
@@ -325,12 +325,12 @@
 
               $first_str = false;
               // рендерим комментарий для первой строки, если в текужщий момент пауза не активна.
-              if (count($counter_days) > 1) {
+              if (count((array)$counter_days) > 1) {
                 echo "<span class='period_col'><span class='desk_show'>{$comm_str} {$f_pause_from} {$f_pause_start} {$f_pause_to} {$f_pause_stop}</span></span>{$comm_ico_str}";
               }
 
             }
-            if (count($counter_days) > 1) {
+            if (count((array)$counter_days) > 1) {
               echo "</div></div>";
             }
             $start = true;
@@ -360,7 +360,7 @@
           }
           $prev_member_key = $value['member_key'];
         endforeach;
-        if (count($data_for_list) > 0) {
+        if (count((array)$data_for_list) > 0) {
           echo "</div></div>";
         }
         ?>

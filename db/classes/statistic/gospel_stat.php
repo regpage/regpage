@@ -77,14 +77,14 @@ class GospelStatistic
   // личная статистика по благовестию
   static function personalReport($memberId, $period=7, $from='CURDATE()')
   {
-    
+
     $period = db_real_escape_string($period);
     $from = db_real_escape_string($from);
     $result = [];
     $and = '';
     $conditionBlanks = '';
     if (is_array($memberId)) {
-      if (count($memberId) > 0) {
+      if (count($memberId ?? []) > 0) {
         $count = 0;
         foreach ($memberId as $key => $value) {
           if ($count == 0) {

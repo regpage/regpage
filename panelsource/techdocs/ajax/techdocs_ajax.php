@@ -13,7 +13,7 @@ if (isset($_GET['type']) && $_GET['type'] === 'save_file') {
     exit();
   }
   $checkName = explode('.', $data->name);
-  if (count($checkName) <= 1 || $checkName[count($checkName)-1] !== 'txt') {
+  if (count((array)$checkName) <= 1 || $checkName[count((array)$checkName)-1] !== 'txt') {
     echo 'File error.' . $checkName[-1];
     exit();
   }

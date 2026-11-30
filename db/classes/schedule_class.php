@@ -77,14 +77,14 @@ class schedule_class {
 
     $correction = self::correction();
     // даты корректировок приводим к нужному типу
-    for ($i=0; $i < count($correction); $i++) {
+    for ($i=0; $i < count($correction ?? []); $i++) {
       $correction_data_tmp = strtotime($correction[$i]['date']);
       $correction[$i]['date'] = $correction_data_tmp;
     }
 
     // Корректировки
     $correction_data = [];
-    for ($ii=0; $ii < count($correction); $ii++) {
+    for ($ii=0; $ii < count($correction ?? []); $ii++) {
       $semester_check;
       $time_zone_check;
       if ($correction[$ii]['semester_range'] === '0') {
@@ -103,15 +103,15 @@ class schedule_class {
         // проверяем количество изменяемых строк
         $correction_strings = explode(',' ,$correction[$ii]['cancel_id']);
 
-        if (count($correction_strings) > 0) {
-          for ($i2=0; $i2 < count($correction_strings); $i2++) {
+        if (count($correction_strings ?? []) > 0) {
+          for ($i2=0; $i2 < count($correction_strings ?? []); $i2++) {
             if ($i2 === 0) {
               $one_corretion = $correction[$ii];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
               $correction_data[] = $one_corretion;
             } else {
               $one_corretion = $correction[$ii];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
               $one_corretion['time'] = '';
               $correction_data[] = $one_corretion;
             }
@@ -129,7 +129,7 @@ class schedule_class {
 
     foreach ($loop_schedule as $key => $value) {
       if ($value[$day_today]) {
-        for ($iii=0; $iii < count($correction_data); $iii++) {
+        for ($iii=0; $iii < count($correction_data ?? []); $iii++) {
           if (!$correction_data[$iii]['cancel_id']) {
             $loop_schedule_extra[] = [
               'session_name' => $correction_data[$iii]['session_name'],
@@ -160,8 +160,8 @@ class schedule_class {
     }
 
     // дополнительные строки
-    if (count($loop_schedule_extra) > 0) {
-      for ($i3=0; $i3 < count($loop_schedule_extra); $i3++) {
+    if (count($loop_schedule_extra ?? []) > 0) {
+      for ($i3=0; $i3 < count($loop_schedule_extra ?? []); $i3++) {
         $loop_schedule[] = $loop_schedule_extra[$i3];
       }
     }

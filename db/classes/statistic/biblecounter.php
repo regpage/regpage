@@ -40,13 +40,13 @@ class BibleCounter
   // рассчёт
   static function calculateTheDifference($member_key, $semester)
   {
-    
+
     $member_key = db_real_escape_string($member_key);
     $sumChapters = self::sumChapters();
     $readBook = self::getRead($member_key);
     $modificator = self::semesterModificator($semester);
     $startPosition = self::get_start_position($member_key);
-    if (count($startPosition) === 0) {
+    if (count($startPosition ?? []) === 0) {
       $startPosition = array('book_ot' => '0', 'read_footnotes_nt' => 0,'book_nt' => '','read_footnotes_ot' => 0);
     }
 

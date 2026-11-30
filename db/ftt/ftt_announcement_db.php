@@ -49,7 +49,7 @@ function saveAnnouncement($data)
     $check_exist = [];
     $res_2 = db_query("SELECT `member_key` FROM `ftt_announcement_recipients` WHERE `id_announcement` = '$id'");
     while ($row = $res_2->fetch_assoc()) $check_exist[] = $row['member_key'];
-    if (count($check_exist) === 0) {
+    if (count($check_exist ?? []) === 0) {
       foreach ($groups as $key => $value) {
         db_query("INSERT INTO `ftt_announcement_recipients` (`id_announcement`, `member_key`) VALUES ('$id', '$value')");
       }

@@ -21,7 +21,7 @@ class HelpSystem
           $references [] = $row;
       }
 
-      if(count($references) > 0){
+      if(count($references ?? []) > 0){
           return $references;
       }
       return null;

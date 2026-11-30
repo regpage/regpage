@@ -6,7 +6,7 @@ class render_list {
 
   static function list ($data)  {
 
-    for ($i=0; $i < count($data); $i++) {
+    for ($i=0; $i < count($data ?? []); $i++) {
       $string = '<div class="row list_string"';
       $string_data = '';
       foreach ($data as $key => $value) {

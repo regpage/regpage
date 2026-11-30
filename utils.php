@@ -27,7 +27,7 @@ class UTILS
     static function formatDate ($d) {
         $date = new DateTime($d);
         $test_arr  = explode('-', $d);
-        return count($test_arr) == 3 && checkdate($test_arr[1], $test_arr[2], $test_arr[0]) ? $date->format('d.m.Y') : "";
+        return count((array)$test_arr) == 3 && checkdate($test_arr[1], $test_arr[2], $test_arr[0]) ? $date->format('d.m.Y') : "";
     }
 
     static function getLinkToCreateMemberEvent ($memberId, $eventId){

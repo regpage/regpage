@@ -23,7 +23,7 @@
       $seleted_options_value = explode(',', $seleted_options_value);
       foreach ($list as $key => $value) {
         $default = '';
-        /*if (count($seleted_options_value) === 0 && $value === $seleted_option_default) {
+        /*if (count((array)$seleted_options_value) === 0 && $value === $seleted_option_default) {
           $default = 'checked';
         }*/
 

@@ -54,7 +54,7 @@ function cron_set_fellowship_str() {
       WHERE `day` = '{$daysOfWeek[$start]}'"); //  AND (`serving_one`='000010532' OR `serving_one`='000010642' OR `serving_one`='000009703' OR `serving_one`='000007096' OR `serving_one`='000003195' OR `serving_one`='000002097' OR `serving_one`='000002634')
     while ($row = $res->fetch_assoc()) $result[] = $row;
 
-    if (count($result) > 0) {
+    if (count((array)$result) > 0) {
       foreach ($result as $key => $value) {
         $res = db_query ("INSERT INTO `ftt_fellowship` (`serving_one`, `date`, `time`, `duration`) VALUES ('{$value['serving_one']}', (CURDATE() + INTERVAL {$period} DAY) , '{$value['time']}', '{$value['duration']}')");
       }

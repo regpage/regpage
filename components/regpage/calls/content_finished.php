@@ -59,7 +59,7 @@
     </div>
   <?php endforeach; ?>
   <?php
-  $countCallPositions = count($callPositions);
+  $countCallPositions = count((array)$callPositions);
    if ($countCallPositions >= 50 && ($countCallPositions % 50 === 0)): ?>
     <div class="row pt-3">
         <div class="col text-center">

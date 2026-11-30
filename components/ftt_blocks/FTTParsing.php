@@ -13,7 +13,7 @@ class FTTParsing
     if (!is_array($string)) {
         $string = explode('[',$string);
         $temp_string = [];
-        if (count($string) === 2) {
+        if (count((array)$string) === 2) {
           $string_2 = explode(']',$string[1]);
           $string_3 = explode(',',$string_2[0]);
           $space = ' ';
@@ -25,13 +25,13 @@ class FTTParsing
           } else {
             $result = $string[0].' '.$string_3[1].$space.$string_2[1];
           }
-        } elseif (count($string) > 2) {
-          for ($i=0; $i < count($string); $i++) {
+        } elseif (count((array)$string) > 2) {
+          for ($i=0; $i < count((array)$string); $i++) {
             if ($i=== 0) {
               $temp_string[] = $string[$i];
             } else {
               $temp = explode(']', $string[$i]);
-              if (count($temp) > 1) {
+              if (count((array)$temp) > 1) {
                 $temp_gender = explode(',', $temp[0]);
                 if ($male == 1) {
                   $temp_string[] = $temp_gender[0];
@@ -63,7 +63,7 @@ class FTTParsing
       $is_string = 1;
     }
     if ($is_string === 0) {
-      for ($i=0; $i < count($string); $i++) {
+      for ($i=0; $i < count((array)$string); $i++) {
         $temp = trim($string[$i]);
         if (substr($temp, 0, 1) === '[' && $male == 1) { // male
           $result[] = trim($temp,'[');
@@ -84,16 +84,16 @@ class FTTParsing
   static function variables($string, $male)
   {
     $array = explode('{',$string);
-    if (count($array) < 2) {
+    if (count((array)$array) < 2) {
       return $string;
     }
     $res_array = [];
-    for ($i=0; $i < count($array); $i++) {
+    for ($i=0; $i < count((array)$array); $i++) {
       if ($i=== 0) {
         $res_array[] = $array[$i];
       } else {
         $temp = explode('}', $array[$i]);
-        if (count($temp) > 1) {
+        if (count((array)$temp) > 1) {
           $res_array[] = $temp[0];
           $res_array[] = $temp[1];
         } else {

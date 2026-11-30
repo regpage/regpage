@@ -19,7 +19,7 @@ if (isset($_GET['get'])) {
 */
 
   $result = array_diff($chatId, $contactId);
-  //print_r(count($result));
+  //print_r(count((array)$result));
   //exit();
   $resultTmp = [];
   $count = 0;
@@ -27,7 +27,7 @@ if (isset($_GET['get'])) {
   $sql = '';
   //$counterloop = 0;
 
-  for ($i = 0; $i < count($result); $i++) {
+  for ($i = 0; $i < count((array)$result); $i++) {
     /*if ($counterloop > 4) {
       break;
     }*/
@@ -48,7 +48,7 @@ if (isset($_GET['get'])) {
       $count = 0;
       //$counterloop++;
       break;
-    } elseif (($i+1) === count($result)) {
+    } elseif (($i+1) === count((array)$result)) {
       foreach ($resultTmp as $value) {
         if (!empty($value)) {
           if (empty($resultTxt)) {
@@ -65,7 +65,7 @@ if (isset($_GET['get'])) {
 
     $count++;
   }
-  $counter = count($result);
+  $counter = count((array)$result);
 
   echo json_encode(array("result" => $sql));
   exit();
