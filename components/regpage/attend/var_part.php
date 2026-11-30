@@ -79,8 +79,8 @@ if (isset($_COOKIE['flt_members_localities']) && !empty($_COOKIE['flt_members_lo
 // готовим текст для поля редакторы
 function prepareDataEditors($value='')
 {
-  if (!empty($value->editors) && strlen($value->editors) > 9) {
-    $editorsKeys = explode(',',$value->editors);
+  if (!empty($value->editors) && strlen($value->editors ?? '') > 9) {
+    $editorsKeys = explode(',',$value->editors ?? '');
     if (isset($editorsKeys[1])) {
       $editorsText = 'Редакторы — ' . short_name::short(Member::get_name($editorsKeys[0])) . ', ' . short_name::short(Member::get_name($editorsKeys[1]));
     } else {

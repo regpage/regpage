@@ -164,8 +164,10 @@
       </div>
       <!-- Modal body -->
       <div class="modal-body">
-        <div id="bible_statistic_list_semester_data" class="container" style="max-height: 500px; overflow: auto;">
-
+        <div class="bible_scroll_wrapper" style="height: 500px; max-height: 500px; overflow-y: scroll; overflow-x: auto; -webkit-overflow-scrolling: touch; position: relative; -webkit-transform: translateZ(0); transform: translateZ(0);">
+          <div id="bible_statistic_list_semester_data" class="container">
+            <!-- сюда вставляем таблицу со статистикой чтения -->
+          </div>
         </div>
       </div>
       <!-- Modal footer -->

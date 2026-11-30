@@ -218,7 +218,7 @@ function getServiceOnesWithTrainees ()
 
 
     // ==== Пророчествование отчёт
-    $prophecy_text = '<b>Пророчествование в прошедшее воскресенье:</b><br>';
+    $prophecy_text = '<b>Пророчествование:</b><br>';
     if (!empty($announcements) || !empty($absence) || !empty($attendance) || !empty($extraHelp) || !empty($missingClass) || !empty($fellowship_text) || !empty($fellowship_cancel_text_name) || !empty($prophecyStatusUnderReviewText)) {
       $prophecy_text = '<br>' . $prophecy_text;
     }
@@ -260,7 +260,7 @@ function getServiceOnesWithTrainees ()
         $reasonText = " Ошибка<br>";
       }
     }
-    $prophecy_text .= "<a href='https://reg-page.ru/ftt_attendance.php'>Перейти в раздел «Листы посещаемости»</a><br>";
+    $prophecy_text .= "<a href='https://reg-page.ru/ftt_prophecy.php'>Перейти в раздел «Пророчество»</a><br>";
 
     /***  ОТПРАВКА ПИСЬМА  **/
     //a.rudanok@gmail.com

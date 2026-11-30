@@ -99,7 +99,7 @@ class CallsDB extends DBQuery
   // проверяем дубликаты номера телефона в базе
   static function checkPhoneNumber($data, $checkData = [])
   {
-    $result = ''; // && strlen(substr($data->phone, 1)) === 10
+    $result = ''; // && strlen(substr($data->phone ?? '', 1) ?? '') === 10
     if (isset($data->phone) && !empty($data->phone)
     && ((isset($data->id) && !empty($data->id) && isset($checkData['phone']) && $checkData['phone'] !== $data->phone)
     || (!isset($data->id) || empty($data->id)))) {

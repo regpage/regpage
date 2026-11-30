@@ -79,7 +79,7 @@ define("IS_FTT_PAGE", Access::isFttPage());
 
 // разбор адресов Custom page. Если название страницы состоит из двух символов типа '/bt'
 // Названия разделов из двух символов не допустимы, такие названия используются для специальных страниц
-if (strlen($_SERVER['REQUEST_URI']) == 3) {
+if (strlen($_SERVER['REQUEST_URI'] ?? '') == 3) {
   // СДЕЛАТЬ ПОДОБНЫЕ КЛАССЫ НА БАЗЕ КЛАССА С ПОДОБНЫМ ЗАПРОСАМ
   require_once "db/classes/common/custom_page.php";
   require_once "components/main/custom_page.php";

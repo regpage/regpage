@@ -8,7 +8,7 @@ echo $buttonCloseRenderer ->render();*/
 
 foreach (ProphecyDB::getListForServingones($cookieFltListTrainee, $listTraneesByStaffForFlt, $cookieFltListCurrents, $sortField, $sortType) as $key => $value): ?>
   <?php // заменить на исправленный cutString
-  if (mb_strlen($value['topic']) > 82) {
+  if (mb_strlen($value['topic'] ?? '') > 82) {
     $shortTopic = mb_substr($value['topic'], 0, 82).'...';
   } else {
     $shortTopic = $value['topic'];

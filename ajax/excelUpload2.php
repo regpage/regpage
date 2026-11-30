@@ -7,7 +7,13 @@ header("Content-Type: application/json; charset=utf-8");
 
 function fileUploader($upfile){
   /*/home/regpager/tmp/ ИЛИ /tmp/*/
+
+if ($_SERVER['HTTP_HOST'] == 'dvlp.new-constellation.ru') {
+  $target_dir = '/home/serving/tmp/';
+} else {
   $target_dir = "/home/regpager/tmp/";
+}
+
   $target_file = $target_dir.basename($_FILES["upload_file"]["tmp_name"]);
   $uploadOk = 1;
 
@@ -22,7 +28,7 @@ function fileUploader($upfile){
    $nrColumns = ord($highestColumn) - 64;
 
    for ($row = 1; $row <= $highestRow; ++ $row) {
-// limit of strings 999
+// limit of strings 9999
      if ($row > 9999) {
        break;
      }
@@ -38,7 +44,7 @@ function fileUploader($upfile){
          $valTmp = $cellTmp->getValue();
          //$valTmp = date('Y-m-d', PHPExcel_Shared_Date::ExcelToPHP($valTmp));
          $dataType = PHPExcel_Cell_DataType::dataTypeForValue($valTmp);
-         if ($dataType == 'n' && strlen(strval($valTmp)) > 6) {
+         if ($dataType == 'n' && strlen(strval($valTmp) ?? '') > 6) {
           $valTmpY = date('Y', PHPExcel_Shared_Date::ExcelToPHP($valTmp));
           $valTmpM = date('m', PHPExcel_Shared_Date::ExcelToPHP($valTmp));
           $valTmpD = date('d', PHPExcel_Shared_Date::ExcelToPHP($valTmp));
@@ -71,4 +77,3 @@ function fileUploader($upfile){
 }
 
 fileUploader($_FILES["upload_file"]);
-?>

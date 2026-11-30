@@ -39,7 +39,7 @@ class Colleges
   }
 
   function db_setCollege($collegeId, $name, $shortName, $locality, $adminId){
-      
+
       $collegeId = db_real_escape_string($collegeId);
       $name = db_real_escape_string($name);
       $shortName = db_real_escape_string($shortName);
@@ -63,7 +63,7 @@ class Colleges
       $res=db_query ("SELECT `key` as id FROM college WHERE `key` LIKE '9%' ORDER BY `key` DESC LIMIT 1");
       $row = $res->fetch_object();
       $key = "90000";
-      if ($row && strlen($row->id) == 5) $key = (string)($row->id + 1);
+      if ($row && strlen($row->id ?? '') == 5) $key = (string)($row->id + 1);
       return $key;
   }
 

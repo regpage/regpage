@@ -204,7 +204,7 @@ class PHPExcel_IOFactory
 	public static function identify($pFilename) {
 		$reader = self::createReaderForFile($pFilename);
 		$className = get_class($reader);
-		$classType = explode('_',$className);
+		$classType = explode('_',$className ?? '');
 		unset($reader);
 		return array_pop($classType);
 	}	//	function identify()

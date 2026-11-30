@@ -324,7 +324,7 @@ class PHPExcel_Shared_Date
 			//		we don't want to test for any of our characters within the quoted blocks
 			if (strpos($pFormatCode,'"') !== FALSE) {
 				$segMatcher = FALSE;
-				foreach(explode('"',$pFormatCode) as $subVal) {
+				foreach(explode('"',$pFormatCode ?? '') as $subVal) {
 					//	Only test in alternate array entries (the non-quoted blocks)
 					if (($segMatcher = !$segMatcher) &&
 						(preg_match('/(^|\])[^\[]*['.self::$possibleDateFormatCharacters.']/i',$subVal))) {

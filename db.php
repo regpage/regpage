@@ -93,7 +93,7 @@ function db_getMemberNameEmailShort ($memberId) {
     $memberId = db_real_escape_string($memberId);
     $res=db_query ("SELECT name, email FROM member WHERE `key`='$memberId'");
     $row = $res->fetch_assoc();
-    $pieces = explode(" ", $row['name']);
+    $pieces = explode(" ", $row['name'] ?? '');
     $firstname = $pieces[1];
     $secondname = $pieces[2];
 
@@ -826,7 +826,7 @@ function db_dequeueLetter ($id, $result) {
                     DELETE FROM send_queue WHERE id = $id");
 }
 
-function db_getDashboardMembers ($adminId, $eventId, $sortField='name', $sortType='asc', $searchText, $regstate, $locality, $letter = 'Все') {
+function db_getDashboardMembers ($adminId, $eventId, $sortField='name', $sortType='asc', $searchText = null, $regstate = null, $locality = null, $letter = 'Все') {
     $adminId = db_real_escape_string($adminId);
     $searchText = db_real_escape_string($searchText);
     $letter = db_real_escape_string($letter);
@@ -950,7 +950,7 @@ function db_getDashboardMembers ($adminId, $eventId, $sortField='name', $sortTyp
 
 
 // check using to remove
-function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortField='name', $sortType='asc', $searchText, $coord, $service, $locality, $letter='Все') {
+function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortField='name', $sortType='asc', $searchText = null, $coord = null, $service = null, $locality = null, $letter = null) {
     $eventId = (int)$eventId;
     $searchText = db_real_escape_string($searchText);
     $letter = db_real_escape_string(trim($letter ?? ''));
@@ -1010,7 +1010,7 @@ function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortFie
 
     $_coord = $coord ? " AND reg.coord='1' " : '';
     $_service = $service ? " AND reg.service_key IS NOT NULL AND reg.service_key <> '' " : '';
-    $localityTmp = explode(',', $locality);
+    $localityTmp = explode(',', $locality ?? '');
     if (count($localityTmp) > 1) {
       $_locality = ' AND ' . '(';
       foreach ($localityTmp as $key => $value) {
@@ -2740,8 +2740,8 @@ function db_handleEvent ($name, $locality, $author, $start_date, $end_date, $reg
     if (!isset($reg_members_email)) {
         throw new InvalidArgumentException('Нет емайл у ответственного за мероприятие');
     }
-    $adminsFromForm = explode (',', $reg_members);
-    $adminsEmailFromForm = explode (',', $reg_members_email);
+    $adminsFromForm = explode (',', $reg_members ?? '');
+    $adminsEmailFromForm = explode (',', $reg_members_email ?? '');
 
     $team_key = handleAdminsInTeamTable($team_key, $adminsEmailFromForm);
 
@@ -2796,12 +2796,12 @@ function addZonesForEvent($event_id, $zones, $table) {
         }
     }
 
-    $zonesInfo = $zones ? explode(',', $zones) : [];
+    $zonesInfo = $zones ? explode(',', $zones ?? '') : [];
 
     $zonesArr = [];
     if(count($zonesInfo)>0){
         foreach ($zonesInfo as $zone){
-            $z = explode(':', $zone);
+            $z = explode(':', $zone ?? '');
             $zonesArr[] = $z[1];
 
             if(count($existZones) == 0 || !in_array($z[1], $existZones)){
@@ -2855,7 +2855,7 @@ function db_sendMessageNewMember($userEmail, $name) {
     Emailing::send($userEmail, $title, $body);
 }
 
-function db_sendMsgToRespOneSync($type='', $data){
+function db_sendMsgToRespOneSync($type, $data){
     if($type != ''){
 
         switch ($type){
@@ -2880,7 +2880,7 @@ function db_sendMsgToRespOneSync($type='', $data){
         // $headers = "MIME-Version: 1.0\r\nContent-type: text/html; charset=utf-8\r\nFrom: REG-PAGE<info@reg-page.ru>\r\nReply-To: REG-PAGE<info@reg-page.ru>\r\n";
         $email = db_getEmailRespOneSync();
         if($email){
-            $emailArr = explode(',', $email);
+            $emailArr = explode(',', $email ?? '');
             foreach ($emailArr as $value) {
                 // EMAILS::sendEmail($value, $title, $body, 'info@reg-page.ru');
                 Emailing::send($value, $title, $body, 'info@reg-page.ru', 'Сайт регистрации');
@@ -3585,7 +3585,7 @@ function db_inviteUsersToEvent($showAdminName, $adminId, $members, $eventId){
     $errorMembeIdArr = array();
     $errorMembeEmailArr = array();
 
-    $membersArr = explode(',', $_members);
+    $membersArr = explode(',', $_members ?? '');
 
     foreach ($membersArr as $memberId) {
         $res = db_query("SELECT m.name FROM reg r INNER JOIN member m ON m.key=r.member_key WHERE r.event_key='$_eventId' AND r.member_key='$memberId'");

@@ -652,7 +652,7 @@ class PHPExcel_ReferenceHelper
 	 */
 	public function updateFormulaReferences($pFormula = '', $pBefore = 'A1', $pNumCols = 0, $pNumRows = 0, $sheetName = '') {
 		//	Update cell references in the formula
-		$formulaBlocks = explode('"',$pFormula);
+		$formulaBlocks = explode('"',$pFormula ?? '');
 		$i = false;
 		foreach($formulaBlocks as &$formulaBlock) {
 			//	Ignore blocks that were enclosed in quotes (alternating entries in the $formulaBlocks array after the explode)

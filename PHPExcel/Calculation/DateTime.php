@@ -486,7 +486,7 @@ class PHPExcel_Calculation_DateTime {
 		$dateValue	= str_replace(array('/','.','-','  '),array(' ',' ',' ',' '),$dateValue);
 
 		$yearFound = false;
-		$t1 = explode(' ',$dateValue);
+		$t1 = explode(' ',$dateValue ?? '');
 		foreach($t1 as &$t) {
 			if ((is_numeric($t)) && ($t > 31)) {
 				if ($yearFound) {

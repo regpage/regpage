@@ -21,6 +21,12 @@
     $allLocalities = db_getLocalities();
     $listMyAdmins = db_getAdminResponsiblesGroup($memberId);
     $contactsAdminData = db_getContactsRoleAdmin($memberId);
+    ?>
+    <script>
+      var data_page = {};
+      data_page.admin_name = '<?php echo db_getAdminNameById($memberId);?>';
+    </script>
+    <?php
     /*$idBlank = '';
     if (isset($_GET['id']) && !empty($_GET['id'])) {
       $idBlank = $_GET['id'];
@@ -938,14 +944,12 @@
 </div> -->
 
     <script>
-      var data_page = {};
-
       var projectFreeOptions = '<?php echo $projectFreeOption; ?>';
       if (projectFreeOptions === 'Не указан') {
         $('#freeOption').show();
       }
 
-      data_page.admin_name = '<?php echo db_getAdminNameById($memberId);?>';
+
 
       data_page.members_admin_responsibles = [];
       respAdmTmp = '<?php foreach (db_getAdminByLocalityCnt($adminLocality) as $id => $name) echo $name['key'].'_'.$name['name'].'_'; ?>';

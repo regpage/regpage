@@ -704,7 +704,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 								if (isset($xmlSheet->sheetViews->sheetView->selection)) {
 									if (isset($xmlSheet->sheetViews->sheetView->selection['sqref'])) {
 										$sqref = (string)$xmlSheet->sheetViews->sheetView->selection['sqref'];
-										$sqref = explode(' ', $sqref);
+										$sqref = explode(' ', $sqref ?? '');
 										$sqref = $sqref[0];
 										$docSheet->setSelectedCells($sqref);
 									}
@@ -1202,7 +1202,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 								foreach ($xmlSheet->dataValidations->dataValidation as $dataValidation) {
 								    // Uppercase coordinate
 							    	$range = strtoupper($dataValidation["sqref"]);
-									$rangeSet = explode(' ',$range);
+									$rangeSet = explode(' ',$range ?? '');
 									foreach($rangeSet as $range) {
 										$stRange = $docSheet->shrinkRangeToFit($range);
 
@@ -1343,9 +1343,9 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 	    									    $comment->getFillColor()->setRGB( $fillColor );
 
 	    									    // Parse style
-	    									    $styleArray = explode(';', str_replace(' ', '', $style));
+	    									    $styleArray = explode(';', str_replace(' ', '', $style) ?? '');
 	    									    foreach ($styleArray as $stylePair) {
-	    									        $stylePair = explode(':', $stylePair);
+	    									        $stylePair = explode(':', $stylePair ?? '');
 
 	    									        if ($stylePair[0] == 'margin-left')     $comment->setMarginLeft($stylePair[1]);
 	    									        if ($stylePair[0] == 'margin-top')      $comment->setMarginTop($stylePair[1]);
@@ -1579,7 +1579,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 
 											case '_xlnm.Print_Titles':
 												// Split $extractedRange
-												$extractedRange = explode(',', $extractedRange);
+												$extractedRange = explode(',', $extractedRange ?? '');
 
 												// Set print titles
 												foreach ($extractedRange as $range) {
@@ -1598,10 +1598,10 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 												break;
 
 											case '_xlnm.Print_Area':
-												$rangeSets = explode(',', $extractedRange);		// FIXME: what if sheetname contains comma?
+												$rangeSets = explode(',', $extractedRange ?? '');		// FIXME: what if sheetname contains comma?
 												$newRangeSets = array();
 												foreach($rangeSets as $rangeSet) {
-													$range = explode('!', $rangeSet);	// FIXME: what if sheetname contains exclamation mark?
+													$range = explode('!', $rangeSet ?? '');	// FIXME: what if sheetname contains exclamation mark?
 													$rangeSet = isset($range[1]) ? $range[1] : $range[0];
 													if (strpos($rangeSet, ':') === FALSE) {
 														$rangeSet = $rangeSet . ':' . $rangeSet;
@@ -1652,7 +1652,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 
 										default:
 											if ($mapSheetId[(integer) $definedName['localSheetId']] !== null) {
-												$range = explode('!', (string)$definedName);
+												$range = explode('!', (string)$definedName ?? '');
 												if (count($range) == 2) {
 													$range[0] = str_replace("''", "'", $range[0]);
 													$range[0] = str_replace("'", "", $range[0]);
@@ -1678,7 +1678,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 										$locatedSheet = $excel->getSheetByName($extractedSheetName);
 
 										// Modify range
-										$range = explode('!', $extractedRange);
+										$range = explode('!', $extractedRange ?? '');
 										$extractedRange = isset($range[1]) ? $range[1] : $range[0];
 									}
 
@@ -2029,10 +2029,10 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 	private static function toCSSArray($style) {
 		$style = str_replace(array("\r","\n"), "", $style);
 
-		$temp = explode(';', $style);
+		$temp = explode(';', $style ?? '');
 		$style = array();
 		foreach ($temp as $item) {
-			$item = explode(':', $item);
+			$item = explode(':', $item ?? '');
 
 			if (strpos($item[1], 'px') !== false) {
 				$item[1] = str_replace('px', '', $item[1]);

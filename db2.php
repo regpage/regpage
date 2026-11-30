@@ -228,21 +228,21 @@ return $admins;
 function db_getResponsiblesLocality() {
   $memberId = db_getMemberIdBySessionId (session_id());
   $localities = db_getAdminMeetingLocalities($memberId);
-  $sqlLoc;
+  $whereClause = '';
 
   if (!$localities) {
     return [];
   }
   foreach ($localities as $key4 => $value4) {
-    if ($sqlLoc) {
-      $sqlLoc = $sqlLoc." OR locality_key = '$key4'";
+    if ($whereClause) {
+      $whereClause = $whereClause." OR locality_key = '$key4'";
     } else {
-      $sqlLoc = " locality_key = '$key4'";
+      $whereClause = " locality_key = '$key4'";
     }
   }
   // соединить таблицу с МЕМБЕР что бы сразу получить ФИО ответственных
 // Здесь лучше отсортировать участников из нужных зон, доступных администратору
-  $res = db_query("SELECT `member_key` FROM access WHERE ($sqlLoc)");
+  $res = db_query("SELECT `member_key` FROM access WHERE ($whereClause)");
 
   $types = array ();
   while ($row = $res->fetch_assoc()) $types[]=$row['member_key'];

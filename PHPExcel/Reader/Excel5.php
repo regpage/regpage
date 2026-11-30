@@ -997,7 +997,7 @@ class PHPExcel_Reader_Excel5 extends PHPExcel_Reader_Abstract implements PHPExce
 				case pack('C', 0x06):
 					// print area
 					//	in general, formula looks like this: Foo!$C$7:$J$66,Bar!$A$1:$IV$2
-					$ranges = explode(',', $definedName['formula']); // FIXME: what if sheetname contains comma?
+					$ranges = explode(',', $definedName['formula'] ?? ''); // FIXME: what if sheetname contains comma?
 
 					$extractedRanges = array();
 					foreach ($ranges as $range) {
@@ -1005,7 +1005,7 @@ class PHPExcel_Reader_Excel5 extends PHPExcel_Reader_Abstract implements PHPExce
 						//		Foo!$C$7:$J$66
 						//		Bar!$A$1:$IV$2
 
-						$explodes = explode('!', $range);	// FIXME: what if sheetname contains exclamation mark?
+						$explodes = explode('!', $range ?? '');	// FIXME: what if sheetname contains exclamation mark?
 						$sheetName = trim($explodes[0] ?? '', "'");
 
 						if (count($explodes) == 2) {
@@ -1032,14 +1032,14 @@ class PHPExcel_Reader_Excel5 extends PHPExcel_Reader_Abstract implements PHPExce
 					// 3. both repeating rows and repeating columns
 					//		formula looks like this: Sheet!$A$1:$B$65536,Sheet!$A$1:$IV$2
 
-					$ranges = explode(',', $definedName['formula']); // FIXME: what if sheetname contains comma?
+					$ranges = explode(',', $definedName['formula'] ?? ''); // FIXME: what if sheetname contains comma?
 
 					foreach ($ranges as $range) {
 						// $range should look like this one of these
 						//		Sheet!$A$1:$B$65536
 						//		Sheet!$A$1:$IV$2
 
-						$explodes = explode('!', $range);
+						$explodes = explode('!', $range ?? '');
 
 						if (count($explodes) == 2) {
 							if ($docSheet = $this->_phpExcel->getSheetByName($explodes[0])) {
@@ -1047,7 +1047,7 @@ class PHPExcel_Reader_Excel5 extends PHPExcel_Reader_Abstract implements PHPExce
 								$extractedRange = $explodes[1];
 								$extractedRange = str_replace('$', '', $extractedRange);
 
-								$coordinateStrings = explode(':', $extractedRange);
+								$coordinateStrings = explode(':', $extractedRange ?? '');
 								if (count($coordinateStrings) == 2) {
 									list($firstColumn, $firstRow) = PHPExcel_Cell::coordinateFromString($coordinateStrings[0]);
 									list($lastColumn, $lastRow) = PHPExcel_Cell::coordinateFromString($coordinateStrings[1]);
@@ -1068,7 +1068,7 @@ class PHPExcel_Reader_Excel5 extends PHPExcel_Reader_Abstract implements PHPExce
 				}
 			} else {
 				// Extract range
-				$explodes = explode('!', $definedName['formula']);
+				$explodes = explode('!', $definedName['formula'] ?? '');
 
 				if (count($explodes) == 2) {
 					if (($docSheet = $this->_phpExcel->getSheetByName($explodes[0])) ||

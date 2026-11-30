@@ -118,6 +118,8 @@ if (isset ($_GET["invited"])){
     }
 }
 */
+$indexStaffFellowship = '';
+$extra_help_count = '';
 
 if (isset ($_SESSION["logged-in"]) && $specPage){
     echo '<div class="container"><div style="background-color: white; padding: 20px;">';

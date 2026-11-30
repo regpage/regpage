@@ -758,7 +758,7 @@ class PHPExcel_Writer_Excel2007_Worksheet extends PHPExcel_Writer_Excel2007_Writ
 			$range = $range[0];
 			//	Strip any worksheet ref
 			if (strpos($range[0],'!') !== false) {
-				list($ws,$range[0]) = explode('!',$range[0]);
+				list($ws,$range[0]) = explode('!',$range[0] ?? '');
 			}
 			$range = implode(':', $range);
 

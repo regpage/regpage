@@ -42,9 +42,9 @@
           $semester = $value['semester'];
           $reason = $value['reason'];
           $reason_short;
-          if (strlen($reason) > 30) {
+          if (strlen($reason ?? '') > 30) {
             $reason_short = iconv_substr($reason, 0, 84, 'UTF-8');
-            if (strlen($reason) >= 84) {
+            if (strlen($reason ?? '') >= 84) {
               //$reason_short .= '...';
             }
           } else {

@@ -296,7 +296,7 @@ class PHPExcel_Chart_DataSeriesValues
 				}
 				unset($dataValue);
 			} else {
-				$cellRange = explode('!',$this->_dataSource);
+				$cellRange = explode('!',$this->_dataSource ?? '');
 				if (count($cellRange) > 1) {
 					list(,$cellRange) = $cellRange;
 				}

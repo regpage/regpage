@@ -360,7 +360,7 @@
     // ----- Look if the $p_filelist is a string
     else if (is_string($p_filelist)) {
       // ----- Create a list from the string
-      $v_string_list = explode(PCLZIP_SEPARATOR, $p_filelist);
+      $v_string_list = explode(PCLZIP_SEPARATOR, $p_filelist ?? '');
     }
 
     // ----- Invalid variable type for $p_filelist
@@ -547,7 +547,7 @@
     // ----- Look if the $p_filelist is a string
     else if (is_string($p_filelist)) {
       // ----- Create a list from the string
-      $v_string_list = explode(PCLZIP_SEPARATOR, $p_filelist);
+      $v_string_list = explode(PCLZIP_SEPARATOR, $p_filelist ?? '');
     }
 
     // ----- Invalid variable type for $p_filelist
@@ -1640,7 +1640,7 @@
               $p_options_list[$i+1] = strtr($p_options_list[$i+1], ' ', '');
 
               // ----- Parse items
-              $v_work_list = explode(",", $p_options_list[$i+1]);
+              $v_work_list = explode(",", $p_options_list[$i+1] ?? '');
           }
           else if (is_integer($p_options_list[$i+1])) {
               $v_work_list[0] = $p_options_list[$i+1].'-'.$p_options_list[$i+1];
@@ -1664,7 +1664,7 @@
           $v_sort_value=0;
           for ($j=0; $j<sizeof($v_work_list); $j++) {
               // ----- Explode the item
-              $v_item_list = explode("-", $v_work_list[$j]);
+              $v_item_list = explode("-", $v_work_list[$j] ?? '');
               $v_size_item_list = sizeof($v_item_list);
 
               // ----- TBC : Here we might check that each item is a
@@ -5400,7 +5400,7 @@
     // ----- Look for not empty path
     if ($p_dir != "") {
       // ----- Explode path by directory names
-      $v_list = explode("/", $p_dir);
+      $v_list = explode("/", $p_dir ?? '');
 
       // ----- Study directories from last to first
       $v_skip = 0;
@@ -5489,9 +5489,9 @@
     }
 
     // ----- Explode dir and path by directory separator
-    $v_list_dir = explode("/", $p_dir);
+    $v_list_dir = explode("/", $p_dir ?? '');
     $v_list_dir_size = sizeof($v_list_dir);
-    $v_list_path = explode("/", $p_path);
+    $v_list_path = explode("/", $p_path ?? '');
     $v_list_path_size = sizeof($v_list_path);
 
     // ----- Study directories paths

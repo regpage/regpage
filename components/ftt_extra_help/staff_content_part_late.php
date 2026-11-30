@@ -55,7 +55,7 @@
     $semester = $value['semester'];
     $session_name = $value['session_name'];
     $session_name_short;
-    if (strlen($session_name) > 70) {
+    if (strlen($session_name ?? '') > 70) {
       $session_name_short = iconv_substr($session_name, 0, 70, 'UTF-8');
       $session_name_short .= '...';
     } else {

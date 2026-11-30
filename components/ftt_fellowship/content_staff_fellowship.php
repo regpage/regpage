@@ -76,7 +76,7 @@
       $servingoneForList = $serving_ones_list[$trainee_list_list[$value['trainee']]['serving_one']];
     }
     $comment_short_mbl = '';
-    if (mb_strlen($value['comment_train']) > 15) {
+    if (mb_strlen($value['comment_train'] ?? '') > 15) {
       $comment_short_mbl = mb_substr($value['comment_train'], 0, 15) . '...';
     }
 

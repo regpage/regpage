@@ -136,7 +136,7 @@ foreach (getMissedClasses($skip_curent_sorting) as $key => $value) {
     $value['session_name'] = $value['custom_session'];
   }
 
-  if (strlen($value['comment']) > 80) {
+  if (strlen($value['comment'] ?? '') > 80) {
     $short_comment = mb_substr($value['comment'], 0, 80).'...';
   } else {
     $short_comment = $value['comment'];

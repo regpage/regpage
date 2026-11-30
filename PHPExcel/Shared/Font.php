@@ -259,7 +259,7 @@ class PHPExcel_Shared_Font
 
 		// Special case if there are one or more newline characters ("\n")
 		if (strpos($cellText, "\n") !== false) {
-			$lineTexts = explode("\n", $cellText);
+			$lineTexts = explode("\n", $cellText ?? '');
 			$lineWitdhs = array();
 			foreach ($lineTexts as $lineText) {
 				$lineWidths[] = self::calculateColumnWidth($font, $lineText, $rotation = 0, $defaultFont);

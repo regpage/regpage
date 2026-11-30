@@ -499,8 +499,8 @@ class PHPExcel_Style_NumberFormat extends PHPExcel_Style_Supervisor implements P
 
 	private static function _complexNumberFormatMask($number, $mask) {
 		if (strpos($mask,'.') !== false) {
-			$numbers = explode('.', $number . '.0');
-			$masks = explode('.', $mask . '.0');
+			$numbers = explode('.', $number . '.0' ?? '');
+			$masks = explode('.', $mask . '.0' ?? '');
 			$result1 = self::_complexNumberFormatMask($numbers[0], $masks[0]);
 			$result2 = strrev(self::_complexNumberFormatMask(strrev($numbers[1]), strrev($masks[1])));
 			return $result1 . '.' . $result2;
@@ -553,7 +553,7 @@ class PHPExcel_Style_NumberFormat extends PHPExcel_Style_Supervisor implements P
 		}
 
 		// Get the sections, there can be up to four sections
-		$sections = explode(';', $format);
+		$sections = explode(';', $format ?? '');
 
 		// Fetch the relevant section depending on whether number is positive, negative, or zero?
 		// Text not supported yet.
@@ -690,7 +690,7 @@ class PHPExcel_Style_NumberFormat extends PHPExcel_Style_Supervisor implements P
 					//	Currency or Accounting
 					$currencyFormat = $m[0];
 					$currencyCode = $m[1];
-					list($currencyCode) = explode('-',$currencyCode);
+					list($currencyCode) = explode('-',$currencyCode ?? '');
 					if ($currencyCode == '') {
 						$currencyCode = PHPExcel_Shared_String::getCurrencyCode();
 					}

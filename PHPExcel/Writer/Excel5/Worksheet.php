@@ -557,7 +557,7 @@ class PHPExcel_Writer_Excel5_Worksheet extends PHPExcel_Writer_Excel5_BIFFwriter
 	 */
 	private function _writeBIFF8CellRangeAddressFixed($range = 'A1')
 	{
-		$explodes = explode(':', $range);
+		$explodes = explode(':', $range ?? '');
 
 		// extract first cell, e.g. 'A1'
 		$firstCell = $explodes[0];
@@ -1632,7 +1632,7 @@ class PHPExcel_Writer_Excel5_Worksheet extends PHPExcel_Writer_Excel5_BIFFwriter
 	{
 		foreach ($this->_phpSheet->getProtectedCells() as $range => $password) {
 			// number of ranges, e.g. 'A1:B3 C20:D25'
-			$cellRanges = explode(' ', $range);
+			$cellRanges = explode(' ', $range ?? '');
 			$cref = count($cellRanges);
 
 			$recordData = pack(

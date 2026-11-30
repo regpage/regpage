@@ -45,9 +45,9 @@
     }
 
     $permission_comment_short;
-    if (strlen($permission_comment) > 30) {
+    if (strlen($permission_comment ?? '') > 30) {
       $permission_comment_short = iconv_substr($permission_comment, 0, 70, 'UTF-8');
-      if (strlen($permission_comment) >= 70) {
+      if (strlen($permission_comment ?? '') >= 70) {
         $permission_comment_short .= '...';
       }
     } else {

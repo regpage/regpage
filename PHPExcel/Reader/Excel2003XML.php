@@ -671,7 +671,7 @@ class PHPExcel_Reader_Excel2003XML extends PHPExcel_Reader_Abstract implements P
 								if (substr($cellDataFormula,0,3) == 'of:') {
 									$cellDataFormula = substr($cellDataFormula,3);
 //									echo 'Before: ',$cellDataFormula,'<br />';
-									$temp = explode('"',$cellDataFormula);
+									$temp = explode('"',$cellDataFormula ?? '');
 									$key = false;
 									foreach($temp as &$value) {
 										//	Only replace in alternate array entries (i.e. non-quoted blocks)
@@ -682,7 +682,7 @@ class PHPExcel_Reader_Excel2003XML extends PHPExcel_Reader_Abstract implements P
 								} else {
 									//	Convert R1C1 style references to A1 style references (but only when not quoted)
 //									echo 'Before: ',$cellDataFormula,'<br />';
-									$temp = explode('"',$cellDataFormula);
+									$temp = explode('"',$cellDataFormula ?? '');
 									$key = false;
 									foreach($temp as &$value) {
 										//	Only replace in alternate array entries (i.e. non-quoted blocks)

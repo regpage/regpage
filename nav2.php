@@ -152,7 +152,7 @@ switch ($h) {
             <a class="btn help_link" type="button" data-toggle="dropdown" style="background-color: white; font-size: 14px; padding: 3px 10px!important;"><i class="fa fa-question fa-lg"></i><span class="hide-name"></span></a>
               <ul class="dropdown-menu pull-right" style="padding: 5px; left: -320%; min-width: 190px">
                 <?php
-                  $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+                  $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
                   $references = db_getReferencesForNav($page);
                   $countReference = 0;
 
@@ -294,7 +294,7 @@ switch ($h) {
                 }
 
                 if($name){
-                    $nameArr = explode(' ', $name);
+                    $nameArr = explode(' ', $name ?? '');
                     $_name  = $nameArr[0].' '.( $nameArr[1] ? strtoupper(mb_substr($nameArr[1], 0, 1, 'utf-8')).'. ' : '' ).' '.($_nameTreePart ? strtoupper(mb_substr($_nameTreePart, 0, 1, 'utf-8')).'. ' : '');
                 }
                 else{
@@ -337,7 +337,7 @@ switch ($h) {
                 <a class="btn dropdown-toggle help_link" type="button" data-toggle="dropdown" style="background-color: white; font-size: 14px; padding: 3px 10px!important;"><i class="fa fa-question fa-lg"></i><span class="hide-name"> Справка</span></a>
                   <ul class="dropdown-menu pull-right" style="padding: 5px;">
                     <?php
-                      $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+                      $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
                       $references = db_getReferencesForNav($page);
                       $countReference = 0;
 

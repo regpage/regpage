@@ -12,7 +12,7 @@ class DbOperation {
   // Добавить свойство $fields, указывать поля для вывода через заппятую
   // Добавить второе условие
   static function operation($data)  {
-    
+
     $operation = db_real_escape_string(trim($data['operation']));
     $table = db_real_escape_string(trim($data['table']));
     $field = db_real_escape_string(trim($data['field']));
@@ -119,7 +119,7 @@ class DbOperation {
       $res=db_query ("SELECT `key` as id FROM member WHERE `key` LIKE '99%' ORDER BY `key` DESC LIMIT 1");
       $row = $res->fetch_object();
       $key = "990000000";
-      if ($row && strlen($row->id)==9) $key = (string)($row->id + 1);
+      if ($row && strlen($row->id ?? '')==9) $key = (string)($row->id + 1);
       return $key;
   }
 }

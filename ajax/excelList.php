@@ -119,7 +119,7 @@ else if ($_POST['page'] == 'reg' && isset($_POST ['parking'])) {
 else if (isset($_POST ['members']) && isset ($_POST ['memberslength']) && isset($_POST['adminId']) && ($_POST['page'] == 'reg_aid')) {
     $memberslength = db_real_escape_string($_POST ['memberslength']);
     $membersAll = json_decode($_POST ['members'], TRUE);
-    $fields = isset($_POST['fields']) ? explode(',', db_real_escape_string($_POST['fields'])) : [];
+    $fields = isset($_POST['fields']) ? explode(',', db_real_escape_string($_POST['fields']) ?? '') : [];
     $fieldsCount = count($fields);
     $suplemValues = isset($_POST['general_values']) ? json_decode($_POST['general_values'], TRUE) : NULL;
 
@@ -256,7 +256,7 @@ else if (isset($_POST ['members']) && isset ($_POST ['memberslength']) && isset(
 else if (isset($_POST ['members']) && isset ($_POST ['memberslength']) && isset($_POST['adminId']) && ($_POST['page'] == 'members')) {
     $memberslength = db_real_escape_string($_POST ['memberslength']);
     $membersAll = json_decode($_POST ['members'], TRUE);
-    $fields = isset($_POST['document']) ? explode(',', db_real_escape_string($_POST['document'])) : [];
+    $fields = isset($_POST['document']) ? explode(',', db_real_escape_string($_POST['document']) ?? '') : [];
     $fieldsCount = count($fields);
 
     $title = 'Список';
@@ -607,7 +607,7 @@ else if (isset ($_POST ['members']) && isset ($_POST ['memberslength']) && isset
     }
 
     function replaceSomeWords($str) {
-      $arr = explode(" ", $str);
+      $arr = explode(" ", $str ?? '');
       for($i = 0; $i < count($arr);$i ++) {
           $arr[$i];
 
@@ -644,12 +644,12 @@ else if (isset ($_POST ['members']) && isset ($_POST ['memberslength']) && isset
             };
           };
 
-          if (strlen($arr[$i]) > 3 && $arr[$i][0] === 'k' && $arr[$i][1] === 'v' && $arr[$i][2] === '.') {
+          if (strlen($arr[$i] ?? '') > 3 && $arr[$i][0] === 'k' && $arr[$i][1] === 'v' && $arr[$i][2] === '.') {
             $arr[$i][0] = ' ';
             $arr[$i][1] = '-';
             $arr[$i][2] = ' ';
           }
-          if (strlen($arr[$i]) > 2 && $arr[$i][0] === 'd' && $arr[$i][1] === '.') {
+          if (strlen($arr[$i] ?? '') > 2 && $arr[$i][0] === 'd' && $arr[$i][1] === '.') {
             $arr[$i][0] = ' ';
             $arr[$i][1] = ' ';
           }
@@ -1111,7 +1111,7 @@ else if (isset($_POST ['members']) && ($_POST['page'] == 'meeting_members')) {
 
     // get dates for headers.
     foreach($members as $member){
-        $meetings = explode(',', $member['meetings']);
+        $meetings = explode(',', $member['meetings'] ?? '');
 
         foreach($meetings as $meeting){
             $meetingDate = substr($meeting, 3);
@@ -1138,7 +1138,7 @@ else if (isset($_POST ['members']) && ($_POST['page'] == 'meeting_members')) {
                 ->setCellValue("B$rowNumber", $member['memberName'])
                 ->setCellValue("C$rowNumber", $member['locality']);
 
-        $meetings = explode(',', $member['meetings']);
+        $meetings = explode(',', $member['meetings'] ?? '');
 
         $rowIndexMeeting = 'D';
         foreach($meetingsDates as $meetingDate){
@@ -1274,18 +1274,18 @@ else if (isset($_POST ['list']) && ($_POST['page'] == 'meeting_general')) {
 
         foreach($meetingsDates as $meetingDate){
             if($meetingDate == $item['date']){
-                $fulltimersInSaintsList =  (int)array_reduce(explode(',', $item['fulltimers_in_list']), add);
-                $listCount = (int)array_reduce(explode(',', $item['list_count']), add) + (int)($item['add_list_count']);
-                $saintsCount = (int)array_reduce(explode(',', $item['saints_count']), add) - (int)$fulltimersInSaintsList;
-                $guestCount = (int)array_reduce(explode(',', $item['guests_count']), add);
-                $childrenCount = (int)array_reduce(explode(',', $item['children_count']), add);
+                $fulltimersInSaintsList =  (int)array_reduce(explode(',', $item['fulltimers_in_list'] ?? ''), add);
+                $listCount = (int)array_reduce(explode(',', $item['list_count'] ?? ''), add) + (int)($item['add_list_count']);
+                $saintsCount = (int)array_reduce(explode(',', $item['saints_count'] ?? ''), add) - (int)$fulltimersInSaintsList;
+                $guestCount = (int)array_reduce(explode(',', $item['guests_count'] ?? ''), add);
+                $childrenCount = (int)array_reduce(explode(',', $item['children_count'] ?? ''), add);
 
                 $fulltimersCount = 0;
                 $traineesCount = 0;
 
                 if($item.show_additions == '1'){
-                    $fulltimersCount = (int)array_reduce(explode(',', $item['fulltimers_count']), add);
-                    $traineesCount = (int)array_reduce(explode(',', $item['trainees_count']), add);
+                    $fulltimersCount = (int)array_reduce(explode(',', $item['fulltimers_count'] ?? ''), add);
+                    $traineesCount = (int)array_reduce(explode(',', $item['trainees_count'] ?? ''), add);
                 }
 
                 $countMembers = $saintsCount + $guestCount + $fulltimersCount + $traineesCount;

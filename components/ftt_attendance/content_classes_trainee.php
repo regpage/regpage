@@ -108,7 +108,7 @@ foreach (getMissedClasses($skip_curent_sorting, $memberId) as $key => $value) {
   }
 
   // short comment
-  if (mb_strlen($value['comment']) > 80) {
+  if (mb_strlen($value['comment'] ?? '') > 80) {
     $short_comment = mb_substr($value['comment'], 0, 80).'...';
   } else {
     $short_comment = $value['comment'];

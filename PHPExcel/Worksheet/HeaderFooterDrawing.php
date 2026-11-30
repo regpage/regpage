@@ -278,7 +278,7 @@ class PHPExcel_Worksheet_HeaderFooterDrawing extends PHPExcel_Worksheet_Drawing 
      * @return string
      */
     public function getExtension() {
-        $parts = explode(".", basename($this->_path));
+        $parts = explode(".", basename($this->_path) ?? '');
         return end($parts);
     }
 

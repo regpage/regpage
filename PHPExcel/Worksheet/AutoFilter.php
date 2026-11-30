@@ -110,7 +110,7 @@ class PHPExcel_Worksheet_AutoFilter
 	 */
 	public function setRange($pRange = '') {
 		// Uppercase coordinate
-		$cellAddress = explode('!',strtoupper($pRange));
+		$cellAddress = explode('!',strtoupper($pRange) ?? '');
 		if (count($cellAddress) > 1) {
 			list($worksheet,$pRange) = $cellAddress;
 		}

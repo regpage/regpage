@@ -3,7 +3,7 @@ include_once "header.php";
 include_once "nav.php";
 include_once "modals.php";
 include_once "db/meetingsdb.php";
-
+global $adminId;
 $localities = db_getAdminMeetingLocalities ($memberId);
 /*
 // Добавить районы Москвы к тем у кого доступ только до одного района.
@@ -694,7 +694,7 @@ $sort_type = isset ($_SESSION['sort_type-meetings']) ? $_SESSION['sort_type-meet
     </div>
 </div>
 <script type="text/javascript">
-var gloLocalityAgmin = '<?php echo $localitiesWithFilters; ?>';
+var gloLocalityAgmin = '<?php if (!is_array($localitiesWithFilters)) {echo $localitiesWithFilters;} else {echo '';} ?>';
 var gloIsSingleCity = parseInt('<?php echo $isSingleCity; ?>');
 var gloSingleLocality = gloIsSingleCity ? '<?php echo $singleLocality; ?>' : '';
 </script>

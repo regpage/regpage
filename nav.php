@@ -90,7 +90,7 @@ switch ($h) {
           </a>
             <ul class="dropdown-menu pull-right">
               <?php
-              $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+              $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
               $references = db_getReferencesForNav($page);//
               $countReference = 0;
 
@@ -256,7 +256,7 @@ switch ($h) {
                 $_name = '';
 
                 if($name){
-                    $nameArr = explode(' ', $name);
+                    $nameArr = explode(' ', $name ?? '');
                     $_name  = $nameArr[0].' '.( $nameArr[1] ? strtoupper(mb_substr($nameArr[1], 0, 1, 'utf-8')).'. ' : '' ).' '.(isset($nameArr[2]) ? strtoupper(mb_substr($nameArr[2], 0, 1, 'utf-8')).'. ' : '');
                 }
                 else{

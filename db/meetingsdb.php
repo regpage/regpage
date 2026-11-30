@@ -359,7 +359,7 @@ function db_handleTemplate($adminId, $data){
         $participantsArr = explode(',', $participants);
 
         foreach ($participantsArr as $value) {
-            switch (strlen($value)) {
+            switch (strlen($value ?? '')) {
                 case 6:
                     $res = db_query("SELECT m.key FROM member m
                         INNER JOIN locality l ON l.key = m.locality_key

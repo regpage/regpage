@@ -119,10 +119,10 @@ class PHPExcel_Calculation_LookupRef {
 			}
 		} else {
 			if (strpos($cellAddress,'!') !== false) {
-				list($sheet,$cellAddress) = explode('!',$cellAddress);
+				list($sheet,$cellAddress) = explode('!',$cellAddress ?? '');
 			}
 			if (strpos($cellAddress,':') !== false) {
-				list($startAddress,$endAddress) = explode(':',$cellAddress);
+				list($startAddress,$endAddress) = explode(':',$cellAddress ?? '');
 				$startAddress = preg_replace('/[^a-z]/i','',$startAddress);
 				$endAddress = preg_replace('/[^a-z]/i','',$endAddress);
 				$returnValue = array();
@@ -194,10 +194,10 @@ class PHPExcel_Calculation_LookupRef {
 			}
 		} else {
 			if (strpos($cellAddress,'!') !== false) {
-				list($sheet,$cellAddress) = explode('!',$cellAddress);
+				list($sheet,$cellAddress) = explode('!',$cellAddress ?? '');
 			}
 			if (strpos($cellAddress,':') !== false) {
-				list($startAddress,$endAddress) = explode(':',$cellAddress);
+				list($startAddress,$endAddress) = explode(':',$cellAddress ?? '');
 				$startAddress = preg_replace('/[^0-9]/','',$startAddress);
 				$endAddress = preg_replace('/[^0-9]/','',$endAddress);
 				$returnValue = array();
@@ -206,7 +206,7 @@ class PHPExcel_Calculation_LookupRef {
 				} while ($startAddress++ != $endAddress);
 				return $returnValue;
 			} else {
-				list($cellAddress) = explode(':',$cellAddress);
+				list($cellAddress) = explode(':',$cellAddress ?? '');
 				return (integer) preg_replace('/[^0-9]/','',$cellAddress);
 			}
 		}
@@ -304,7 +304,7 @@ class PHPExcel_Calculation_LookupRef {
 		$cellAddress1 = $cellAddress;
 		$cellAddress2 = NULL;
 		if (strpos($cellAddress,':') !== false) {
-			list($cellAddress1,$cellAddress2) = explode(':',$cellAddress);
+			list($cellAddress1,$cellAddress2) = explode(':',$cellAddress ?? '');
 		}
 
 		if ((!preg_match('/^'.PHPExcel_Calculation::CALCULATION_REGEXP_CELLREF.'$/i', $cellAddress1, $matches)) ||
@@ -314,7 +314,7 @@ class PHPExcel_Calculation_LookupRef {
 			}
 
 			if (strpos($cellAddress,'!') !== FALSE) {
-				list($sheetName, $cellAddress) = explode('!',$cellAddress);
+				list($sheetName, $cellAddress) = explode('!',$cellAddress ?? '');
 				$sheetName = trim($sheetName ?? '', "'");
 				$pSheet = $pCell->getWorksheet()->getParent()->getSheetByName($sheetName);
 			} else {
@@ -325,7 +325,7 @@ class PHPExcel_Calculation_LookupRef {
 		}
 
 		if (strpos($cellAddress,'!') !== FALSE) {
-			list($sheetName,$cellAddress) = explode('!',$cellAddress);
+			list($sheetName,$cellAddress) = explode('!',$cellAddress ?? '');
 			$sheetName = trim($sheetName ?? '', "'");
 			$pSheet = $pCell->getWorksheet()->getParent()->getSheetByName($sheetName);
 		} else {
@@ -378,11 +378,11 @@ class PHPExcel_Calculation_LookupRef {
 
 		$sheetName = NULL;
 		if (strpos($cellAddress,"!")) {
-			list($sheetName,$cellAddress) = explode("!",$cellAddress);
+			list($sheetName,$cellAddress) = explode("!",$cellAddress ?? '');
 			$sheetName = trim($sheetName ?? '', "'");
 		}
 		if (strpos($cellAddress,":")) {
-			list($startCell,$endCell) = explode(":",$cellAddress);
+			list($startCell,$endCell) = explode(":",$cellAddress ?? '');
 		} else {
 			$startCell = $endCell = $cellAddress;
 		}

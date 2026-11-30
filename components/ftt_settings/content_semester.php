@@ -40,11 +40,11 @@
           $fullName = $paramsNames[$value['name']];
         }
         $editBtn = "<button type='button' class='btn btn-warning btn-sm mx-2 py-0 edit_param_btn' style='padding-left: 6px; padding-right: 6px;' data-param='{$value['name']}' data-param_value='{$value['value']}' data-title='{$paramsNames[$value['name']]}'><i class='fa fa-pencil' aria-hidden='true'></i></button>";
-        if (mb_strlen(strip_tags($value['value'])) > 30) {
-          $shortValue = CutString::cut(strip_tags($value['value']), 30);
+        if (mb_strlen(strip_tags($value['value'] ?? '') ?? '') > 30) {
+          $shortValue = CutString::cut(strip_tags($value['value'] ?? ''), 30);
           $collapse = "<a class='btn btn-sm btn-primary btn-primary py-0' data-toggle='collapse' href='#collapse{$value['name']}' role='button' aria-expanded='false' aria-controls='collapse{$value['name']}'><b>+</b></a><div class='collapse mt-2' id='collapse{$value['name']}'><div class='card card-body'>{$value['value']}</div></div>";
         } else {
-          $shortValue = trim($value['value']);
+          $shortValue = trim($value['value'] ?? '');
           $collapse = '';
         }
         echo "<span>{$fullName}<br><i><span class='grey_text'>({$value['name']})</span></i><br><span> {$shortValue}</span> {$editBtn} {$collapse} </span><hr style='border-top: 1px dashed #6c757d;'>";

@@ -7,7 +7,7 @@ function db_getNewContactId ()
     $res=db_query ("SELECT `id` FROM contacts ORDER BY `id` DESC LIMIT 1");
     $row = $res->fetch_object();
     $key = "100000";
-    if ($row && strlen($row->id)==6) $key = (string)($row->id + 1);
+    if ($row && strlen($row->id ?? '')==6) $key = (string)($row->id + 1);
     return $key;
 }
 
@@ -43,7 +43,7 @@ function db_newOrUpdateContactString($memberId, $data){
     $res=db_query ("SELECT `id`, `responsible`, `responsible_previous` FROM contacts ORDER BY `id` DESC LIMIT 1");
     $row = $res->fetch_object();
     $key = "";
-    if ($row && strlen($row->id)==6) $key = (string)($row->id);
+    if ($row && strlen($row->id ?? '')==6) $key = (string)($row->id);
     return $key;
   }
 }

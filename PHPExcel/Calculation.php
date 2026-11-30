@@ -1960,7 +1960,7 @@ class PHPExcel_Calculation {
 		//	Identify our locale and language
 		$language = $locale = strtolower($locale);
 		if (strpos($locale,'_') !== FALSE) {
-			list($language) = explode('_',$locale);
+			list($language) = explode('_',$locale ?? '');
 		}
 
 		if (count(self::$_validLocaleLanguages) == 1)
@@ -1986,9 +1986,9 @@ class PHPExcel_Calculation {
 				//	Retrieve the list of locale or language specific function names
 				$localeFunctions = file($functionNamesFile,FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 				foreach ($localeFunctions as $localeFunction) {
-					list($localeFunction) = explode('##',$localeFunction);	//	Strip out comments
+					list($localeFunction) = explode('##',$localeFunction ?? '');	//	Strip out comments
 					if (strpos($localeFunction,'=') !== FALSE) {
-						list($fName,$lfName) = explode('=',$localeFunction);
+						list($fName,$lfName) = explode('=',$localeFunction ?? '');
 						$fName = trim($fName ?? '');
 						$lfName = trim($lfName ?? '');
 						if ((isset(self::$_PHPExcelFunctions[$fName])) && ($lfName != '') && ($fName != $lfName)) {
@@ -2007,9 +2007,9 @@ class PHPExcel_Calculation {
 				if (file_exists($configFile)) {
 					$localeSettings = file($configFile,FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 					foreach ($localeSettings as $localeSetting) {
-						list($localeSetting) = explode('##',$localeSetting);	//	Strip out comments
+						list($localeSetting) = explode('##',$localeSetting ?? '');	//	Strip out comments
 						if (strpos($localeSetting,'=') !== FALSE) {
-							list($settingName,$settingValue) = explode('=',$localeSetting);
+							list($settingName,$settingValue) = explode('=',$localeSetting ?? '');
 							$settingName = strtoupper(trim($settingName ?? ''));
 							switch ($settingName) {
 								case 'ARGUMENTSEPARATOR' :
@@ -2057,7 +2057,7 @@ class PHPExcel_Calculation {
 			if (strpos($formula,'"') !== FALSE) {
 				//	So instead we skip replacing in any quoted strings by only replacing in every other array element after we've exploded
 				//		the formula
-				$temp = explode('"',$formula);
+				$temp = explode('"',$formula ?? '');
 				$i = FALSE;
 				foreach($temp as &$value) {
 					//	Only count/replace in alternating array entries
@@ -2650,7 +2650,7 @@ class PHPExcel_Calculation {
 			if (strpos($formula,'"') !== FALSE) {
 				//	So instead we skip replacing in any quoted strings by only replacing in every other array element after we've exploded
 				//		the formula
-				$temp = explode('"',$formula);
+				$temp = explode('"',$formula ?? '');
 				//	Open and Closed counts used for trapping mismatched braces in the formula
 				$openCount = $closeCount = 0;
 				$i = FALSE;
@@ -2959,12 +2959,12 @@ class PHPExcel_Calculation {
 						$startRowColRef = $output[count($output)-1]['value'];
 						$rangeWS1 = '';
 						if (strpos('!',$startRowColRef) !== FALSE) {
-							list($rangeWS1,$startRowColRef) = explode('!',$startRowColRef);
+							list($rangeWS1,$startRowColRef) = explode('!',$startRowColRef ?? '');
 						}
 						if ($rangeWS1 != '') $rangeWS1 .= '!';
 						$rangeWS2 = $rangeWS1;
 						if (strpos('!',$val) !== FALSE) {
-							list($rangeWS2,$val) = explode('!',$val);
+							list($rangeWS2,$val) = explode('!',$val ?? '');
 						}
 						if ($rangeWS2 != '') $rangeWS2 .= '!';
 						if ((is_integer($startRowColRef)) && (ctype_digit($val)) &&
@@ -3133,12 +3133,12 @@ class PHPExcel_Calculation {
 					case ':'	:			//	Range
 						$sheet1 = $sheet2 = '';
 						if (strpos($operand1Data['reference'],'!') !== FALSE) {
-							list($sheet1,$operand1Data['reference']) = explode('!',$operand1Data['reference']);
+							list($sheet1,$operand1Data['reference']) = explode('!',$operand1Data['reference'] ?? '');
 						} else {
 							$sheet1 = ($pCellParent !== NULL) ? $pCellWorksheet->getTitle() : '';
 						}
 						if (strpos($operand2Data['reference'],'!') !== FALSE) {
-							list($sheet2,$operand2Data['reference']) = explode('!',$operand2Data['reference']);
+							list($sheet2,$operand2Data['reference']) = explode('!',$operand2Data['reference'] ?? '');
 						} else {
 							$sheet2 = $sheet1;
 						}
@@ -3162,7 +3162,7 @@ class PHPExcel_Calculation {
 								}
 							}
 
-							$oData = array_merge(explode(':',$operand1Data['reference']),explode(':',$operand2Data['reference']));
+							$oData = array_merge(explode(':',$operand1Data['reference'] ?? ''),explode(':',$operand2Data['reference'] ?? ''));
 							$oCol = $oRow = array();
 							foreach($oData as $oDatum) {
 								$oCR = PHPExcel_Cell::coordinateFromString($oDatum);
@@ -3434,7 +3434,7 @@ class PHPExcel_Calculation {
 							$args[] = $pCell;
 						}
 						if (strpos($functionCall,'::') !== FALSE) {
-							$result = call_user_func_array(explode('::',$functionCall),$args);
+							$result = call_user_func_array(explode('::',$functionCall ?? ''),$args);
 						} else {
 							foreach($args as &$arg) {
 								$arg = PHPExcel_Calculation_Functions::flattenSingleValue($arg);

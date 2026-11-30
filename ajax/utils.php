@@ -26,15 +26,15 @@ class UTILS
 
     static function formatDate ($d) {
         $date = new DateTime($d);
-        $test_arr  = explode('-', $d);
-        return count($test_arr) == 3 && checkdate($test_arr[1], $test_arr[2], $test_arr[0]) ? $date->format('d.m.Y') : "";
+        $test_arr  = explode('-', $d ?? '');
+        return count($test_arr ?? []) == 3 && checkdate($test_arr[1], $test_arr[2], $test_arr[0]) ? $date->format('d.m.Y') : "";
     }
 
     static function getLinkToCreateMemberEvent ($memberId, $eventId){
         $memberIdStr = base64_encode($memberId);
         $eventIdStr = base64_encode($eventId);
-        $memberIdLength = strlen($memberIdStr);
-        $eventIdStrLength = strlen($eventIdStr);
+        $memberIdLength = strlen($memberIdStr ?? '');
+        $eventIdStrLength = strlen($eventIdStr ?? '');
 
         return str_pad($memberIdStr.($memberIdLength < 10 ? '0'.$memberIdLength : $memberIdLength), $memberIdLength, 0, STR_PAD_LEFT).str_pad($eventIdStr.($eventIdStrLength < 10 ? '0'.$eventIdStrLength : $eventIdStrLength), $eventIdStrLength, 0, STR_PAD_LEFT);
     }
@@ -51,8 +51,8 @@ class UTILS
     static function getRecoveryCodeByUserInfo ($user){
         $loginStr = base64_encode(isset($user['login']) ? $user['login'] : $user['signupLogin']);
         $passStr = base64_encode($user['password']);
-        $loginLength = strlen($loginStr);
-        $passLength = strlen($passStr);
+        $loginLength = strlen($loginStr ?? '');
+        $passLength = strlen($passStr ?? '');
 
         return md5((isset($user['login']) ? $user['login'] : $user['signupLogin']).$user['password'].date('d-m-Y-H-i')).str_pad($passStr.($passLength < 10 ? '0'.$passLength : $passLength), $passLength, 0, STR_PAD_LEFT).str_pad($loginStr.($loginLength < 10 ? '0'.$loginLength : $loginLength), $loginLength, 0, STR_PAD_LEFT);
     }
@@ -61,9 +61,9 @@ class UTILS
         $loginStr = base64_encode($user['login']);
         $passStr = base64_encode($user['password']);
         $oldLogin = base64_encode($user['old_login']);
-        $loginLength = strlen($loginStr);
-        $passLength = strlen($passStr);
-        $oldLoginLength = strlen($oldLogin);
+        $loginLength = strlen($loginStr ?? '');
+        $passLength = strlen($passStr ?? '');
+        $oldLoginLength = strlen($oldLogin ?? '');
 
         return md5(($user['login']).$user['password'].$user['old_login'].date('d-m-Y-H-i')).str_pad($passStr.($passLength < 10 ? '0'.$passLength : $passLength), $passLength, 0, STR_PAD_LEFT).str_pad($loginStr.($loginLength < 10 ? '0'.$loginLength : $loginLength), $loginLength, 0, STR_PAD_LEFT).str_pad($oldLogin.($oldLoginLength < 10 ? '0'.$oldLoginLength : $oldLoginLength), $oldLoginLength, 0, STR_PAD_LEFT);
     }

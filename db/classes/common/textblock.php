@@ -9,7 +9,7 @@ class TextBlock extends DBQuery
 
   static function getText($block)
   {
-    $text = parent::get('str', 'textblock', 'value', 'name', $block);    
+    $text = parent::get('str', 'textblock', 'value', 'name', $block);
 
     if (empty($text)) {
       return '';
@@ -20,7 +20,7 @@ class TextBlock extends DBQuery
 
   private static function db_get()
   {
-    $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+    $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
     return parent::get('str', 'textblock', 'value', 'name', $page);
 
     /*$name = db_real_escape_string($name);
@@ -38,7 +38,7 @@ class TextBlock extends DBQuery
     $textBlock = self::db_get();
     $s = $_SERVER['QUERY_STRING'];
 
-    if ($textBlock && trim($textBlock)!='' && (!strlen($s) || strlen($s) > 2) ) {
+    if ($textBlock && trim($textBlock ?? '') != '' && (!strlen($s ?? '') || strlen($s ?? '') > 2) ) {
       echo "<div class='textblock container'><div class='alert'>". $textBlock ."</div></div>";
     }
   }

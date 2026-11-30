@@ -197,9 +197,9 @@
           }
 
           $comment_short;
-          if (strlen($comment) > 30) {
+          if (strlen($comment ?? '') > 30) {
             $comment_short = iconv_substr($comment, 0, 70, 'UTF-8');
-            if (strlen($comment) >= 70) {
+            if (strlen($comment ?? '') >= 70) {
               $comment_short .= '...';
             }
           } else {
@@ -235,7 +235,7 @@
             $comm_ico_str = $value['pause_comment'];
           }
           // блок подготовки комментария для списка
-          if ($value['member_key'] !== $prev_member_key && !$start || count($counter_days) === 1) {
+          if ($value['member_key'] !== $prev_member_key && !$start || count($counter_days ?? []) === 1) {
             // REGULAR
             $date_start_str = $value['pause_start'];
             $date_stop_str = $value['pause_stop'];
@@ -272,7 +272,7 @@
 
             if ($comment_ico_str) {
               if (!$pause_from) {
-                if (mb_strlen($comment_str) > 30) {
+                if (mb_strlen($comment_str ?? '') > 30) {
                   $comment_temp = mb_substr($comment_str, 0, 30).'.';
                   $comment_str = "<span class='desk_show' title='{$comment_str} с {$date_start_ico} по {$date_stop_ico}'>{$comment_temp} с {$date_start_ico} по {$date_stop_ico}</span>";
                 } else {
@@ -311,7 +311,7 @@
 
               if ($comm_ico_str) {
                 if (!$f_pause_from) {
-                  if (mb_strlen($comm_str) > 30) {
+                  if (mb_strlen($comm_str ?? '') > 30) {
                     $comment_temp = mb_substr($comm_str, 0, 30).'.';
                     $comm_str = "<span class='desk_show' title='{$comm_str} с {$date_strt_ico} по {$date_stp_ico}'>{$comment_temp} с {$date_strt_ico} по {$date_stp_ico}</span>";
                   } else {
@@ -332,7 +332,7 @@
             }
             if (count($counter_days) > 1) {
               echo "</div></div>";
-            }            
+            }
             $start = true;
           }
 

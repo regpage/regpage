@@ -571,7 +571,7 @@ class PHPExcel_Cell
 		if (strpos($pCoordinateString,':') === FALSE && strpos($pCoordinateString,',') === FALSE) {
 			// Split out any worksheet name from the reference
 			$worksheet = '';
-			$cellAddress = explode('!',$pCoordinateString);
+			$cellAddress = explode('!',$pCoordinateString ?? '');
 			if (count($cellAddress) > 1) {
 				list($worksheet,$pCoordinateString) = $cellAddress;
 			}
@@ -601,7 +601,7 @@ class PHPExcel_Cell
 		if (strpos($pCoordinateString,':') === FALSE && strpos($pCoordinateString,',') === FALSE) {
 			// Split out any worksheet name from the coordinate
 			$worksheet = '';
-			$cellAddress = explode('!',$pCoordinateString);
+			$cellAddress = explode('!',$pCoordinateString ?? '');
 			if (count($cellAddress) > 1) {
 				list($worksheet,$pCoordinateString) = $cellAddress;
 			}
@@ -632,10 +632,10 @@ class PHPExcel_Cell
 			$pRange = self::DEFAULT_RANGE;
 		}
 
-		$exploded = explode(',', $pRange);
+		$exploded = explode(',', $pRange ?? '');
 		$counter = count($exploded);
 		for ($i = 0; $i < $counter; ++$i) {
-			$exploded[$i] = explode(':', $exploded[$i]);
+			$exploded[$i] = explode(':', $exploded[$i] ?? '');
 		}
 		return $exploded;
 	}
@@ -686,7 +686,7 @@ class PHPExcel_Cell
 		if (strpos($pRange, ':') === FALSE) {
 			$rangeA = $rangeB = $pRange;
 		} else {
-			list($rangeA, $rangeB) = explode(':', $pRange);
+			list($rangeA, $rangeB) = explode(':', $pRange ?? '');
 		}
 
 		// Calculate range outer borders
@@ -735,7 +735,7 @@ class PHPExcel_Cell
 		if (strpos($pRange, ':') === FALSE) {
 			$rangeA = $rangeB = $pRange;
 		} else {
-			list($rangeA, $rangeB) = explode(':', $pRange);
+			list($rangeA, $rangeB) = explode(':', $pRange ?? '');
 		}
 
 		return array( self::coordinateFromString($rangeA), self::coordinateFromString($rangeB));
@@ -824,7 +824,7 @@ class PHPExcel_Cell
 		$returnValue = array();
 
 		// Explode spaces
-		$cellBlocks = explode(' ', str_replace('$', '', strtoupper($pRange)));
+		$cellBlocks = explode(' ', str_replace('$', '', strtoupper($pRange)) ?? '');
 		foreach ($cellBlocks as $cellBlock) {
 			// Single cell?
 			if (strpos($cellBlock,':') === FALSE && strpos($cellBlock,',') === FALSE) {

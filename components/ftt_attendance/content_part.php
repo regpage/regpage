@@ -144,9 +144,9 @@
           $book = $value['bible_book'];
           $chapter = $value['bible_chapter'];
           $comment_short;
-          if (strlen($comment) > 30) {
+          if (strlen($comment ?? '') > 30) {
             $comment_short = iconv_substr($comment, 0, 70, 'UTF-8');
-            if (strlen($comment) >= 70) {
+            if (strlen($comment ?? '') >= 70) {
               $comment_short .= '...';
             }
           } else {
