@@ -509,7 +509,7 @@ class PHPExcel_Calculation_DateTime {
 			}
 		}
 		unset($t);
-		$dateValue = implode(' ',$t1);
+		$dateValue = implode(' ',$t1 ?? []);
 
 		$PHPDateArray = date_parse($dateValue);
 		if (($PHPDateArray === False) || ($PHPDateArray['error_count'] > 0)) {

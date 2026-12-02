@@ -160,7 +160,7 @@ class EmailingSMTP
         $mail->setFrom('noreply@reg-page.ru', $fromName);
         // Кому
         //$mail->addAddress('zhichkinroman@gmail.com', 'Joe User');     //Add a recipient
-        $emails = array_filter(array_map('trim', explode(',', $email)));
+        $emails = array_filter(array_map('trim', explode(',', $email ?? '')));
         foreach ($emails as $emailElem) {
           if (filter_var($emailElem, FILTER_VALIDATE_EMAIL)) {
             $mail->addAddress($emailElem);               //Name is optional

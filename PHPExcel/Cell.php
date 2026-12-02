@@ -658,9 +658,9 @@ class PHPExcel_Cell
 		$imploded = array();
 		$counter = count($pRange);
 		for ($i = 0; $i < $counter; ++$i) {
-			$pRange[$i] = implode(':', $pRange[$i]);
+			$pRange[$i] = implode(':', $pRange[$i] ?? []);
 		}
-		$imploded = implode(',', $pRange);
+		$imploded = implode(',', $pRange ?? []);
 
 		return $imploded;
 	}

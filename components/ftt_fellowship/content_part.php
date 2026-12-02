@@ -6,7 +6,7 @@ exit();
 // Сортировка
 if (isset($_COOKIE['meet_sorting'])) {
   $meet_curent_sorting = $_COOKIE['meet_sorting'];
-  $fa_sort_arr = explode('-', $meet_curent_sorting);
+  $fa_sort_arr = explode('-', $meet_curent_sorting ?? '');
   if (isset($fa_sort_arr[1]) && $fa_sort_arr[1] === 'asc') {
     $fa_sort = 'fa fa-sort-asc';
   } elseif (isset($fa_sort_arr[1]) && $fa_sort_arr[1] === 'desc') {

@@ -69,7 +69,7 @@ if (!isset($_COOKIE['l_v_today']) && MEMBER_ID) {
 /* ПРАВИЛА ДЛЯ ДОСТУПА К РАЗДЕЛАМ */
 define("IS_ZONE_ADMIN", Access::isZoneAdmin(MEMBER_ID));
 // получаем имя скрипта из запроса
-define("THIS_PAGE", explode('.', substr($_SERVER['PHP_SELF'], 1))[0]);
+define("THIS_PAGE", explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0]);
 
 // Добавляем запись в лог посещаемости
 //MEMBER_ID && THIS_PAGE != 'archive' ? db_activityLogInsert(MEMBER_ID, THIS_PAGE) : '';

@@ -41,11 +41,11 @@ function resetSemester($adminId, $all){
       if (empty($paths)) {
         continue;
       }
-      $paths = explode(';', $paths);
+      $paths = explode(';', $paths ?? '');
 
       foreach ($paths as $file) {
         $root = __DIR__;
-        $root = explode('db/ftt', $root);
+        $root = explode('db/ftt', $root ?? '');
         if (file_exists($root[0].$file) && !empty($file)) {
           unlink($root[0].$file);
         }
@@ -82,7 +82,7 @@ function checkApplicationData() {
 // удаление всех строк в таблице
 // не удаляет фотографии с диска
 function resetApplications($adminId) {
-  
+
   $adminId = db_real_escape_string($adminId);
   $tables = array('ftt_request');
   $result;
@@ -119,11 +119,11 @@ function resetSkip($adminId) {
     if (empty($paths)) {
       continue;
     }
-    $paths = explode(';', $paths);
+    $paths = explode(';', $paths ?? '');
 
     foreach ($paths as $file) {
       $root = __DIR__;
-      $root = explode('db/ftt', $root);
+      $root = explode('db/ftt', $root ?? '');
       if (file_exists($root[0].$file) && !empty($file)) {
         unlink($root[0].$file);
       }
@@ -169,11 +169,11 @@ function resetGraduate($adminId) {
     if (empty($paths)) {
       continue;
     }
-    $paths = explode(';', $paths);
+    $paths = explode(';', $paths ?? '');
 
     foreach ($paths as $file) {
       $root = __DIR__;
-      $root = explode('db/ftt', $root);
+      $root = explode('db/ftt', $root ?? '');
       if (file_exists($root[0].$file) && !empty($file)) {
         unlink($root[0].$file);
       }

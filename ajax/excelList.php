@@ -654,7 +654,7 @@ else if (isset ($_POST ['members']) && isset ($_POST ['memberslength']) && isset
             $arr[$i][1] = ' ';
           }
       }
-      return $result = implode(" ", $arr);
+      return $result = implode(" ", $arr ?? []);
     }
 
     if(isset($_POST ['all'])){

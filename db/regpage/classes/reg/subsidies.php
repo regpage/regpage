@@ -169,7 +169,7 @@ class Subsidies
       return $membersKeys;
     }
 
-    $membersKeysArr = explode(',', $membersKeys);
+    $membersKeysArr = explode(',', $membersKeys ?? '');
     $membersKeys = '';
     foreach ($membersKeysArr as $value) {
       $comma = ',';

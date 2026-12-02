@@ -118,7 +118,7 @@ function db_deleteRequest($id) {
 
   foreach ($paths as $key => $value) {
     if (!empty($value)) {
-      $file = explode('ajax/', $value);
+      $file = explode('ajax/', $value ?? '');
       if (isset($file[1]) && !empty($file[1])) {
         unlink($file[1]);
       }

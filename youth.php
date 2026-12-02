@@ -4,7 +4,7 @@ include_once "nav.php";
 include_once "db/youthdb.php";
 //Roman's code ver 5.0.1
 $user_settings = db_getUserSettings($memberId);
-$userSettings = implode (',', $user_settings);
+$userSettings = implode (',', $user_settings ?? []);
 
 $sort_field = isset ($_COOKIE['sort_field_youth']) ? $_COOKIE['sort_field_youth'] : 'name';
 $sort_type = isset ($_COOKIE['sort_type_youth']) ? $_COOKIE['sort_type_youth'] : 'asc';

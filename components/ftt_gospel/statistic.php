@@ -336,7 +336,7 @@ function periodDateConvert($period, $separator=' — ')
   global $db;
   $period = db_real_escape_string($period);
   $separator = db_real_escape_string($separator);
-  $keyTemp = explode(' — ', $period);
+  $keyTemp = explode(' — ', $period ?? '');
   $keyTemp = date_convert::yyyymmdd_to_ddmm($keyTemp[0]) . $separator . date_convert::yyyymmdd_to_ddmm($keyTemp[1]);
 
   return $keyTemp;

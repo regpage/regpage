@@ -67,7 +67,7 @@ class PHPExcel_CalcEngine_Logger {
 	 */
 	private $_cellStack;
 
-	
+
 	/**
 	 * Instantiate a Calculation engine logger
 	 *
@@ -120,15 +120,15 @@ class PHPExcel_CalcEngine_Logger {
 		//	Only write the debug log if logging is enabled
 		if ($this->_writeDebugLog) {
 			$message = implode(func_get_args());
-			$cellReference = implode(' -> ', $this->_cellStack->showStack());
+			$cellReference = implode(' -> ', $this->_cellStack->showStack() ?? []);
 			if ($this->_echoDebugLog) {
-				echo $cellReference, 
-					($this->_cellStack->count() > 0 ? ' => ' : ''), 
-					$message, 
+				echo $cellReference,
+					($this->_cellStack->count() > 0 ? ' => ' : ''),
+					$message,
 					PHP_EOL;
 			}
-			$this->_debugLog[] = $cellReference . 
-				($this->_cellStack->count() > 0 ? ' => ' : '') . 
+			$this->_debugLog[] = $cellReference .
+				($this->_cellStack->count() > 0 ? ' => ' : '') .
 				$message;
 		}
 	}	//	function _writeDebug()
@@ -150,4 +150,3 @@ class PHPExcel_CalcEngine_Logger {
 	}	//	function flushLogger()
 
 }	//	class PHPExcel_CalcEngine_Logger
-

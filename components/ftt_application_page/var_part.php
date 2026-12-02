@@ -157,7 +157,7 @@ if (isset ($_COOKIE['application_prepare']) && $_COOKIE['application_prepare'] =
 /**** П О Д Г О Т О В К А   Н Е К О Т О Р Ы Х   Д А Н Н Ы Х ****/
 // Birth date correct
 if ($request_data['birth_date']) {
-  //$birth_date = explode('-', $request_data['birth_date']);
+  //$birth_date = explode('-', $request_data['birth_date'] ?? '');
   //$birth_date = $birth_date[0].'-'.$birth_date[2].'-'.$birth_date[1];
   $birth_date = $request_data['birth_date'];
 } else {
@@ -177,7 +177,7 @@ if ($request_data['age'][1] == 0 || ($request_data['age'][1] > 4 && $request_dat
 
 // Baptized date
 if ($request_data['baptized'] && $request_data['baptized'] !== '0000-00-00') {
-  $baptized_date = explode('-', $request_data['baptized']);
+  $baptized_date = explode('-', $request_data['baptized'] ?? '');
   $baptized_date = $baptized_date[2].'.'.$baptized_date[1].'.'.$baptized_date[0];
 } else {
   $baptized_date= $request_data['baptize_date'];
@@ -185,7 +185,7 @@ if ($request_data['baptized'] && $request_data['baptized'] !== '0000-00-00') {
 
 // Request date
 if ($request_data['request_date']) {
-  $request_date = explode(' ', $request_data['request_date']);
+  $request_date = explode(' ', $request_data['request_date'] ?? '');
   $request_date = $request_date[0];
 } else {
   $request_date = '';
@@ -193,7 +193,7 @@ if ($request_data['request_date']) {
 
 // TP date
 if ($request_data['tp_date']) {
-  $tp_date = explode('-', $request_data['tp_date']);
+  $tp_date = explode('-', $request_data['tp_date'] ?? '');
   $tp_date = $tp_date[0].'-'.$tp_date[2].'-'.$tp_date[1];
 } else {
   $tp_date = '';
@@ -201,7 +201,7 @@ if ($request_data['tp_date']) {
 
 // Информация об иждевенцах и их содержании
 if ($request_data['support_info']) {
-  $support_info = explode(';', $request_data['support_info']);
+  $support_info = explode(';', $request_data['support_info'] ?? '');
   $support_info_part1 = $support_info[0];
   $support_info_part2 = $support_info[1];
   $support_info_part3 = $support_info[2];
@@ -230,7 +230,7 @@ $status_application_label = '<span class="badge badge-secondary">чернови�
 
 if ($request_data['stage'] > 0) {
   $date_send = date_convert::yyyymmdd_time_to_ddmmyyyy_time($request_data['send_date']);
-  $date_send = explode(' ', $date_send);
+  $date_send = explode(' ', $date_send ?? '');
   $status_phrase = "Заявление отправлено служащим Полновременного обучения в Москве {$date_send[0]} в {$date_send[1]}.";
 } elseif ($request_data['stage'] == 0) {
   $status_phrase = '';
@@ -270,7 +270,7 @@ $img_scan_2;
 $img_scan_3;
 
 if (!empty($request_data['spouse_consent'])) {
-  $img_temp = explode('.', $request_data['spouse_consent']);
+  $img_temp = explode('.', $request_data['spouse_consent'] ?? '');
   if (isset($img_temp[1]) && ($img_temp[1] === 'pdf' || $img_temp[1] === 'Pdf' || $img_temp[1] === 'PDF')) {
     $img_link_spouse_consent = 'img/pdf.jpeg';
   } else {
@@ -278,7 +278,7 @@ if (!empty($request_data['spouse_consent'])) {
   }
 }
 if (!empty($request_data['passport_scan'])) {
-  $img_temp = explode('.', $request_data['passport_scan']);
+  $img_temp = explode('.', $request_data['passport_scan'] ?? '');
   if (isset($img_temp[1]) && ($img_temp[1] === 'pdf' || $img_temp[1] === 'Pdf' || $img_temp[1] === 'PDF')) {
     $img_scan_1 = 'img/pdf.jpeg';
   } else {
@@ -286,7 +286,7 @@ if (!empty($request_data['passport_scan'])) {
   }
 }
 if (!empty($request_data['passport_scan_2'])) {
-  $img_temp = explode('.', $request_data['passport_scan_2']);
+  $img_temp = explode('.', $request_data['passport_scan_2'] ?? '');
   if (isset($img_temp[1]) && ($img_temp[1] === 'pdf' || $img_temp[1] === 'Pdf' || $img_temp[1] === 'PDF')) {
     $img_scan_2 = 'img/pdf.jpeg';
   } else {
@@ -294,7 +294,7 @@ if (!empty($request_data['passport_scan_2'])) {
   }
 }
 if (!empty($request_data['passport_scan_3'])) {
-  $img_temp = explode('.', $request_data['passport_scan_3']);
+  $img_temp = explode('.', $request_data['passport_scan_3'] ?? '');
   if (isset($img_temp[1]) && ($img_temp[1] === 'pdf' || $img_temp[1] === 'Pdf' || $img_temp[1] === 'PDF')) {
     $img_scan_3 = 'img/pdf.jpeg';
   } else {

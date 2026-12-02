@@ -4,7 +4,7 @@
    */
   class InputsGroup
   {
-    static function radio ($list, $seleted_option_default = 'missing', $seleted_option_value = '', $group)
+    static function radio ($list, $seleted_option_default = 'missing', $seleted_option_value = '', $group='')
     {
       foreach ($list as $key => $value) {
         $checked = '';
@@ -20,7 +20,7 @@
     }
     static function checkboxes ($list, $seleted_option_default = 'missing', $seleted_options_value = '')
     {
-      $seleted_options_value = explode(',', $seleted_options_value);
+      $seleted_options_value = explode(',', $seleted_options_value ?? '');
       foreach ($list as $key => $value) {
         $default = '';
         /*if (count((array)$seleted_options_value) === 0 && $value === $seleted_option_default) {

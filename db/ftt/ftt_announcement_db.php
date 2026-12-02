@@ -44,7 +44,7 @@ function saveAnnouncement($data)
     if ($by_list === '1' && $recipients) {
       $groups = $groups . ',' . $recipients;
     }
-    $groups = array_unique(explode(",", $groups));
+    $groups = array_unique(explode(",", $groups ?? ''));
     // добавляем получателей
     $check_exist = [];
     $res_2 = db_query("SELECT `member_key` FROM `ftt_announcement_recipients` WHERE `id_announcement` = '$id'");
@@ -75,7 +75,7 @@ function saveAnnouncement($data)
       if ($by_list === '1' && $recipients) {
         $groups .= $recipients;
       }
-      $groups = array_unique(explode(",", $groups));
+      $groups = array_unique(explode(",", $groups ?? ''));
       foreach ($groups as $key => $value) {
         db_query("INSERT INTO `ftt_announcement_recipients` (`id_announcement`, `member_key`) VALUES ('$last_id', '$value')");
       }

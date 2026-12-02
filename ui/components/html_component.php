@@ -26,7 +26,7 @@ abstract class HtmlComponent
      */
     protected function renderClasses(): string
     {
-      return $this->classes ? ' class="' . implode(' ', $this->classes) . '"' : '';
+      return $this->classes ? ' class="' . implode(' ', $this->classes ?? []) . '"' : '';
     }
 
     protected function renderId(): string

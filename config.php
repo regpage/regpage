@@ -38,8 +38,8 @@ exit;
     $db = new mysqli('localhost', $gl_db_user, $gl_db_pass, $gl_db_name);
 
     // db query settings
-    $db->set_charset('utf8');
-    if ($db->connect_errno) die('Could not connect: '.$mysqli->connect_error);
+    $db->set_charset('utf8mb4');
+    if ($db->connect_errno) die('Could not connect: '.$db->connect_error);
 
     // make a query to the database
     function db_query ($query) {

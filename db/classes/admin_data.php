@@ -31,7 +31,7 @@ class get_admin_data {
   }
 
   static public function ftt($admin_id) {
-    
+
     $admin_id = db_real_escape_string($admin_id);
     $result = [];
     $result_2 = [];
@@ -49,7 +49,7 @@ class get_admin_data {
             # Ответственные в парам
             $service_param = getValueFttParamByName('extrahelp_service_id');
             // проверить при одном служении возвращает ли МАССИВ
-            $ftt_services = explode(',', $result_2[0]['service']);
+            $ftt_services = explode(',', $result_2[0]['service'] ?? '');
             // неясно следующая строка можеьт быть пустой или нее
             $service_access_param = '';
             if (in_array($service_param, $ftt_services)) {

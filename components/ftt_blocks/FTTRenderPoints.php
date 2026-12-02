@@ -33,24 +33,24 @@ class FttRenderpoints {
 
         if ($points[$i]['display_condition']) {
           $display_condition_nothing = $points[$i]['display_condition'];
-          $display_condition_nothing = explode(' ', $display_condition_nothing);
+          $display_condition_nothing = explode(' ', $display_condition_nothing ?? '');
           if ($display_condition_nothing[0] === 'none') {
             continue;
           }
         }
 
         $fields_values = [];
-        $db_field = explode(',', $points[$i]['db_field']);
+        $db_field = explode(',', $points[$i]['db_field'] ?? '');
         // если полей больше чем одно
         if (count((array)$db_field) > 1) {
           $db_field_temp = [];
           foreach ($db_field as $key => $loop_value) {
-            $db_field_temp[] = explode('.', $loop_value);
+            $db_field_temp[] = explode('.', $loop_value ?? '');
             $fields_values[] = $data[$db_field_temp[$key][1]];
           }
           $db_field = $db_field_temp;
         } else {
-          $db_field = explode('.', $points[$i]['db_field']);
+          $db_field = explode('.', $points[$i]['db_field'] ?? '');
         }
 
         if ($points[$i]['required'] == 1) {
@@ -65,7 +65,7 @@ class FttRenderpoints {
         }
 
         if (!empty($points[$i]['values'])) {
-          $other['list'] = explode(',', $points[$i]['values']);
+          $other['list'] = explode(',', $points[$i]['values'] ?? '');
         }
 
         $is_display = '';
@@ -73,7 +73,7 @@ class FttRenderpoints {
           $is_display = 'd-none';
         }
         if ($points[$i]['display_type'] === 'radio buttons' || $points[$i]['display_type'] === 'checkboxes') {
-          $other['radio'] = explode(',', $points[$i]['values']);
+          $other['radio'] = explode(',', $points[$i]['values'] ?? '');
         }
         global $gl_gender_candidate;
         $point_title = FTTParsing::gender($points[$i]['title'], $gl_gender_candidate);
@@ -127,17 +127,17 @@ class FttRenderpoints {
     }*/
     $maxlength = $other['maxlength'];
     if (!empty($maxlength)) {
-      $maxlength = trim($maxlength);
+      $maxlength = trim($maxlength ?? '');
     }
     $no_button_elem = '';
     $db_field_zero = '';
     if (isset($db_field[0]) && !is_array($db_field[0])) {
-      $db_field[0] = trim($db_field[0]);
+      $db_field[0] = trim($db_field[0] ?? '');
       $db_field_zero = $db_field[0];
     }
 
     if (isset($db_field[1]) && !is_array($db_field[1])) {
-      $db_field[1] = trim($db_field[1]);
+      $db_field[1] = trim($db_field[1] ?? '');
     }
     if (isset($db_field[1]) && !is_array($db_field[1])) {
       $id .= $db_field[1];
@@ -207,14 +207,14 @@ class FttRenderpoints {
       // ВЫВОД ЗАГРУЖЕННЫХ ИЗОБРАЖЕНИЙ НА ЭКРАН
       if (count((array)$db_field) > 2) {
         for ($i=0; $i < count((array)$value); $i++) {
-          if (mb_substr(trim($value[$i]), -1) === 'f' || mb_substr(trim($value[$i]), -1) === 'F') {
+          if (mb_substr(trim($value[$i] ?? ''), -1) === 'f' || mb_substr(trim($value[$i] ?? ''), -1) === 'F') {
             echo "<span><a href='{$value[$i]}' target='_blank'><img class='mr-3' src='img/pdf.jpeg' alt='' width='50' data-pic='$i'></a><i class='fa fa-trash pic-delete' data-pic='$i' aria-hidden='true'></i></span>";
           } else { // src='data:image/jpeg;base64,".base64_encode($value[$i])."'
             echo "<span><a href='{$value[$i]}' target='_blank'><img src='{$value[$i]}' alt='' width='100' data-pic='$i'></a><i class='fa fa-trash pic-delete mr-3' data-pic='$i' aria-hidden='true'></i></span>";
           }
         }
       } else {
-        if (mb_substr(trim($value_str), -1) === 'f' || mb_substr(trim($value_str), -1) === 'F') {
+        if (mb_substr(trim($value_str ?? ''), -1) === 'f' || mb_substr(trim($value_str ?? ''), -1) === 'F') {
           echo "<span><a href='{$value_str}' target='_blank'><img class='mr-3' src='img/pdf.jpeg' alt='' width='50'></a><i class='fa fa-trash pic-delete' aria-hidden='true'></i></span>";
         } else {
           echo "<span><a href='{$value_str}' target='_blank'><img src='{$value_str}' alt='' width='100'></a><i class='fa fa-trash pic-delete' aria-hidden='true'></i></span>";

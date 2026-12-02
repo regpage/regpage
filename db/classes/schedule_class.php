@@ -101,7 +101,7 @@ class schedule_class {
 
       if ($correction[$ii]['date'] === $date_today && $semester_check && $time_zone_check) {
         // проверяем количество изменяемых строк
-        $correction_strings = explode(',' ,$correction[$ii]['cancel_id']);
+        $correction_strings = explode(',' ,$correction[$ii]['cancel_id'] ?? '');
 
         if (count($correction_strings ?? []) > 0) {
           for ($i2=0; $i2 < count($correction_strings ?? []); $i2++) {

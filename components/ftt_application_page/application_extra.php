@@ -1,6 +1,6 @@
 <?php
 //if (!empty($value)) {
-  $value = explode(';', $value);
+  $value = explode(';', $value ?? '');
   $number_extra = array(0 => 'first-extra', 1 => 'second-extra', 2 => 'third-extra', 3 => 'fourth-extra');
   $extra_counter = 0;
   foreach ($number_extra as $key => $value_str) {

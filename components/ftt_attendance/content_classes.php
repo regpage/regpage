@@ -45,7 +45,7 @@ if (isset($_COOKIE['skip_sorting'])) {
   $skip_done_list = array('0' =>'Текущие', '2' =>'Выполненные');
   foreach ($skip_done_list as $key => $value) {
     $sel = '';
-    if (trim($key) === $flt_skip_done) {
+    if (trim($key ?? '') === $flt_skip_done) {
       $sel = 'selected';
     }
     echo "<option value='{$key}' {$sel}>{$value}";
@@ -94,19 +94,19 @@ foreach (getMissedClasses($skip_curent_sorting) as $key => $value) {
     $session_time_echo = '';
     $session_during = '';
   } else {
-    $session_name_echo = explode(',', $value['session_name']);
+    $session_name_echo = explode(',', $value['session_name'] ?? '');
     if (isset($session_name_echo[1])) {
       $session_time_and_during = $session_name_echo[1];
     } else {
       $session_time_and_during = '';
     }
     $session_name_echo = $session_name_echo[0];
-    $session_time_echo = explode('мин.', $session_time_and_during);
-    $session_during = trim($session_time_echo[0]);
+    $session_time_echo = explode('мин.', $session_time_and_during ?? '');
+    $session_during = trim($session_time_echo[0] ?? '');
   }
 
-  if (isset($value['session_name']) && mb_substr(trim($value['session_name']), -1) === ')' && mb_substr($value['session_name'], -7, -6) === '(') {
-    $session_time_echo = mb_substr(trim($session_time_and_during), -6, -1);
+  if (isset($value['session_name']) && mb_substr(trim($value['session_name'] ?? ''), -1) === ')' && mb_substr($value['session_name'], -7, -6) === '(') {
+    $session_time_echo = mb_substr(trim($session_time_and_during ?? ''), -6, -1);
   } else {
     if (isset($value['session_time'])) {
       $session_time_echo = $value['session_time'];
@@ -117,7 +117,7 @@ foreach (getMissedClasses($skip_curent_sorting) as $key => $value) {
   // time rendering
   $all_seconds=0;
   if (!empty($session_time_echo)) {
-    list($hour, $minute) = explode(':', $session_time_echo);
+    list($hour, $minute) = explode(':', $session_time_echo ?? '');
   } else {
     $hour;
     $minute;

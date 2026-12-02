@@ -292,13 +292,13 @@ function dlt_sessions_in_blank($sheet_id) {
 // add/delete string session in blank
 function add_sessions_staff($session) {
 
-  $sheet_id = db_real_escape_string(trim($session->id_sheet));
-  $session_id = db_real_escape_string(trim($session->session_id));
-  $session_name = db_real_escape_string(trim($session->session_name));
-  $session_time = db_real_escape_string(trim($session->session_time));
-  $duration = db_real_escape_string(trim($session->duration));
-  $visit = db_real_escape_string(trim($session->visit));
-  $end_time = db_real_escape_string(trim($session->end_time));
+  $sheet_id = db_real_escape_string(trim($session->id_sheet ?? ''));
+  $session_id = db_real_escape_string(trim($session->session_id ?? ''));
+  $session_name = db_real_escape_string(trim($session->session_name ?? ''));
+  $session_time = db_real_escape_string(trim($session->session_time ?? ''));
+  $duration = db_real_escape_string(trim($session->duration ?? ''));
+  $visit = db_real_escape_string(trim($session->visit ?? ''));
+  $end_time = db_real_escape_string(trim($session->end_time ?? ''));
 
   $res = db_query("INSERT INTO `ftt_attendance` (`sheet_id`, `session_id`, `session_name`, `session_time`, `visit`, `end_time`, `duration`, `changed`)
   VALUES ('$sheet_id', '$session_id', '$session_name','$session_time', '$visit', '$end_time', '$duration', 1)");
@@ -318,9 +318,9 @@ function dlt_session_staff($sessions)
 {
 
   $session = json_decode($sessions);
-  $sheet_id = db_real_escape_string(trim($session->id_sheet));
-  $session_id = db_real_escape_string(trim($session->session_id));
-  $session_time = db_real_escape_string(trim($session->session_time));
+  $sheet_id = db_real_escape_string(trim($session->id_sheet ?? ''));
+  $session_id = db_real_escape_string(trim($session->session_id ?? ''));
+  $session_time = db_real_escape_string(trim($session->session_time ?? ''));
   if ($session_id) {
     $res = db_query("DELETE FROM `ftt_attendance` WHERE `sheet_id` = '$sheet_id' AND `session_id`='$session_id'");
   } else {
@@ -332,9 +332,9 @@ function add_session_staff($sessions)
 {
 
   $session = json_decode($sessions);
-  $sheet_id = db_real_escape_string(trim($session->id_sheet));
-  $session_id = db_real_escape_string(trim($session->session_id));
-  $session_time = db_real_escape_string(trim($session->session_time));
+  $sheet_id = db_real_escape_string(trim($session->id_sheet ?? ''));
+  $session_id = db_real_escape_string(trim($session->session_id ?? ''));
+  $session_time = db_real_escape_string(trim($session->session_time ?? ''));
   if ($session_id) {
     $res = db_query("SELECT `id` FROM ftt_attendance WHERE `sheet_id` = '$sheet_id' AND `session_id` = '$session_id'");
   } else {
@@ -370,9 +370,9 @@ function undo_extrahelp_lates($id)
   while ($row = $res->fetch_assoc()) $result[$row['id']] = $row['attendance_and_late'];
 
   foreach ($result as $key => $value) {
-    $step_1=explode($value, ',');
+    $step_1=explode(',', $value ?? '');
     for ($i=0; $i < count($step_1 ?? []); $i++) {
-      $step_2=explode($step_1[$i], ':');
+      $step_2=explode(':', $step_1[$i] ?? '');
       if ($step_2[0] !== $id) {
         $condition = $step_2[1];
         db_query("UPDATE `ftt_late` SET `done` = 0, `changed` = 1 WHERE `id`='$condition'");
@@ -391,7 +391,7 @@ function db_overnight($member_key, $date)
   $member_key = db_real_escape_string($member_key);
   $date = db_real_escape_string($date);
   if (!empty($date)) {
-    $date = explode('-', $date);
+    $date = explode('-', $date ?? '');
     if (isset($date[1]) && !empty($date)) {
       $date = intval($date[1]);
     }

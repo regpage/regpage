@@ -45,7 +45,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
   && ($correction[$ii]['time_zone'] === $trainee_data['ft_time_zone'] || $correction[$ii]['time_zone'] === '01')) {
     $correction_info = ' (есть изменения)';
     // проверяем количество изменяемых строк
-    $correction_strings = explode(',' ,$correction[$ii]['cancel_id']);
+    $correction_strings = explode(',' ,$correction[$ii]['cancel_id'] ?? '');
 
     if (count((array)$correction_strings) > 0) {
       for ($i2=0; $i2 < count((array)$correction_strings); $i2++) {
@@ -58,7 +58,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
               $one_corretion['cancel_id'] = '';
             } else {
               $correction_check[$correction_strings[$i2]] = $correction[$ii]['semester_range'];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
             }
           }
           $correction_data[] = $one_corretion;
@@ -70,7 +70,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
               $one_corretion['cancel_id'] = '';
             } else {
               $correction_check[$correction_strings[$i2]] = $correction[$ii]['semester_range'];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
             }
           }
           $one_corretion['time'] = '';

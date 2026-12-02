@@ -548,7 +548,7 @@ class SMTP
 
             $this->edebug('Auth method requested: ' . ($authtype ?: 'UNSPECIFIED'), self::DEBUG_LOWLEVEL);
             $this->edebug(
-                'Auth methods available on the server: ' . implode(',', $this->server_caps['AUTH']),
+                'Auth methods available on the server: ' . implode(',', $this->server_caps['AUTH'] ?? []),
                 self::DEBUG_LOWLEVEL
             );
 
@@ -1030,7 +1030,7 @@ class SMTP
                 }
             }
 
-            $rcpt = 'RCPT TO:<' . $address . '> NOTIFY=' . implode(',', $notify);
+            $rcpt = 'RCPT TO:<' . $address . '> NOTIFY=' . implode(',', $notify ?? []);
         }
 
         return $this->sendCommand(

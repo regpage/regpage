@@ -54,7 +54,7 @@ function db_getAdminCountryOnly($adminId) {
 }
 
 function db_getAdminsByRegion ($regions) {
-    $regions = implode( "','", $regions);
+    $regions = implode( "','", $regions ?? []);
     //$regions = db_real_escape_string($regions);
     $res=db_query ("SELECT member_key as id, region_key as region FROM access
     WHERE region_key IN ('".$regions."') ORDER BY region");
@@ -66,7 +66,7 @@ function db_getAdminsByRegion ($regions) {
 // get admins by country key
 function db_getAdminsByCountry ($regions) {
 
-    $regions = implode( "','", $regions);
+    $regions = implode( "','", $regions ?? []);
     //$regions = db_real_escape_string($regions);
     $res=db_query ("SELECT member_key as id, country_key as country FROM access
     WHERE country_key IN ('".$regions."') ORDER BY country");
@@ -77,7 +77,7 @@ function db_getAdminsByCountry ($regions) {
 }
 // get admins by locality key
 function db_getAdminsByLocalitiesNew ($regions) {
-    $regions = implode( "','", $regions);
+    $regions = implode( "','", $regions ?? []);
     //$regions = db_real_escape_string($regions);
     $res=db_query ("SELECT member_key as id, locality_key as locality FROM access
     WHERE locality_key IN ('".$regions."') ORDER BY locality");
@@ -116,7 +116,7 @@ function db_getAdminsByLRC($memberId) {
 
 // get admins name by member key
 function db_getAdminsNameByMembersKeys ($memberKeys) {
-    $memberKeys = implode( "','", $memberKeys);
+    $memberKeys = implode( "','", $memberKeys ?? []);
     $res=db_query ("SELECT m.key as id, m.name as name FROM member m
     WHERE m.key IN ('".$memberKeys."') ORDER BY id");
 

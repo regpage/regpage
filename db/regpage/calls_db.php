@@ -111,7 +111,7 @@ class CallsDB extends DBQuery
         $blockOperator = '';
         // блок комментария
         if (!empty($value['comment'])) {
-          $blockComment = "Комментарий: " . trim($value['comment']) . "\r\n";
+          $blockComment = "Комментарий: " . trim($value['comment'] ?? '') . "\r\n";
         }
         // блок оператора
         if (!empty($value['operator'])) {
@@ -151,7 +151,7 @@ class CallsDB extends DBQuery
         $data->history .= date('d.m.Y H:i') . " Назначен новый оператор {$newOperatorName} (назначил {$nameAdmin})<br>";
 
         // письмо новому оператору
-        $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'])[0]);
+        $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'])[0] ?? '');
         //$date = date_convert::yyyymmdd_to_ddmmyyyy($date[0]); //  . ' ' . substr($date[1], 0, 5)
         $name = short_name::no_middle(Member::get_name(MEMBER_ID));
         $bodyEmail = "Пользователь {$name} назначил вас оператором по заявке от {$date}: <br> Имя: {$data->name} <br> Телефон: {$data->phone} <br> Перейти к заявке https://reg-page.ru/calls?tab=currents&id={$data->id}";
@@ -198,7 +198,7 @@ class CallsDB extends DBQuery
           if (empty($data->comment)) {
             $data->comment = $extraComment;
           } else {
-            $data->comment = trim($data->comment) . '\r\n' . $extraComment;
+            $data->comment = trim($data->comment ?? '') . '\r\n' . $extraComment;
           }
         }
       //}
@@ -251,7 +251,7 @@ class CallsDB extends DBQuery
 
     // уведомление оператору о назначении
     if (isset($data->operator) && !empty($data->operator) && $checkData['operator'] !== $data->operator && MEMBER_ID !== $data->operator && $data->status === 'В работе') {
-      $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'])[0]); //  . ' ' . substr($date[1], 0, 5)
+      $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'] ?? '')[0]); //  . ' ' . substr($date[1], 0, 5)
       $name = short_name::no_middle(Member::get_name(MEMBER_ID));
       $nameOperator = short_name::no_middle(Member::get_name($data->operator));
       $dateStart =  date('d.m.Y H:i');
@@ -267,7 +267,7 @@ class CallsDB extends DBQuery
     }
     // уведомление о повторе
     if ((isset($data->operator) && $data->operator === '000004947' && $data->status === 'Повтор' && $isNew) || (isset($data->operator) && $data->operator === '000004947' && $data->status === 'Повтор' && $checkData['status'] !== $data->status && !$isNew)) {
-      $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'])[0]);
+      $date = date_convert::yyyymmdd_to_ddmmyyyy(explode(' ' ,$checkData['created_date'] ?? '')[0]);
       $name = short_name::no_middle(Member::get_name(MEMBER_ID));
       $nameOperator = short_name::no_middle(Member::get_name($data->operator));
       $dateStart =  date('d.m.Y H:i');
@@ -285,7 +285,7 @@ class CallsDB extends DBQuery
       if (empty($data->comment)) {
         $data->comment = $checkingSecurity;
       } else {
-        $data->comment = trim($data->comment) . '\r\n' . $checkingSecurity;
+        $data->comment = trim($data->comment ?? '') . '\r\n' . $checkingSecurity;
       }
       // история, подозрительная заявка
       $data->history .= date('d.m.Y H:i') ." Установлен статус Уточнение (автоматически)<br>";
@@ -387,7 +387,7 @@ class CallsDB extends DBQuery
 
   # функция проверки города
   static function checkCities($city) {
-    $city = trim($city);
+    $city = trim($city ?? '');
 
     # передана пустая строка
     if (empty($city)) {
@@ -401,8 +401,8 @@ class CallsDB extends DBQuery
     # поиск совпадений
     foreach ($cities as $value) {
       # если название города из списка городов состоит из двух слов
-      if (strpos(trim($value['value']), ' ') !== false) {
-        $temp = explode(' ', trim($value['value']));
+      if (strpos(trim($value['value'] ?? ''), ' ') !== false) {
+        $temp = explode(' ', trim($value['value'] ?? '') ?? '');
         if (isset($temp[1])) {
           if (stripos($city, $temp[0]) !== false && stripos($city, $temp[1]) !== false) {
             # найдено совпадение

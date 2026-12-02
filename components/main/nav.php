@@ -154,7 +154,7 @@ switch ($h) {
                   $sortType = isset ($_COOKIE['sort_type_reference']) ? $_COOKIE ['sort_type_reference'] : 'asc';
                   $references = HelpSystem::getReferences($sortField, $sortType);
 
-                  $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+                  $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
                   $countReference = 0;
 
                   foreach ($references as $key => $reference) {
@@ -274,7 +274,7 @@ switch ($h) {
                 $_name = '';
 
                 if($name){
-                    $nameArr = explode(' ', $name);
+                    $nameArr = explode(' ', $name ?? '');
                     $_name  = $nameArr[0].' '.( $nameArr[1] ? strtoupper(mb_substr($nameArr[1], 0, 1, 'utf-8')).'. ' : '' ).' '.($nameArr[2] ? strtoupper(mb_substr($nameArr[2], 0, 1, 'utf-8')).'. ' : '');
                 }
                 else{
@@ -322,7 +322,7 @@ switch ($h) {
                       $sortType = isset ($_COOKIE['sort_type_reference']) ? $_COOKIE ['sort_type_reference'] : 'asc';
                       $references = db_getReferences($sortField, $sortType);
 
-                      $page = explode('.', substr($_SERVER['PHP_SELF'], 1))[0];
+                      $page = explode('.', substr($_SERVER['PHP_SELF'], 1) ?? '')[0];
                       $countReference = 0;
 
                       foreach ($references as $key => $reference) {

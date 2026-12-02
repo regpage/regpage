@@ -10,7 +10,7 @@ $sortDate = "fa-sort-desc";
 $sortField = 'date';
 $sortType = 'desc';
 if (!empty($_COOKIE['prophecy-staff_sort'])) {
-  $temp = explode('-', $_COOKIE['prophecy-staff_sort']);
+  $temp = explode('-', $_COOKIE['prophecy-staff_sort'] ?? '');
   if ($temp[0] === 'date') {
     $sortDate = "fa-sort-{$temp[1]}";
     $sortType = $temp[1];

@@ -48,7 +48,7 @@ class Members
   // участники для раздела "Список посещаемости"
   static function getListAttend ($adminId, $sortField, $sortType)
   {
-      
+
       $adminId = db_real_escape_string($adminId);
       $sortField = db_real_escape_string($sortField);
       $sortType = db_real_escape_string($sortType);
@@ -149,12 +149,12 @@ class Members
       $sort = "{$active} {$sortField} {$sortType} {$sortAdd}";
       $condition = '';
       if (strpos($localityKeys, ',') !== false) {
-        $localityKeys = explode(',', $localityKeys);
+        $localityKeys = explode(',', $localityKeys ?? '');
         $quoted = array_map(function($item) {
             return "'" . addslashes((string)$item) . "'";
         }, $localityKeys);
 
-        $condition = ' m.locality_key IN (' . implode(', ', $quoted) . ') ';
+        $condition = ' m.locality_key IN (' . implode(', ', $quoted ?? []) . ') ';
       } else {
         $condition = " m.locality_key = '{$localityKeys}'";
       }

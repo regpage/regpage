@@ -1476,7 +1476,7 @@ class PHPMailer
         foreach ($this->to as $toaddr) {
             $toArr[] = $this->addrFormat($toaddr);
         }
-        $to = implode(', ', $toArr);
+        $to = implode(', ', $toArr ?? []);
 
         $params = null;
         //This sets the SMTP envelope sender which gets turned into a return-path header by the receiver
@@ -1546,7 +1546,7 @@ class PHPMailer
             $smtp_from = $this->From;
         }
         if (!$this->smtp->mail($smtp_from)) {
-            $this->setError($this->lang('from_failed') . $smtp_from . ' : ' . implode(',', $this->smtp->getError()));
+            $this->setError($this->lang('from_failed') . $smtp_from . ' : ' . implode(',', $this->smtp->getError() ?? []));
             throw new phpmailerException($this->ErrorInfo, self::STOP_CRITICAL);
         }
 
@@ -1820,7 +1820,7 @@ class PHPMailer
         foreach ($addr as $address) {
             $addresses[] = $this->addrFormat($address);
         }
-        return $type . ': ' . implode(', ', $addresses) . $this->LE;
+        return $type . ': ' . implode(', ', $addresses ?? []) . $this->LE;
     }
 
     /**
@@ -2460,7 +2460,7 @@ class PHPMailer
         if ($this->attachmentExists()) {
             $type[] = 'attach';
         }
-        $this->message_type = implode('_', $type);
+        $this->message_type = implode('_', $type ?? []);
         if ($this->message_type == '') {
             //The 'plain' message_type refers to the message having a single body element, not that it is plain-text
             $this->message_type = 'plain';
@@ -2671,7 +2671,7 @@ class PHPMailer
 
         $mime[] = sprintf('--%s--%s', $boundary, $this->LE);
 
-        return implode('', $mime);
+        return implode('', $mime ?? []);
     }
 
     /**
@@ -3830,7 +3830,7 @@ class PHPMailer
             $value = preg_replace('/\s{2,}/', ' ', $value); // Compress useless spaces
             $lines[$key] = $heading . ':' . trim($value); // Don't forget to remove WSP around the value
         }
-        $signHeader = implode("\r\n", $lines);
+        $signHeader = implode("\r\n", $lines ?? []);
         return $signHeader;
     }
 

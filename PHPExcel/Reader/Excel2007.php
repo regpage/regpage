@@ -1608,7 +1608,7 @@ class PHPExcel_Reader_Excel2007 extends PHPExcel_Reader_Abstract implements PHPE
 													}
 													$newRangeSets[] = str_replace('$', '', $rangeSet);
 												}
-												$docSheet->getPageSetup()->setPrintArea(implode(',',$newRangeSets));
+												$docSheet->getPageSetup()->setPrintArea(implode(',',$newRangeSets ?? []));
 												break;
 
 											default:

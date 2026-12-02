@@ -5,7 +5,7 @@ function db_getStatisticStrings ($memberId, $localities)
 {
 
     $memberId = db_real_escape_string($memberId);
-    $localities = implode( "','", $localities);
+    $localities = implode( "','", $localities ?? []);
     $statistic = array ();
 
     $res=db_query ("SELECT sit.id AS id_statistic, sit.statistic_card_id, sit.locality_key, sit.locality_status_id, sit.bptz_younger_17, sit.bptz_17_25, sit.attended_older_60, sit.bptz_count, sit.attended_younger_17, sit.attended_17_25, sit.attended_older_25, sit.attended_count, sit.lt_meeting_average, sit.status_completed, sit.author, sit.archive, sit.comment,
@@ -56,7 +56,7 @@ function db_getLocalitiesStatus(){
 }
 function db_updateStatistic ($memberId, $locality, $localityStatusId, $statisticCardId, $bptzYounger17, $bptz_count, $attendedYounger17, $attended17_25, $attendedOlder25, $attended60, $attendedCount, $ltMeetingAverage, $archive, $comment, $statusCompleted, $idStatistic)
 {
-    
+
 
     $memberId = db_real_escape_string($memberId);
     $locality = db_real_escape_string($locality);

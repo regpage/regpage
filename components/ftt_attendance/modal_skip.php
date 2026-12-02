@@ -97,7 +97,7 @@ data-id="" data-member_key="" data-serving_one="" data-status="">
         $skip_done_list = array('0' =>'Текущие', '2' =>'Выполненные');
         foreach ($skip_done_list as $key => $value) {
           $sel = '';
-          if (trim($key) === $flt_skip_done) {
+          if (trim($key ?? '') === $flt_skip_done) {
             $sel = 'selected';
           }
           echo "<option value='{$key}' {$sel}>{$value}";

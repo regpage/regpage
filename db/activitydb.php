@@ -6,7 +6,7 @@
 function db_getActivityList ($start, $stop, $locality, $page, $admins, $availableAdmins)
 {
 
-    $availableAdmins = implode( "','", $availableAdmins);
+    $availableAdmins = implode( "','", $availableAdmins ?? []);
     $locality = db_real_escape_string($locality);
     $page = db_real_escape_string($page);
     $admins = db_real_escape_string($admins);

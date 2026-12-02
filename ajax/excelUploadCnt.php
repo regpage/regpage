@@ -39,7 +39,7 @@ $newId = db_getNewContactIdPackage();
       $sql = FileToDataBase::buildValues($arr[$i], $i, $sql, $counterArr, $sqltemp);
     }
   }
-  $sqlMem = implode(',',$sql);
+  $sqlMem = implode(',',$sql ?? []);
   print_r($sqlMem);
 
   db_query("INSERT INTO contacts (`id`, `comment`, `name`, `male`, `country_key`, `locality`, `email`, `phone`, `order_date`,`status`,`index_post`,`responsible`, `sending_date`, `address`, `area`, `region_work`, `region`, `project`) VALUES ({$sqlMem})");
@@ -74,7 +74,7 @@ class FileToDataBase
     if ($counter == 16) {
         $counter = 0;
         $counterArr++;
-        $sql[] = implode(',', $sqltemp);
+        $sql[] = implode(',', $sqltemp ?? []);
         unset($sqltemp[0]);
         unset($sqltemp[1]);
         unset($sqltemp[2]);

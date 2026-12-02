@@ -13,19 +13,19 @@ class DbOperation {
   // Добавить второе условие
   static function operation($data)  {
 
-    $operation = db_real_escape_string(trim($data['operation']));
-    $table = db_real_escape_string(trim($data['table']));
-    $field = db_real_escape_string(trim($data['field']));
-    $value = db_real_escape_string(trim($data['value']));
-    $condition_field = db_real_escape_string(trim($data['condition_field']));
-    $condition_value = db_real_escape_string(trim($data['condition_value']));
-    $order_by = db_real_escape_string(trim($data['order_by']));
+    $operation = db_real_escape_string(trim($data['operation'] ?? ''));
+    $table = db_real_escape_string(trim($data['table'] ?? ''));
+    $field = db_real_escape_string(trim($data['field'] ?? ''));
+    $value = db_real_escape_string(trim($data['value'] ?? ''));
+    $condition_field = db_real_escape_string(trim($data['condition_field'] ?? ''));
+    $condition_value = db_real_escape_string(trim($data['condition_value'] ?? ''));
+    $order_by = db_real_escape_string(trim($data['order_by'] ?? ''));
     if ($order_by) {
       $order_by = " ORDER BY ".$order_by;
     } else {
       $order_by = '';
     }
-    $changed = db_real_escape_string(trim($data['changed']));
+    $changed = db_real_escape_string(trim($data['changed'] ?? ''));
     $changed_field = '';
     $equal ='';
     if ($changed === '1') {

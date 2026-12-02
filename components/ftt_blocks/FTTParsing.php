@@ -11,11 +11,11 @@ class FTTParsing
     $is_string = 0;
     $result = [];
     if (!is_array($string)) {
-        $string = explode('[',$string);
+        $string = explode('[',$string ?? '');
         $temp_string = [];
         if (count((array)$string) === 2) {
-          $string_2 = explode(']',$string[1]);
-          $string_3 = explode(',',$string_2[0]);
+          $string_2 = explode(']',$string[1] ?? '');
+          $string_3 = explode(',',$string_2[0] ?? '');
           $space = ' ';
           if (substr(htmlentities($string_2[1]), 0, 1) === '&') {
             $space = '';
@@ -30,9 +30,9 @@ class FTTParsing
             if ($i=== 0) {
               $temp_string[] = $string[$i];
             } else {
-              $temp = explode(']', $string[$i]);
+              $temp = explode(']', $string[$i] ?? '');
               if (count((array)$temp) > 1) {
-                $temp_gender = explode(',', $temp[0]);
+                $temp_gender = explode(',', $temp[0] ?? '');
                 if ($male == 1) {
                   $temp_string[] = $temp_gender[0];
                 } else {
@@ -64,18 +64,18 @@ class FTTParsing
     }
     if ($is_string === 0) {
       for ($i=0; $i < count((array)$string); $i++) {
-        $temp = trim($string[$i]);
+        $temp = trim($string[$i] ?? '');
         if (substr($temp, 0, 1) === '[' && $male == 1) { // male
-          $result[] = trim($temp,'[');
+          $result[] = trim($temp ?? '','[');
         } elseif (substr($temp, -1) === ']' && $male != 1) { // female
-          $result[] = trim($temp,']');
+          $result[] = trim($temp ?? '',']');
         } elseif(substr($temp, -1) !== ']' && substr($temp, 0, 1) !== '[') { //other
           $result[] = $temp;
         }
       }
     }
     if ($is_string === 1) {
-      //$result = implode(' ',$result);
+      //$result = implode(' ',$result ?? []);
     }
 
     return $result;
@@ -83,7 +83,7 @@ class FTTParsing
 
   static function variables($string, $male)
   {
-    $array = explode('{',$string);
+    $array = explode('{',$string ?? '');
     if (count((array)$array) < 2) {
       return $string;
     }
@@ -92,7 +92,7 @@ class FTTParsing
       if ($i=== 0) {
         $res_array[] = $array[$i];
       } else {
-        $temp = explode('}', $array[$i]);
+        $temp = explode('}', $array[$i] ?? '');
         if (count((array)$temp) > 1) {
           $res_array[] = $temp[0];
           $res_array[] = $temp[1];
@@ -109,7 +109,7 @@ class FTTParsing
     global $ftt_consecration;
 
     foreach ($res_array as $key => $value) {
-      $value = trim($value);
+      $value = trim($value ?? '');
       if ($key === 0 && substr($value, 0, 1) === '$') {
         $res_array[$key] = '';
       }
@@ -137,8 +137,8 @@ class FTTParsing
       || $value === 'разведена' || $value === 'вдова') {
         if ($request_data['marital_status'] === $value) {
           $res_array[$key] = '';
-          $temp_sub = explode(',', $res_array[$key+1]);
-          $temp_sub = explode(':', $temp_sub[0]);
+          $temp_sub = explode(',', $res_array[$key+1] ?? '');
+          $temp_sub = explode(':', $temp_sub[0] ?? '');
           $res_array = [$temp_sub[1]];
         } elseif ($value === 'состою в браке' || $value === 'разведён' || $value === 'вдовец'
         || $value === 'разведена' || $value === 'вдова') {
@@ -155,7 +155,7 @@ class FTTParsing
       }
     }
 
-    return implode('', $res_array);
+    return implode('', $res_array ?? []);
   }
 }
  ?>

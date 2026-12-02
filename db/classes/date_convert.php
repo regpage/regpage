@@ -9,7 +9,7 @@ class date_convert {
     if (!$date) {
       return 'No date';
     }
-    $date = explode('.', $date);
+    $date = explode('.', $date ?? '');
     if (isset($date[2])) {
       return $date[2].'-'.$date[1].'-'.$date[0];
     } else {
@@ -22,7 +22,7 @@ class date_convert {
       return 'No date';
     }
 
-    $date = explode('-', $date);
+    $date = explode('-', $date ?? '');
     if (isset($date[2])) {
       $date = $date[2].'.'.$date[1].'.'.$date[0];
     } else {
@@ -38,20 +38,20 @@ class date_convert {
       return 'No date';
     }
     $time;
-    $check = explode(':', $date);
+    $check = explode(':', $date ?? '');
     if (count($check) > 1) {
-      $time = explode(' ', trim($date));
+      $time = explode(' ', trim($date ?? '') ?? '');
       $date = $time[0];
       if (isset($time[1])) {
         $time = $time[1];
-        $time = explode(':', $time);
+        $time = explode(':', $time ?? '');
         $time = $time[0].':'.$time[1];
       } else {
         $time = '';
       }
     }
 
-    $date = explode('-', $date);
+    $date = explode('-', $date ?? '');
     if (isset($date[2])) {
       $date = $date[2].'.'.$date[1].'.'.$date[0];
     } else {
@@ -68,7 +68,7 @@ class date_convert {
     if (!$date) {
       return 'No date';
     }
-    $date = explode('-', $date);
+    $date = explode('-', $date ?? '');
     if (isset($date[2])) {
       return $date[2].'.'.$date[1];
     } else {
@@ -80,8 +80,8 @@ class date_convert {
     if (!$date) {
       return 'No date';
     }
-    $date = explode(' ', $date);
-    $date = explode('-', $date[0]);
+    $date = explode(' ', $date ?? '');
+    $date = explode('-', $date[0] ?? '');
     if (isset($date[2])) {
       return $date[2].'.'.$date[1];
     } else {
@@ -89,7 +89,7 @@ class date_convert {
     }
   }
 
-  static function week_days($date='', $short=false) {		
+  static function week_days($date='', $short=false) {
 		if ($date) {
 			$day = date('w', strtotime($date));
 		} else {

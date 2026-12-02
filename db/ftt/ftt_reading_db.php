@@ -363,7 +363,7 @@ function set_read_book_by_book($member_key, $part, $books, $notes, $set)
   $notes = db_real_escape_string($notes);
   $set = db_real_escape_string($set);
   $bible_books = $bible_obj->get();
-  $books = explode(',', $books);
+  $books = explode(',', $books ?? '');
 
   if ($part === 'ot') {
     $book_field = 'book_ot';
@@ -488,7 +488,7 @@ function getDataReadingForStaff($member_key, $semester)
   }
 
   if ($semester != '_all_') {
-    $semesterArr = explode('_', $semester);
+    $semesterArr = explode('_', $semester ?? '');
     $condition .= " (ft.semester = {$semesterArr[0]} OR ft.semester = {$semesterArr[1]}) AND ";
     $condition_old_str .= " AND (ft.semester = {$semesterArr[0]} OR ft.semester = {$semesterArr[1]}) ";
     $condition_trainee .= " AND (tr.semester = {$semesterArr[0]} OR tr.semester = {$semesterArr[1]}) ";

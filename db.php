@@ -882,7 +882,7 @@ function db_getDashboardMembers ($adminId, $eventId, $sortField='name', $sortTyp
                 break;
         }
     }
-    $_regstate = $regstate && $regstate != '_all_' ? $regstate=='01' ? " AND ( reg.regstate_key IS NULL ) " : " AND ( reg.regstate_key IN (".implode(',', $regstateArr).") ) " : "";
+    $_regstate = $regstate && $regstate != '_all_' ? $regstate=='01' ? " AND ( reg.regstate_key IS NULL ) " : " AND ( reg.regstate_key IN (".implode(',', $regstateArr ?? []).") ) " : "";
     $_locality = $locality ? $locality == 'without' ? " AND (m.locality_key IS NULL OR m.locality_key ='') " : " AND m.locality_key ='".db_real_escape_string($locality)."' " : '';
 
     $res=db_query ("SELECT DISTINCT * FROM
@@ -1006,7 +1006,7 @@ function db_getDashboardMembersService ($eventId, $attended, $regstate, $sortFie
     }
 
     $_attended = $attended ? " AND reg.attended".(db_real_escape_string($attended) == 1 ? "=1 " : "<>1 ")."" : "";
-    $_regstate = $regstate && $regstate != '_all_' ? $regstate=='01' ? " AND ( reg.regstate_key IS NULL ) " : " AND ( reg.regstate_key IN (".implode(',', $regstateArr).") ) " : "";
+    $_regstate = $regstate && $regstate != '_all_' ? $regstate=='01' ? " AND ( reg.regstate_key IS NULL ) " : " AND ( reg.regstate_key IN (".implode(',', $regstateArr ?? []).") ) " : "";
 
     $_coord = $coord ? " AND reg.coord='1' " : '';
     $_service = $service ? " AND reg.service_key IS NOT NULL AND reg.service_key <> '' " : '';
@@ -2244,11 +2244,11 @@ function db_confirmRegistrationBulkMembersEvent($admin, $event, $members) {
         }
 
         if(count((array)$membersWithNotFilledRequiredField) > 0){
-            throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithNotFilledRequiredField)) ."). Проверьте правильность заполнения обязательных полей!");
+            throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithNotFilledRequiredField ?? [])) ."). Проверьте правильность заполнения обязательных полей!");
         }
 
         if(count((array)$membersWithWrongRegstate) > 0){
-            throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithWrongRegstate)) ."). Состояние учасников должно ожидать подтверждения!");
+            throw new Exception("Некоторые участники не были зарегистрированы ( ". (implode(', ', $membersWithWrongRegstate ?? [])) ."). Состояние учасников должно ожидать подтверждения!");
         }
     }
 }
@@ -2971,7 +2971,7 @@ function db_sendMessageToOrganizer($event, $user, $localityKey = ''){
           $res5 = db_query("SELECT `name` FROM member WHERE `key`='$value2'");
           while ($row5 = $res5->fetch_object()) $username[]="<br>".$row5->name."<br>".$localityName.", ".$countryOrRegionName."<br>";
         }
-        $username = implode(" ",$username);
+        $username = implode(" ",$username ?? []);
       }
       $eventname = array();
       $res4=db_query ("SELECT `name` FROM event WHERE `key`='$event'");
@@ -3046,8 +3046,8 @@ function handleAdminsInTeamTable($team_key, $admins) {
 
     if($admins[0] != ''){
         !$tableHasAdmins ?
-                db_query("INSERT INTO team (`key`, email) VALUES ('$team_key', '". implode(',', $admins)."')") :
-                db_query("UPDATE team SET email='". implode(',', $admins)."' WHERE `key`='$team_key'");
+                db_query("INSERT INTO team (`key`, email) VALUES ('$team_key', '". implode(',', $admins ?? [])."')") :
+                db_query("UPDATE team SET email='". implode(',', $admins ?? [])."' WHERE `key`='$team_key'");
     }
     else if($admins[0] == ''){
         db_query("DELETE FROM team WHERE `key`='$team_key'");

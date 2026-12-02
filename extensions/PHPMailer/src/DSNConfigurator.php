@@ -190,7 +190,7 @@ class DSNConfigurator
                     sprintf(
                         'Unknown option: "%s". Allowed values: "%s"',
                         $key,
-                        implode('", "', $allowedOptions)
+                        implode('", "', $allowedOptions ?? [])
                     )
                 );
             }

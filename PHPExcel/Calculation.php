@@ -2068,7 +2068,7 @@ class PHPExcel_Calculation {
 				}
 				unset($value);
 				//	Then rebuild the formula string
-				$formula = implode('"',$temp);
+				$formula = implode('"',$temp ?? []);
 			} else {
 				//	If there's no quoted strings, then we do a simple count/replace
 				$formula = preg_replace($from,$to,$formula);
@@ -2664,7 +2664,7 @@ class PHPExcel_Calculation {
 				}
 				unset($value);
 				//	Then rebuild the formula string
-				$formula = implode('"',$temp);
+				$formula = implode('"',$temp ?? []);
 			} else {
 				//	If there's no quoted strings, then we do a simple count/replace
 				$openCount = substr_count($formula,'{');

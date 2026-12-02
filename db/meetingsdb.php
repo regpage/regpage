@@ -356,7 +356,7 @@ function db_handleTemplate($adminId, $data){
 
     $_participants = [];
     if($participants){
-        $participantsArr = explode(',', $participants);
+        $participantsArr = explode(',', $participants ?? '');
 
         foreach ($participantsArr as $value) {
             switch (strlen($value ?? '')) {
@@ -381,7 +381,7 @@ function db_handleTemplate($adminId, $data){
         }
     }
 
-    $adminsArr = explode(',', $admins);
+    $adminsArr = explode(',', $admins ?? '');
     if(!in_array($_adminId, $adminsArr)){
         $adminsArr [] = $_adminId;
     }
@@ -389,12 +389,12 @@ function db_handleTemplate($adminId, $data){
     if($id){
         db_query("UPDATE meeting_template
                 SET name = '$name', meeting_type_key = '$type' ,
-                locality_key = '$locality' , participant = '".implode(',', $_participants)."',
-                admin = '".implode(',', $adminsArr)."' WHERE id = '$id' ");
+                locality_key = '$locality' , participant = '".implode(',', $_participants ?? [])."',
+                admin = '".implode(',', $adminsArr ?? [])."' WHERE id = '$id' ");
     }
     else{
         db_query("INSERT INTO meeting_template (name, meeting_type_key, locality_key, participant, admin)
-                  VALUES ('$name', '$type', '$locality', '".implode(',', $_participants)."', '".implode(',', $adminsArr)."') ");
+                  VALUES ('$name', '$type', '$locality', '".implode(',', $_participants ?? [])."', '".implode(',', $adminsArr ?? [])."') ");
     }
 }
 
@@ -409,7 +409,7 @@ function db_deleteTemplateParticipant($memberId, $mode, $templateId){
     $row = $res->fetch_assoc();
 
     $field = $_mode == 'participants' ? 'participant' : 'admin';
-    $items = explode(',', $row [$field]);
+    $items = explode(',', $row [$field] ?? '');
 
     if (($key = array_search($_memberId, $items)) !== false) {
         unset($items[$key]);
@@ -418,7 +418,7 @@ function db_deleteTemplateParticipant($memberId, $mode, $templateId){
     }
 
     if (count((array)$items) > 0){
-        db_query("UPDATE meeting_template SET $field ='". implode(',', $items) ."' WHERE id = '$_templateId' ");
+        db_query("UPDATE meeting_template SET $field ='". implode(',', $items ?? []) ."' WHERE id = '$_templateId' ");
     } else {
         // db_query("DELETE FROM meeting_template WHERE id = '$_templateId' ");
     }
@@ -441,7 +441,7 @@ function db_getMeetingTemplateParticipantList($templateId, $mode){
     $row = $res->fetch_assoc();
     $participants[]  = $mode == 'participants' ? $row ['participants'] : $row['admins'];
 
-    return implode(',', $participants);
+    return implode(',', $participants ?? []);
 }
 
 function db_deleteMeetingTemplate($adminId, $templateId){
@@ -453,7 +453,7 @@ function db_deleteMeetingTemplate($adminId, $templateId){
     $row = $res->fetch_assoc();
 
     if($row['admin']){
-        $admins = explode(',', $row['admin']);
+        $admins = explode(',', $row['admin'] ?? '');
 
         if (($key = array_search($_adminId, $admins)) !== false) {
             unset($admins[$key]);
@@ -463,7 +463,7 @@ function db_deleteMeetingTemplate($adminId, $templateId){
             db_query("DELETE FROM meeting_template WHERE id='$_templateId' ");
         }
         else{
-            db_query("UPDATE meeting_template SET admin='".implode(',', $admins)."' WHERE id='$_templateId' ");
+            db_query("UPDATE meeting_template SET admin='".implode(',', $admins ?? [])."' WHERE id='$_templateId' ");
         }
     }
     else{
@@ -492,9 +492,9 @@ function db_addTemplateMeeting($templateId){
         $saintsCount = 0;
         $members = $row['participant'];
 
-        $participants = explode(',', $row['participants']);
+        $participants = explode(',', $row['participants'] ?? '');
         foreach ($participants as $key => $value) {
-            $member = explode(':', $value);
+            $member = explode(':', $value ?? '');
 
             if(count((array)$member) > 0){
                 if(count((array)$member) == 2){
@@ -554,11 +554,11 @@ function db_addTemplateParticipant($mode, $participantId, $templateId){
     $res = db_query("SELECT $field FROM meeting_template WHERE id = '$_templateId' ");
     $row = $res->fetch_assoc();
 
-    $arrItems = explode(',', $row[$field]);
+    $arrItems = explode(',', $row[$field] ?? '');
     if(!in_array($_participantId, $arrItems)){
         $arrItems[] = $_participantId;
 
-        db_query("UPDATE meeting_template SET $field = '".implode(',', $arrItems)."' WHERE id = '$_templateId' ");
+        db_query("UPDATE meeting_template SET $field = '".implode(',', $arrItems ?? [])."' WHERE id = '$_templateId' ");
         return true;
     }
     return false;

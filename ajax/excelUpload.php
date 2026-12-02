@@ -54,7 +54,7 @@ function fileUploaderAdd($arr, $arrReg){
       if ($counter == 12) {
           $counter = 0;
           $counterArr++;
-          $sql[] = implode(',',$sqltemp);
+          $sql[] = implode(',',$sqltemp ?? []);
           unset($sqltemp[0]);
           unset($sqltemp[1]);
           unset($sqltemp[2]);
@@ -73,7 +73,7 @@ function fileUploaderAdd($arr, $arrReg){
       }
     }
   }
-  $sqlMem = implode(',',$sql);
+  $sqlMem = implode(',',$sql ?? []);
   //print_r($sqlMem);
 
   db_query("INSERT INTO member (`key`, `comment`, `email`, `name`, `birth_date`, `college_comment`, `male`, `cell_phone`,`citizenship_key`,`locality_key`,`category_key`,`admin_key`, `russian_lg`, `new_locality`) VALUES ".$sqlMem."");
@@ -100,10 +100,10 @@ for ($i=0; $i < $counter2; $i++) {
       $sqlForRegTemp[] = $rows;
       $counterReg++;
     }
-    $sqlForReg[] = implode(',',$sqlForRegTemp);
+    $sqlForReg[] = implode(',',$sqlForRegTemp ?? []);
   }
 }
-$sqlForRegReady = implode(',',$sqlForRegTemp);
+$sqlForRegReady = implode(',',$sqlForRegTemp ?? []);
 //print_r($sqlForRegReady);
 
 db_query("INSERT INTO reg (`member_key`, `comment`, `event_key`, `arr_date`, `dep_date`, `status_key`, `admin_key`, `currency`,`admin_comment`,`accom`,`created`, `permalink`) VALUES ".$sqlForRegReady."");

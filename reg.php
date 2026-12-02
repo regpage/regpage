@@ -19,7 +19,7 @@
     $singleCity = db_isSingleCityAdmin($memberId);
     $user_settings = db_getUserSettings($memberId);
     $user_settings_arr = $user_settings;
-    $userSettings = implode (',', $user_settings);
+    $userSettings = implode (',', $user_settings ?? []);
 ?>
 
 <div class="container">

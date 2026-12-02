@@ -1983,7 +1983,7 @@ class PHPMailer
         foreach ($this->to as $toaddr) {
             $toArr[] = $this->addrFormat($toaddr);
         }
-        $to = trim(implode(', ', $toArr));
+        $to = trim(implode(', ', $toArr ?? []));
 
         //If there are no To-addresses (e.g. when sending only to BCC-addresses)
         //the following should be added to get a correct DKIM-signature.
@@ -2143,7 +2143,7 @@ class PHPMailer
             $this->smtp->xclient($this->SMTPXClient);
         }
         if (!$this->smtp->mail($smtp_from)) {
-            $this->setError(self::lang('from_failed') . $smtp_from . ' : ' . implode(',', $this->smtp->getError()));
+            $this->setError(self::lang('from_failed') . $smtp_from . ' : ' . implode(',', $this->smtp->getError() ?? []));
             throw new Exception($this->ErrorInfo, self::STOP_CRITICAL);
         }
 
@@ -2536,7 +2536,7 @@ class PHPMailer
             $addresses[] = $this->addrFormat($address);
         }
 
-        return $type . ': ' . implode(', ', $addresses) . static::$LE;
+        return $type . ': ' . implode(', ', $addresses ?? []) . static::$LE;
     }
 
     /**
@@ -3284,7 +3284,7 @@ class PHPMailer
         if ($this->attachmentExists()) {
             $type[] = 'attach';
         }
-        $this->message_type = implode('_', $type);
+        $this->message_type = implode('_', $type ?? []);
         if ('' === $this->message_type) {
             //The 'plain' message_type refers to the message having a single body element, not that it is plain-text
             $this->message_type = 'plain';
@@ -3500,7 +3500,7 @@ class PHPMailer
 
         $mime[] = sprintf('--%s--%s', $boundary, static::$LE);
 
-        return implode('', $mime);
+        return implode('', $mime ?? []);
     }
 
     /**
@@ -5070,7 +5070,7 @@ class PHPMailer
             $lines[$key] = trim($heading, " \t") . ':' . trim($value, " \t");
         }
 
-        return implode(self::CRLF, $lines);
+        return implode(self::CRLF, $lines ?? []);
     }
 
     /**
@@ -5209,8 +5209,8 @@ class PHPMailer
             }
             $copiedHeaderFields .= ';' . static::$LE;
         }
-        $headerKeys = ' h=' . implode(':', $headersToSignKeys) . ';' . static::$LE;
-        $headerValues = implode(static::$LE, $headersToSign);
+        $headerKeys = ' h=' . implode(':', $headersToSignKeys ?? []) . ';' . static::$LE;
+        $headerValues = implode(static::$LE, $headersToSign ?? []);
         $body = $this->DKIM_BodyC($body);
         //Base64 of packed binary SHA-256 hash of body
         $DKIMb64 = base64_encode(pack('H*', hash('sha256', $body)));

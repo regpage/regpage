@@ -109,10 +109,10 @@ class PHPExcel_Chart_Renderer_jpgraph
 		foreach($datasetLabels as $i => $datasetLabel) {
 			if (is_array($datasetLabel)) {
 				if ($rotation == 'bar') {
-					$datasetLabels[$i] = implode(" ",$datasetLabel);
+					$datasetLabels[$i] = implode(" ",$datasetLabel ?? []);
 				} else {
 					$datasetLabel = array_reverse($datasetLabel);
-					$datasetLabels[$i] = implode("\n",$datasetLabel);
+					$datasetLabels[$i] = implode("\n",$datasetLabel ?? []);
 				}
 			} else {
 				//	Format labels according to any formatting code
@@ -165,7 +165,7 @@ class PHPExcel_Chart_Renderer_jpgraph
 			//	If we do, it could be a plain string or an array
 			if (is_array($caption)) {
 				//	Implode an array to a plain string
-				$caption = implode('',$caption);
+				$caption = implode('',$caption ?? []);
 			}
 		}
 		return $caption;
@@ -470,7 +470,7 @@ class PHPExcel_Chart_Renderer_jpgraph
 
 			$dataValues = array();
 			foreach($dataValuesY as $k => $dataValueY) {
-				$dataValues[$k] = implode(' ',array_reverse($dataValueY));
+				$dataValues[$k] = implode(' ',array_reverse($dataValueY) ?? []);
 			}
 			$tmp = array_shift($dataValues);
 			$dataValues[] = $tmp;

@@ -88,7 +88,7 @@ $sort_birth_date_ico = '';
 $sort_setting = array('created_date', 'DESC');
 
 if (isset($_COOKIE['sorting-calls']) && !empty($_COOKIE['sorting-calls'])) {
-  $sort_setting = explode('-', $_COOKIE['sorting-calls']);
+  $sort_setting = explode('-', $_COOKIE['sorting-calls'] ?? '');
   if ($_COOKIE['sorting-calls'] === 'c.name-desc') {
     $sort_fio_ico = 'fa fa-sort-asc';
   } elseif ($_COOKIE['sorting-calls'] === 'c.name-asc') {

@@ -60,7 +60,7 @@ function getGospel($condition, $traineeId, $sorting, $from = "", $to = "", $team
   } elseif (!empty($sorting)) {
     $sorting = explode('__', $sorting ?? '');
     if (count($sorting ?? []) > 1) {
-      $sorting = explode('-', $sorting[1]);
+      $sorting = explode('-', $sorting[1] ?? '');
       $order_by = "fg.{$sorting[0]} {$sorting[1]}";
     } else {
       $order_by = 'fg.date DESC';
@@ -276,7 +276,7 @@ function updateDataBlank($data){
   $group_members_data = json_decode($data['personal_blocks']);
 
   if (!empty($group_members) && count((array)$group_members_data)) {
-    $group_members_arr = explode(',', $group_members);
+    $group_members_arr = explode(',', $group_members ?? '');
     $condition_dlt = '';
     for ($i=0; $i < count((array)$group_members_arr); $i++) {
       if (!empty($condition_dlt)) {

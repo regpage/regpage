@@ -9,7 +9,7 @@ class time_convert {
     if (empty($time) || !is_numeric($duration)) {
       return 'No time';
     }
-    $time = explode(':', $time);
+    $time = explode(':', $time ?? '');
     if (!isset($time[1])) {
       return 'No time';
     }

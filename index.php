@@ -606,9 +606,9 @@ else if (isset ($_SESSION["logged-in"])){
                 $refs = '';
 
                 if($countReferences > 0){
-                    if($indexRefs) $refs = '<div>'. implode('', $indexRefs).'</div>';
-                    if($regRefs) $refs .= '<div>'. implode('', $regRefs).'</div>';
-                    if($accountRefs) $refs .= '<div>'. implode('', $accountRefs).'</div>';
+                    if($indexRefs) $refs = '<div>'. implode('', $indexRefs ?? []).'</div>';
+                    if($regRefs) $refs .= '<div>'. implode('', $regRefs ?? []).'</div>';
+                    if($accountRefs) $refs .= '<div>'. implode('', $accountRefs ?? []).'</div>';
 
                     echo '<div style="margin-top:10px;" class="tab-content references-blocks">'. $refs .'</div>';
                 }

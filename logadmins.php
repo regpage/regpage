@@ -23,7 +23,7 @@ $adminCountry = db_getAdminCountry($memberId);
 $allLocalities = db_getLocalities();
 $adminLocality = db_getAdminLocality($memberId);
 $user_settings = db_getUserSettings($memberId);
-$userSettings = implode (',', $user_settings);
+$userSettings = implode (',', $user_settings ?? []);
 $admisListLRC = db_getAdminsByLRC($memberId);
 $listAdminLocality = db_getAdminsNameByMembersKeys($admisListLRC);
 include_once 'modals.php';

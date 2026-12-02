@@ -27,7 +27,7 @@ class Access
 
   static function isFttPage()
   {
-    if (explode('_', $_SERVER['PHP_SELF'])[0] === '/ftt') {
+    if (explode('_', $_SERVER['PHP_SELF'] ?? '')[0] === '/ftt') {
       return true;
     } else {
       return false;

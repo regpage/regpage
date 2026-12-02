@@ -10,7 +10,7 @@ class BibleReading
 
   static function get($traineeId)
   {
-    
+
     $traineeId = db_real_escape_string($traineeId);
     $result = [];
     $res2 = db_query("SELECT `date`, `bible_book`, `bible_chapter`
@@ -77,7 +77,7 @@ class BibleReading
       foreach ($bible_books as $key_bible => $value_bible) {
         if ($value[0] === $value_bible[0]) {
           if (isset($result3[$key_bible]) && !empty($result3[$key_bible])) {
-            $temp = explode('—', $result4[$key_bible]);
+            $temp = explode('—', $result4[$key_bible] ?? '');
             if (isset($temp[1])) {
               $dates = $temp[0] . '—' . date_convert::yyyymmdd_to_ddmm($key);
             } else {

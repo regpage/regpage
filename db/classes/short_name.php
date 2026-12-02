@@ -8,7 +8,7 @@ class short_name {
   // что будет если не применёт trim к входящей строке
   // убираем отчество
   static function no_middle ($fio)   {
-    $pieces = explode(" ", $fio);
+    $pieces = explode(" ", $fio ?? '');
     if (isset($pieces[2])) {
       return $pieces[0].' '.$pieces[1];
     } else {
@@ -18,7 +18,7 @@ class short_name {
 
   // Сокращаем типа Иванов А.
   static function short($fio) {
-    $pieces = explode(" ", $fio);
+    $pieces = explode(" ", $fio ?? '');
     if (isset($pieces[1])) {
       $name = iconv_substr($pieces[1], 0, 1, 'UTF-8');
       return $pieces[0].' '.$name.'. ';
@@ -29,7 +29,7 @@ class short_name {
 
   // Сокращаем типа Иванов А. Б.
   static function short_n_p($fio) {
-    $pieces = explode(" ", $fio);
+    $pieces = explode(" ", $fio ?? '');
     if (isset($pieces[2])) {
       $name = iconv_substr($pieces[1], 0, 1, 'UTF-8');
       $patro = iconv_substr($pieces[2], 0, 1, 'UTF-8');
@@ -42,5 +42,3 @@ class short_name {
     }
   }
 }
-
-?>

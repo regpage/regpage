@@ -60,7 +60,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
     //$correction[$ii]['time_zone'] === $ftt_access['staff_time_zone'] ||
     $correction_info = ' (есть изменения)';
     // количество изменяемых строк и если id в cancel_id два или более, то создаём для каждого id доп. корректировку, но без указания времени
-    $correction_strings = explode(',' ,$correction[$ii]['cancel_id']);
+    $correction_strings = explode(',' ,$correction[$ii]['cancel_id'] ?? '');
 
     if (count((array)$correction_strings) > 0) {
       for ($i2=0; $i2 < count((array)$correction_strings); $i2++) {
@@ -73,7 +73,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
               $one_corretion['cancel_id'] = '';
             } else {
               $correction_check[$correction_strings[$i2]] = $correction[$ii]['semester_range'];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
             }
           }
           $correction_data[] = $one_corretion;
@@ -85,7 +85,7 @@ for ($ii=0; $ii < count((array)$correction); $ii++) {
               $one_corretion['cancel_id'] = '';
             } else {
               $correction_check[$correction_strings[$i2]] = $correction[$ii]['semester_range'];
-              $one_corretion['cancel_id'] = trim($correction_strings[$i2]);
+              $one_corretion['cancel_id'] = trim($correction_strings[$i2] ?? '');
             }
           }
           $one_corretion['time'] = '';

@@ -23,7 +23,7 @@ $allLocalities = db_getLocalities();
 $adminLocality = db_getAdminLocality($memberId);
 
 $user_settings = db_getUserSettings($memberId);
-$userSettings = implode (',', $user_settings);
+$userSettings = implode (',', $user_settings ?? []);
 
 include_once 'modals2.php';
 

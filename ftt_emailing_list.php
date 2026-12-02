@@ -379,7 +379,7 @@ function listForprophecy($ltmDate='CURDATE()')
     while ($row = $res5->fetch_assoc()) $traineeKeysWhoIsOK[]= "'{$row['member_key']}'";
 
   if (count($traineeKeysWhoIsOK) > 0) {
-    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK) . ') AND ';
+    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK ?? []) . ') AND ';
   }
 
   // 2 исключаем на перерыве
@@ -395,7 +395,7 @@ function listForprophecy($ltmDate='CURDATE()')
 
   if (count($traineeKeysOnPause) > 0) {
     $result['pause'] = $traineeKeysOnPause;
-    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK) . ') AND ';
+    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK ?? []) . ') AND ';
   }
 
   // 3. исключаем согласно листам отсутствия
@@ -408,11 +408,11 @@ function listForprophecy($ltmDate='CURDATE()')
 
   if (count($traineeKeysPermissions) > 0) {
     $result['permissions'] = $traineeKeysPermissions;
-    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK) . ')';
+    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK ?? []) . ')';
   } elseif (count($traineeKeysWhoIsOK) === 0) {
     $traineeKeysWhoIsOKText = 1;
   } else {
-    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK) . ')';
+    $traineeKeysWhoIsOKText = ' `member_key` NOT IN (' . implode(',', $traineeKeysWhoIsOK ?? []) . ')';
   }
 
   $res6 = db_query("SELECT `member_key` FROM `ftt_trainee` WHERE {$traineeKeysWhoIsOKText}");

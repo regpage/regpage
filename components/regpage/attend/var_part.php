@@ -20,7 +20,7 @@ $sort_birth_date_ico = '';
 $sort_setting = array('name', 'ASC');
 
 if (isset($_COOKIE['sorting-attend']) && !empty($_COOKIE['sorting-attend'])) {
-  $sort_setting = explode('-', $_COOKIE['sorting-attend']);
+  $sort_setting = explode('-', $_COOKIE['sorting-attend'] ?? '');
   if ($_COOKIE['sorting-attend'] === 'name-desc') {
     $sort_fio_ico = 'fa fa-sort-asc';
   } elseif ($_COOKIE['sorting-attend'] === 'name-asc') {

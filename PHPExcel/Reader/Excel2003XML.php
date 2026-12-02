@@ -713,7 +713,7 @@ class PHPExcel_Reader_Excel2003XML extends PHPExcel_Reader_Abstract implements P
 								}
 								unset($value);
 								//	Then rebuild the formula string
-								$cellDataFormula = implode('"',$temp);
+								$cellDataFormula = implode('"',$temp ?? []);
 //								echo 'After: ',$cellDataFormula,'<br />';
 							}
 

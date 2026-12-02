@@ -435,7 +435,7 @@ function db_getRespCombobox ($memberId)
 
   $resp2 = [];
   if ($resp !== '1') {
-    $resp_arr = explode(',', $resp);
+    $resp_arr = explode(',', $resp ?? '');
 
     for ($x = 0; $x < count($resp_arr ?? []); $x++) {
 
@@ -458,7 +458,7 @@ function db_getAdminResponsiblesGroup ($adminId) {
   while ($row = $res->fetch_assoc()) $resp=$row['group_of_admin'];
 
   if (!empty($resp)) {
-    $resp_arr = explode(',', $resp);
+    $resp_arr = explode(',', $resp ?? '');
     $resp = '';
   }
 
@@ -514,7 +514,7 @@ function db_getContactsRoleAdmin($adminId){
   $resp_tmp = [];
 
   if (!empty($role[1])) {
-    $resp_arr = explode(',', $role[1]);
+    $resp_arr = explode(',', $role[1] ?? '');
   }
 
   foreach ($resp_arr as $value) {
@@ -559,7 +559,7 @@ if ($role === 'none' && $check !== '0') {
 
 // STOP responsibles group
 
-function db_checkRemoveAccount($adminId ?? []) {
+function db_checkRemoveAccount($adminId) {
 
   $adminId = db_real_escape_string($adminId);
   $counter = 0;
